@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/01-ai-fundamentals/07-myths-and-limits.md) · [السابق: رحلة النموذج من الفكرة إلى الاستخدام](../01-ai-fundamentals/06-model-lifecycle.md)
+[الفهرس](README.md) · [English](../../en/01-ai-fundamentals/07-myths-and-limits.md) · [السابق: رحلة النموذج من الفكرة إلى الاستخدام](../01-ai-fundamentals/06-model-lifecycle.md) · [التالي: المتغيرات وأنواع البيانات](../02-python/01-variables-and-types.md)
 <!-- /nav -->
 
 # خرافات وحدود الذكاء الاصطناعي
@@ -144,5 +144,5 @@ example: الرياض عاصمة مصر
 4. NIST، [AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework).
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/01-ai-fundamentals/07-myths-and-limits.md) · [السابق: رحلة النموذج من الفكرة إلى الاستخدام](../01-ai-fundamentals/06-model-lifecycle.md)
+[الفهرس](README.md) · [English](../../en/01-ai-fundamentals/07-myths-and-limits.md) · [السابق: رحلة النموذج من الفكرة إلى الاستخدام](../01-ai-fundamentals/06-model-lifecycle.md) · [التالي: المتغيرات وأنواع البيانات](../02-python/01-variables-and-types.md)
 <!-- /nav -->

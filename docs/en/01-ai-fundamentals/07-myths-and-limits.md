@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/01-ai-fundamentals/07-myths-and-limits.md) · [Previous: The life of a model, from idea to use](../01-ai-fundamentals/06-model-lifecycle.md)
+[Contents](README.md) · [العربية](../../ar/01-ai-fundamentals/07-myths-and-limits.md) · [Previous: The life of a model, from idea to use](../01-ai-fundamentals/06-model-lifecycle.md) · [Next: Variables and data types](../02-python/01-variables-and-types.md)
 <!-- /nav -->
 
 # Myths and limits of AI
@@ -145,5 +145,5 @@ Let it predict from everything since the city instead of one word. After "Riyadh
 4. NIST, [AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework).
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/01-ai-fundamentals/07-myths-and-limits.md) · [Previous: The life of a model, from idea to use](../01-ai-fundamentals/06-model-lifecycle.md)
+[Contents](README.md) · [العربية](../../ar/01-ai-fundamentals/07-myths-and-limits.md) · [Previous: The life of a model, from idea to use](../01-ai-fundamentals/06-model-lifecycle.md) · [Next: Variables and data types](../02-python/01-variables-and-types.md)
 <!-- /nav -->
