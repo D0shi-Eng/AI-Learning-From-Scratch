@@ -1,4 +1,19 @@
+# مخرجات التشغيل
 runs/
+site/
+.build/
+.cache/
 __pycache__/
 *.pyc
+.ipynb_checkpoints/
+
+# البيئات والأسرار
 .venv/
+.env
+.env.*
+
+# بيانات المتعلم ونماذجه: تبقى على جهازه
+data/my*/
+*.pt
+*.safetensors
+*.gguf

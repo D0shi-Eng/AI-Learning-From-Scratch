@@ -1,8 +1,14 @@
+"""توليد جمل من نموذج درّبه labs/train.py."""
 import argparse
 import json
 import random
+import sys
 from pathlib import Path
+
 from train import softmax
+
+# طرفية ويندوز قد تستخدم ترميزًا لا يعرف العربية عند تحويل المخرجات إلى ملف
+sys.stdout.reconfigure(encoding="utf-8")
 
 parser = argparse.ArgumentParser()
 parser.add_argument("model",type=Path)
