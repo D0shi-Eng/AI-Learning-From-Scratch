@@ -2,7 +2,7 @@
 
 [العربية](../ar/README.md)
 
-Ready now: 0 of 200 lessons.
+Ready now: 12 of 200 lessons.
 
 **[Quick tour](quick-tour/README.md)**: 13 short ideas and 4 labs. Start here for an overview in about an hour.
 
@@ -10,8 +10,8 @@ Ready now: 0 of 200 lessons.
 
 | Module | Ready |
 |---|---|
-| [00. Start Here](00-start-here/README.md) | 0/5 |
-| [01. AI Fundamentals](01-ai-fundamentals/README.md) | 0/7 |
+| [00. Start Here](00-start-here/README.md) | 5/5 |
+| [01. AI Fundamentals](01-ai-fundamentals/README.md) | 7/7 |
 | [02. Python from Zero](02-python/README.md) | 0/9 |
 | [03. Mathematics for AI](03-mathematics/README.md) | 0/11 |
 

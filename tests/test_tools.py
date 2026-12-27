@@ -37,6 +37,16 @@ class Tools(unittest.TestCase):
         self.write("```python\nprint(3)\n```\n")
         self.assertEqual(len(course.run_page(self.page)), 1)
 
+    def test_record_writes_the_real_output(self):
+        self.write("```python\nprint(3)\n```\n\n```text\nwrong\n```\n\nafter\n")
+        self.assertEqual(course.record_page(self.page), [])
+        self.assertEqual(course.run_page(self.page), [])
+        self.assertIn("```text\n3\n```\n\nafter", self.page.read_text(encoding="utf-8"))
+
+    def test_record_reports_output_that_has_no_block(self):
+        self.write("```python\nprint(3)\n```\n\nprose\n\n```text\n-\n```\n")
+        self.assertEqual(len(course.record_page(self.page)), 1)
+
     def test_curriculum_is_consistent(self):
         modules = course.load(Path(course.__file__).parent.parent / "curriculum.psv")
         self.assertEqual((len(modules), sum(len(m.lessons) for m in modules)), (27, 200))

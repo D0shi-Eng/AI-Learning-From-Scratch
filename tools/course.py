@@ -1,8 +1,9 @@
-"""أداة الدورة: python tools/course.py build | check | run [نص للتصفية] | site
+"""أداة الدورة: python tools/course.py build | check | run [تصفية] | record تصفية | site
 
 build  تكتب الفهارس وأشرطة التنقل من curriculum.psv
 check  تتأكد من تطابق اللغتين والأقسام والروابط وحداثة الفهارس
 run    تشغّل كل كود داخل الدروس وتقارن مخرجاته بالمكتوب
+record تكتب المخرجات الفعلية في الدروس المطابقة للتصفية
 site   تبني الموقع بلغتيه في site/
 """
 import json
@@ -176,13 +177,13 @@ def check(modules):
     return problems
 
 
-def run_page(path):
-    """يشغّل كتل Python في الصفحة تباعًا كبرنامج واحد، ويقارن كل مخرج مكتوب بالمخرج الفعلي."""
-    blocks = [(code, want) for skip, code, want in CODE.findall(path.read_text(encoding="utf-8")) if not skip]
+def execute(path):
+    """يشغّل كتل Python في الصفحة تباعًا كبرنامج واحد. يعيد [(الكتلة، المخرج الفعلي)] أو نص الخطأ."""
+    blocks = [block for block in CODE.finditer(path.read_text(encoding="utf-8")) if not block[1]]
     if not blocks:
         return []
     mark = "\x1e"
-    script = f"\nprint({mark!r}, end='')\n".join(code for code, _ in blocks)
+    script = f"\nprint({mark!r}, end='')\n".join(block[2] for block in blocks)
     env = {**os.environ, "PYTHONUTF8": "1", "MPLBACKEND": "Agg", "PYTHONPATH": str(ROOT)}
     with TemporaryDirectory() as folder:
         file = Path(folder, "lesson.py")
@@ -190,20 +191,43 @@ def run_page(path):
         try:
             done = subprocess.run([sys.executable, file], cwd=folder, env=env, capture_output=True, encoding="utf-8", timeout=120)
         except subprocess.TimeoutExpired:
-            return [f"{path.relative_to(ROOT)}: code took more than 120 s"]
+            return "code took more than 120 s"
     if done.returncode:
-        return [f"{path.relative_to(ROOT)}: {done.stderr.strip()[-600:]}"]
-    clean = lambda s: [line.rstrip() for line in s.strip().splitlines()]
-    return [f"{path.relative_to(ROOT)}: block {n} printed\n{got.strip()}\n--- but the page says\n{want.strip()}"
-            for n, ((_, want), got) in enumerate(zip(blocks, done.stdout.split(mark)), 1)
-            if (want or got.strip()) and clean(want) != clean(got)]
+        return done.stderr.strip()[-600:]
+    clean = lambda text: "\n".join(line.rstrip() for line in text.strip("\n").splitlines())
+    return [(block, clean(got)) for block, got in zip(blocks, done.stdout.split(mark))]
 
 
-def run(modules, text=""):
+def run_page(path):
+    name, result = path.relative_to(ROOT), execute(path)
+    if isinstance(result, str):
+        return [f"{name}: {result}"]
+    return [f"{name}: block {n} printed\n{got}\n--- but the page says\n{block[3]}"
+            for n, (block, got) in enumerate(result, 1) if got != (block[3] or "").strip("\n")]
+
+
+def record_page(path):
+    """يكتب المخرج الفعلي في كل كتلة text موجودة. راجع الفرق بعينك قبل حفظه."""
+    result = execute(path)
+    if isinstance(result, str):
+        return [f"{path.relative_to(ROOT)}: {result}"]
+    text = path.read_text(encoding="utf-8")
+    for block, got in reversed(result):
+        if block[3] is not None:
+            text = f"{text[:block.start(3)]}{got}\n{text[block.end(3):]}"
+    path.write_text(text, encoding="utf-8", newline="\n")
+    return run_page(path)  # يكشف مخرجًا لا تليه كتلة text ملاصقة
+
+
+def record(modules, text):
+    return run(modules, text, record_page)
+
+
+def run(modules, text="", action=run_page):
     pages = [p for lang in LANGS for m, l in written(modules, lang)
              if text in (p := DOCS / lang / m.folder / l.file).as_posix()]
     with ThreadPoolExecutor(4) as pool:
-        problems = [x for found in pool.map(run_page, pages) for x in found]
+        problems = [x for found in pool.map(action, pages) for x in found]
     print(f"ran {len(pages)} pages")
     return problems
 
@@ -262,7 +286,7 @@ def site(modules):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     command, *rest = sys.argv[1:] or [""]
-    if command not in ("build", "check", "run", "site"):
+    if command not in ("build", "check", "run", "record", "site"):
         sys.exit(__doc__)
     problems = globals()[command](load(), *rest) or []
     print(*problems, sep="\n")
