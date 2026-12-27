@@ -1,0 +1,229 @@
+# المصدر الوحيد لترتيب المنهج. السطر "=" وحدة: رقم | مجلد | عربي | English | القسم
+# وما تحته دروس: ملف | عربي | English | المتطلب: read أو cpu أو colab أو gpu
+=00|start-here|ابدأ هنا|Start Here|A
+how-to-use|كيف تستخدم هذا المرجع؟|How to use this course|read
+install-python|ثبّت Python وشغّل أول برنامج|Install Python and run your first program|cpu
+terminal-and-editor|الطرفية ومحرر الأكواد دون خوف|The terminal and the editor without fear|cpu
+git-and-github|Git وGitHub للمبتدئين|Git and GitHub for beginners|cpu
+notebooks-and-colab|Jupyter وColab: مختبرك المجاني|Jupyter and Colab: your free lab|colab
+=01|ai-fundamentals|أساسيات الذكاء الاصطناعي|AI Fundamentals|A
+what-is-ai|ما هو الذكاء الاصطناعي؟|What is artificial intelligence?|cpu
+history-of-ai|قصة الذكاء الاصطناعي من 1950 إلى اليوم|The story of AI from 1950 to today|read
+ai-ml-dl|الفرق بين AI وML وDL وGenAI|AI, ML, DL and GenAI: what is the difference?|cpu
+types-of-learning|كيف تتعلم الآلة؟ أنواع التعلم|How do machines learn? Types of learning|cpu
+what-is-a-model|ما هو النموذج؟ وما هي المعاملات؟|What is a model, and what are parameters?|cpu
+model-lifecycle|رحلة النموذج من الفكرة إلى الاستخدام|The life of a model, from idea to use|cpu
+myths-and-limits|خرافات وحدود الذكاء الاصطناعي|Myths and limits of AI|cpu
+=02|python|Python من الصفر|Python from Zero|A
+variables-and-types|المتغيرات وأنواع البيانات|Variables and data types|cpu
+conditions|الشروط واتخاذ القرار|Conditions and decisions|cpu
+loops|الحلقات والتكرار|Loops and repetition|cpu
+lists-and-dicts|القوائم والقواميس|Lists and dictionaries|cpu
+functions|الدوال|Functions|cpu
+files-and-errors|الملفات ومعالجة الأخطاء|Files and error handling|cpu
+classes|الأصناف والكائنات|Classes and objects|cpu
+numpy|NumPy: الحساب بالمصفوفات|NumPy: computing with arrays|cpu
+pandas-and-plots|Pandas والرسوم البيانية|Pandas and plots|cpu
+=03|mathematics|الرياضيات للذكاء الاصطناعي|Mathematics for AI|A
+functions-and-graphs|الدوال والرسوم: لغة النماذج|Functions and graphs: the language of models|cpu
+vectors|المتجهات: كيف نمثل المعنى بالأرقام؟|Vectors: representing meaning with numbers|cpu
+matrices|المصفوفات وضربها|Matrices and matrix multiplication|cpu
+linear-systems|التحويلات الخطية|Linear transformations|cpu
+derivatives|المشتقة: قياس أثر التغيير|Derivatives: measuring the effect of change|cpu
+gradients-and-chain-rule|التدرج وقاعدة السلسلة|Gradients and the chain rule|cpu
+gradient-descent|الانحدار التدريجي|Gradient descent|cpu
+probability|الاحتمالات|Probability|cpu
+distributions-and-statistics|التوزيعات والإحصاء|Distributions and statistics|cpu
+logs-and-softmax|اللوغاريتم وSoftmax|Logarithms and softmax|cpu
+entropy-and-kl|الإنتروبيا وCross-Entropy وKL|Entropy, cross-entropy and KL|cpu
+=04|data|البيانات|Data|B
+where-data-comes-from|من أين تأتي البيانات؟|Where does data come from?|cpu
+licenses-and-privacy|رخص البيانات والخصوصية|Data licences and privacy|read
+cleaning|تنظيف البيانات|Cleaning data|cpu
+splits-and-leakage|التقسيم وتسرب البيانات|Splits and data leakage|cpu
+feature-engineering|هندسة الخصائص|Feature engineering|cpu
+labeling|وسم البيانات وجودتها|Labelling and label quality|cpu
+pipelines|بناء خط بيانات قابل للإعادة|Building a reproducible data pipeline|cpu
+=05|machine-learning|تعلم الآلة|Machine Learning|B
+linear-regression|الانحدار الخطي|Linear regression|cpu
+logistic-regression|الانحدار اللوجستي والتصنيف|Logistic regression and classification|cpu
+metrics|مقاييس التقييم: أبعد من الدقة|Metrics: beyond accuracy|cpu
+overfitting|فرط التعلم والتنظيم|Overfitting and regularisation|cpu
+knn-and-naive-bayes|KNN وNaive Bayes|KNN and Naive Bayes|cpu
+decision-trees|أشجار القرار|Decision trees|cpu
+random-forest-and-boosting|الغابات العشوائية وBoosting|Random forests and boosting|cpu
+svm|آلات المتجهات الداعمة|Support vector machines|cpu
+clustering|التجميع وK-Means|Clustering and k-means|cpu
+pca|تقليل الأبعاد وPCA|Dimensionality reduction and PCA|cpu
+model-selection|اختيار النموذج وضبطه|Model selection and tuning|cpu
+=06|neural-networks|الشبكات العصبية|Neural Networks|B
+the-neuron|العصبون الاصطناعي|The artificial neuron|cpu
+activations|دوال التنشيط|Activation functions|cpu
+layers-and-forward-pass|الطبقات والتمرير الأمامي|Layers and the forward pass|cpu
+loss-functions|دوال الخسارة|Loss functions|cpu
+backpropagation|الانتشار العكسي خطوة بخطوة|Backpropagation step by step|cpu
+network-from-scratch|شبكة عصبية دون مكتبات|A neural network without libraries|cpu
+optimizers|المحسّنات: من SGD إلى AdamW|Optimisers: from SGD to AdamW|cpu
+initialisation-and-normalisation|تهيئة الأوزان والتطبيع|Initialisation and normalisation|cpu
+regularisation|Dropout وتقنيات منع الحفظ|Dropout and other ways to stop memorising|cpu
+debugging-training|تشخيص تدريب لا يعمل|Debugging training that does not work|cpu
+=07|pytorch|PyTorch|PyTorch|B
+tensors|الموترات|Tensors|cpu
+autograd|الاشتقاق التلقائي|Autograd|cpu
+modules|بناء النماذج بـ nn.Module|Building models with nn.Module|cpu
+training-loop|حلقة التدريب الكاملة|The complete training loop|cpu
+datasets-and-loaders|Dataset وDataLoader|Dataset and DataLoader|cpu
+gpu-and-mixed-precision|بطاقة الرسوميات والدقة المختلطة|GPUs and mixed precision|gpu
+saving-and-reproducibility|حفظ النماذج وإعادة النتائج|Saving models and reproducing results|cpu
+=08|computer-vision|الرؤية الحاسوبية|Computer Vision|C
+images-as-numbers|الصورة أرقام|Images are numbers|cpu
+convolutions|الالتفاف والمرشحات|Convolutions and filters|cpu
+cnn|الشبكات الالتفافية|Convolutional networks|cpu
+famous-architectures|من LeNet إلى ResNet|From LeNet to ResNet|cpu
+transfer-learning|نقل التعلم|Transfer learning|colab
+object-detection|كشف الأجسام|Object detection|colab
+segmentation|تجزئة الصور|Image segmentation|colab
+vision-transformers|Vision Transformer|Vision Transformers|colab
+=09|nlp|معالجة اللغات والـTokenization|NLP and Tokenization|C
+text-as-data|النص كبيانات|Text as data|cpu
+arabic-nlp|خصوصية اللغة العربية|What makes Arabic special|cpu
+tokenization|Tokens: كيف يقرأ النموذج النص؟|Tokens: how models read text|cpu
+bpe-from-scratch|ابنِ BPE من الصفر|Build BPE from scratch|cpu
+embeddings|Embeddings: المعنى كموقع|Embeddings: meaning as position|cpu
+ngram-models|نماذج N-gram|N-gram language models|cpu
+rnn-and-lstm|RNN وLSTM|RNNs and LSTMs|cpu
+=10|transformers|المحولات|Transformers|C
+why-attention|لماذا احتجنا إلى الانتباه؟|Why did we need attention?|cpu
+self-attention|Self-Attention بالحساب اليدوي|Self-attention by hand|cpu
+multi-head-attention|الانتباه متعدد الرؤوس|Multi-head attention|cpu
+positional-encoding|ترميز الموضع وRoPE|Positional encoding and RoPE|cpu
+transformer-block|كتلة المحول كاملة|The complete transformer block|cpu
+causal-masking|القناع السببي|Causal masking|cpu
+encoder-decoder|BERT وGPT وT5|BERT, GPT and T5|cpu
+efficient-attention|الانتباه الفعال|Efficient attention|cpu
+=11|llms|النماذج اللغوية الكبيرة|Large Language Models|C
+what-is-an-llm|ما هو النموذج اللغوي الكبير؟|What is a large language model?|cpu
+sampling-and-temperature|Temperature وطرق أخذ العينات|Temperature and sampling|cpu
+context-window|نافذة السياق|The context window|cpu
+kv-cache|KV Cache|KV cache|cpu
+mixture-of-experts|خليط الخبراء MoE|Mixture of experts|cpu
+scaling-laws|قوانين التوسع|Scaling laws|cpu
+reasoning|نماذج التفكير|Reasoning models|cpu
+hallucinations|الهلوسة|Hallucinations|cpu
+speculative-decoding|التوليد التخميني|Speculative decoding|cpu
+choosing-a-model|كيف تختار نموذجًا؟|How to choose a model|read
+=12|generative-ai|الذكاء الاصطناعي التوليدي|Generative AI|C
+what-is-generative|ما معنى التوليد؟|What does generating mean?|cpu
+autoencoders|Autoencoders وVAE|Autoencoders and VAEs|cpu
+gans|GAN|GANs|cpu
+diffusion|نماذج الانتشار|Diffusion models|cpu
+text-to-image|من النص إلى الصورة|Text to image|gpu
+video-generation|توليد الفيديو|Video generation|read
+generated-content-ethics|المحتوى المولّد وكشفه|Generated content and detecting it|read
+=13|audio|الصوت والكلام|Audio and Speech|C
+sound-as-numbers|الصوت أرقام|Sound is numbers|cpu
+spectrograms|المخطط الطيفي|Spectrograms|cpu
+speech-recognition|التعرف على الكلام|Speech recognition|colab
+text-to-speech|تحويل النص إلى كلام|Text to speech|colab
+audio-classification|تصنيف الأصوات|Audio classification|cpu
+=14|multimodal|تعدد الوسائط|Multimodal AI|C
+why-multimodal|لماذا نجمع الوسائط؟|Why combine modalities?|cpu
+clip|CLIP: ربط الصورة بالنص|CLIP: linking images and text|colab
+vision-language-models|نماذج اللغة والرؤية|Vision-language models|gpu
+build-tiny-multimodal|ابنِ نموذجًا صغيرًا متعدد الوسائط|Build a tiny multimodal model|cpu
+=15|reinforcement-learning|التعلم المعزز|Reinforcement Learning|C
+agent-and-reward|الوكيل والبيئة والمكافأة|Agent, environment and reward|cpu
+bandits|معضلة الاستكشاف والاستغلال|Exploration versus exploitation|cpu
+q-learning|Q-Learning من الصفر|Q-learning from scratch|cpu
+deep-q-networks|DQN|Deep Q-networks|cpu
+policy-gradients|تدرج السياسة|Policy gradients|cpu
+ppo|PPO|PPO|cpu
+rlhf|RLHF: التعلم من تفضيل البشر|RLHF: learning from human preference|cpu
+=16|train-from-scratch|درّب نموذجك من الصفر|Train Your Model from Scratch|D
+define-the-goal|حدد هدف نموذجك|Define your model's goal|read
+collect-a-corpus|اجمع بياناتك|Collect a corpus|cpu
+clean-and-deduplicate|نظّف واحذف المكرر|Clean and deduplicate|cpu
+train-a-tokenizer|درّب Tokenizer عربيًا وإنجليزيًا|Train an Arabic and English tokenizer|cpu
+design-the-architecture|صمّم المعمارية|Design the architecture|cpu
+estimate-memory-and-time|احسب الذاكرة والوقت|Estimate memory and time|cpu
+write-the-model|اكتب المحول سطرًا سطرًا|Write the transformer line by line|cpu
+write-the-trainer|اكتب المدرّب|Write the trainer|cpu
+train-1m|درّب نموذج 1M|Train a 1M model|cpu
+train-10m|درّب نموذج 10M|Train a 10M model|gpu
+train-100m|خطة نموذج 100M|Planning a 100M model|gpu
+training-failures|عندما يفشل التدريب|When training fails|cpu
+=17|fine-tuning|الضبط الدقيق|Fine-Tuning|D
+when-to-fine-tune|متى تضبط النموذج؟|When should you fine-tune?|read
+instruction-data|جهّز بيانات التعليمات|Prepare instruction data|cpu
+sft|SFT: الضبط بالتعليمات|SFT: instruction tuning|gpu
+lora|LoRA من الصفر|LoRA from scratch|cpu
+qlora|QLoRA|QLoRA|gpu
+dpo|DPO: الضبط بالتفضيلات|DPO: tuning on preferences|gpu
+distillation|التقطير|Distillation|cpu
+continual-learning|النسيان والتعلم المستمر|Forgetting and continual learning|cpu
+merge-and-publish|دمج النموذج ونشره|Merging and publishing a model|gpu
+=18|evaluation|التقييم|Evaluation|D
+why-evaluate|لماذا التقييم أهم من التدريب؟|Why evaluation matters more than training|cpu
+perplexity|Perplexity|Perplexity|cpu
+benchmarks|المعايير وكيف تخدعك|Benchmarks and how they mislead|cpu
+build-your-eval|ابنِ اختبارك الخاص|Build your own eval|cpu
+llm-as-judge|النموذج حَكمًا|LLM as judge|cpu
+statistical-significance|هل الفرق حقيقي؟|Is the difference real?|cpu
+=19|optimization|التكميم والتسريع|Quantization and Speed|D
+number-formats|FP32 وFP16 وINT4|FP32, FP16 and INT4|cpu
+quantization|التكميم من الصفر|Quantization from scratch|cpu
+gptq-and-awq|GPTQ وAWQ|GPTQ and AWQ|gpu
+gguf-and-llama-cpp|GGUF وllama.cpp|GGUF and llama.cpp|cpu
+pruning|التقليم|Pruning|cpu
+serving-throughput|سرعة الخدمة والدفعات|Serving speed and batching|cpu
+=20|infrastructure|العتاد والبنية التحتية|Hardware and Infrastructure|D
+cpu-gpu-tpu|CPU وGPU وTPU|CPU, GPU and TPU|cpu
+vram-math|حساب ذاكرة البطاقة|VRAM arithmetic|cpu
+cuda-setup|تجهيز CUDA|Setting up CUDA|gpu
+cloud-and-cost|السحابة والتكلفة|Cloud and cost|cpu
+distributed-training|التدريب الموزع|Distributed training|cpu
+energy-and-monitoring|الطاقة والمراقبة|Energy and monitoring|gpu
+=21|prompting-and-rag|Prompting وRAG والذاكرة|Prompting, RAG and Memory|E
+prompt-basics|كيف تكتب Prompt جيدًا؟|How to write a good prompt|read
+system-prompts|System Prompt|System prompts|cpu
+structured-output|مخرجات منظمة|Structured output|cpu
+vector-search|البحث المتجهي|Vector search|cpu
+rag-from-scratch|RAG من الصفر|RAG from scratch|cpu
+chunking-and-reranking|التقطيع وإعادة الترتيب|Chunking and reranking|cpu
+evaluating-rag|تقييم RAG|Evaluating RAG|cpu
+memory|ذاكرة المساعد|Assistant memory|cpu
+=22|agents|الوكلاء وMCP|Agents and MCP|E
+what-is-an-agent|ما هو الوكيل؟|What is an agent?|cpu
+tool-calling|استدعاء الأدوات|Tool calling|cpu
+agent-loop|حلقة الوكيل من الصفر|The agent loop from scratch|cpu
+planning|التخطيط والتصحيح|Planning and self-correction|cpu
+mcp|MCP|MCP|cpu
+multi-agent|الأنظمة متعددة الوكلاء|Multi-agent systems|cpu
+evaluating-agents|تقييم الوكلاء|Evaluating agents|cpu
+=23|mlops|النشر وMLOps|Deployment and MLOps|E
+serve-an-api|انشر نموذجك كـAPI|Serve your model as an API|cpu
+docker|Docker|Docker|cpu
+onnx|ONNX|ONNX|cpu
+experiment-tracking|تتبع التجارب|Experiment tracking|cpu
+monitoring-and-drift|المراقبة والانحراف|Monitoring and drift|cpu
+ci-for-models|CI للنماذج|CI for models|cpu
+=24|safety|السلامة والخصوصية والأخلاق|Safety, Privacy and Ethics|E
+bias-and-fairness|الانحياز والعدالة|Bias and fairness|cpu
+privacy|الخصوصية|Privacy|cpu
+prompt-injection|Prompt Injection|Prompt injection|cpu
+adversarial-examples|الأمثلة العدائية|Adversarial examples|cpu
+interpretability|تفسير النماذج|Interpretability|cpu
+model-cards|بطاقة النموذج والمسؤولية|Model cards and responsibility|read
+=25|robotics-and-world-models|الروبوتات ونماذج العالم|Robotics and World Models|E
+sense-plan-act|الإحساس والتخطيط والفعل|Sense, plan, act|cpu
+search-and-planning|البحث وتخطيط المسار|Search and path planning|cpu
+simulation|المحاكاة|Simulation|cpu
+world-models|نماذج العالم|World models|cpu
+jepa|JEPA|JEPA|cpu
+=26|research|البحث العلمي|Research|E
+reading-papers|كيف تقرأ ورقة علمية؟|How to read a paper|read
+research-question|من الفكرة إلى سؤال بحثي|From idea to research question|read
+experiment-design|تصميم التجربة وAblation|Experiment design and ablation|cpu
+reproducibility|إعادة النتائج|Reproducibility|cpu
+new-architectures|كيف تبتكر معمارية؟|How to invent an architecture|cpu
+writing-and-publishing|الكتابة والنشر|Writing and publishing|read

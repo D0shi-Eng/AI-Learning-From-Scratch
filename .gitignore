@@ -17,3 +17,6 @@ data/my*/
 *.pt
 *.safetensors
 *.gguf
+
+# إعدادات محلية
+.claude/

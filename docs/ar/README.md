@@ -1,0 +1,59 @@
+# منهج الدورة
+
+[English](../en/README.md)
+
+الجاهز الآن: 0 من 200 درسًا.
+
+**[الجولة السريعة](quick-tour/README.md)**: 13 فكرة قصيرة و4 مختبرات. ابدأ بها إن أردت نظرة عامة في ساعة.
+
+## أ. من الصفر
+
+| الوحدة | جاهز |
+|---|---|
+| [00. ابدأ هنا](00-start-here/README.md) | 0/5 |
+| [01. أساسيات الذكاء الاصطناعي](01-ai-fundamentals/README.md) | 0/7 |
+| [02. Python من الصفر](02-python/README.md) | 0/9 |
+| [03. الرياضيات للذكاء الاصطناعي](03-mathematics/README.md) | 0/11 |
+
+## ب. الأساس
+
+| الوحدة | جاهز |
+|---|---|
+| [04. البيانات](04-data/README.md) | 0/7 |
+| [05. تعلم الآلة](05-machine-learning/README.md) | 0/11 |
+| [06. الشبكات العصبية](06-neural-networks/README.md) | 0/10 |
+| [07. PyTorch](07-pytorch/README.md) | 0/7 |
+
+## ج. المجالات
+
+| الوحدة | جاهز |
+|---|---|
+| [08. الرؤية الحاسوبية](08-computer-vision/README.md) | 0/8 |
+| [09. معالجة اللغات والـTokenization](09-nlp/README.md) | 0/7 |
+| [10. المحولات](10-transformers/README.md) | 0/8 |
+| [11. النماذج اللغوية الكبيرة](11-llms/README.md) | 0/10 |
+| [12. الذكاء الاصطناعي التوليدي](12-generative-ai/README.md) | 0/7 |
+| [13. الصوت والكلام](13-audio/README.md) | 0/5 |
+| [14. تعدد الوسائط](14-multimodal/README.md) | 0/4 |
+| [15. التعلم المعزز](15-reinforcement-learning/README.md) | 0/7 |
+
+## د. درّب نموذجك
+
+| الوحدة | جاهز |
+|---|---|
+| [16. درّب نموذجك من الصفر](16-train-from-scratch/README.md) | 0/12 |
+| [17. الضبط الدقيق](17-fine-tuning/README.md) | 0/9 |
+| [18. التقييم](18-evaluation/README.md) | 0/6 |
+| [19. التكميم والتسريع](19-optimization/README.md) | 0/6 |
+| [20. العتاد والبنية التحتية](20-infrastructure/README.md) | 0/6 |
+
+## هـ. البناء والبحث
+
+| الوحدة | جاهز |
+|---|---|
+| [21. Prompting وRAG والذاكرة](21-prompting-and-rag/README.md) | 0/8 |
+| [22. الوكلاء وMCP](22-agents/README.md) | 0/7 |
+| [23. النشر وMLOps](23-mlops/README.md) | 0/6 |
+| [24. السلامة والخصوصية والأخلاق](24-safety/README.md) | 0/6 |
+| [25. الروبوتات ونماذج العالم](25-robotics-and-world-models/README.md) | 0/5 |
+| [26. البحث العلمي](26-research/README.md) | 0/6 |

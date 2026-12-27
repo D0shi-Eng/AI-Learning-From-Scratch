@@ -1,0 +1,4 @@
+/* الكود والمعادلات تبقى من اليسار إلى اليمين داخل الصفحات العربية */
+[dir="rtl"] pre, [dir="rtl"] code, [dir="rtl"] .arithmatex, [dir="rtl"] .katex { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] pre { text-align: left; }
+[dir="rtl"] .md-typeset { font-size: .85rem; line-height: 1.9; }
