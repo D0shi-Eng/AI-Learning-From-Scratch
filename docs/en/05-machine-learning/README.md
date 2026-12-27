@@ -6,14 +6,14 @@
 
 | Lesson | You need | Status |
 |---|---|---|
-| 1. Linear regression | 🟢 Any computer | 🚧 In progress |
-| 2. Logistic regression and classification | 🟢 Any computer | 🚧 In progress |
-| 3. Metrics: beyond accuracy | 🟢 Any computer | 🚧 In progress |
-| 4. Overfitting and regularisation | 🟢 Any computer | 🚧 In progress |
-| 5. KNN and Naive Bayes | 🟢 Any computer | 🚧 In progress |
-| 6. Decision trees | 🟢 Any computer | 🚧 In progress |
-| 7. Random forests and boosting | 🟢 Any computer | 🚧 In progress |
-| 8. Support vector machines | 🟢 Any computer | 🚧 In progress |
-| 9. Clustering and k-means | 🟢 Any computer | 🚧 In progress |
-| 10. Dimensionality reduction and PCA | 🟢 Any computer | 🚧 In progress |
-| 11. Model selection and tuning | 🟢 Any computer | 🚧 In progress |
+| 1. [Linear regression](01-linear-regression.md) | 🟢 Any computer | ✅ Ready |
+| 2. [Logistic regression and classification](02-logistic-regression.md) | 🟢 Any computer | ✅ Ready |
+| 3. [Metrics: beyond accuracy](03-metrics.md) | 🟢 Any computer | ✅ Ready |
+| 4. [Overfitting and regularisation](04-overfitting.md) | 🟢 Any computer | ✅ Ready |
+| 5. [KNN and Naive Bayes](05-knn-and-naive-bayes.md) | 🟢 Any computer | ✅ Ready |
+| 6. [Decision trees](06-decision-trees.md) | 🟢 Any computer | ✅ Ready |
+| 7. [Random forests and boosting](07-random-forest-and-boosting.md) | 🟢 Any computer | ✅ Ready |
+| 8. [Support vector machines](08-svm.md) | 🟢 Any computer | ✅ Ready |
+| 9. [Clustering and k-means](09-clustering.md) | 🟢 Any computer | ✅ Ready |
+| 10. [Dimensionality reduction and PCA](10-pca.md) | 🟢 Any computer | ✅ Ready |
+| 11. [Model selection and tuning](11-model-selection.md) | 🟢 Any computer | ✅ Ready |

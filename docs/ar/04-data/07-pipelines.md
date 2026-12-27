@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/04-data/07-pipelines.md) · [السابق: وسم البيانات وجودتها](../04-data/06-labeling.md)
+[الفهرس](README.md) · [English](../../en/04-data/07-pipelines.md) · [السابق: وسم البيانات وجودتها](../04-data/06-labeling.md) · [التالي: الانحدار الخطي](../05-machine-learning/01-linear-regression.md)
 <!-- /nav -->
 
 # بناء خط بيانات قابل للإعادة
@@ -177,5 +177,5 @@ stopped: duplicate ids; labels outside 0 and 1
 3. Pineau et al. (2020)، [Improving Reproducibility in Machine Learning Research](https://arxiv.org/abs/2003.12206)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/04-data/07-pipelines.md) · [السابق: وسم البيانات وجودتها](../04-data/06-labeling.md)
+[الفهرس](README.md) · [English](../../en/04-data/07-pipelines.md) · [السابق: وسم البيانات وجودتها](../04-data/06-labeling.md) · [التالي: الانحدار الخطي](../05-machine-learning/01-linear-regression.md)
 <!-- /nav -->

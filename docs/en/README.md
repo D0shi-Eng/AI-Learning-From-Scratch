@@ -2,7 +2,7 @@
 
 [العربية](../ar/README.md)
 
-Ready now: 39 of 200 lessons.
+Ready now: 50 of 200 lessons.
 
 **[Quick tour](quick-tour/README.md)**: 13 short ideas and 4 labs. Start here for an overview in about an hour.
 
@@ -20,7 +20,7 @@ Ready now: 39 of 200 lessons.
 | Module | Ready |
 |---|---|
 | [04. Data](04-data/README.md) | 7/7 |
-| [05. Machine Learning](05-machine-learning/README.md) | 0/11 |
+| [05. Machine Learning](05-machine-learning/README.md) | 11/11 |
 | [06. Neural Networks](06-neural-networks/README.md) | 0/10 |
 | [07. PyTorch](07-pytorch/README.md) | 0/7 |
 

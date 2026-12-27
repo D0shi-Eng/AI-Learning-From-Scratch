@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/04-data/07-pipelines.md) · [Previous: Labelling and label quality](../04-data/06-labeling.md)
+[Contents](README.md) · [العربية](../../ar/04-data/07-pipelines.md) · [Previous: Labelling and label quality](../04-data/06-labeling.md) · [Next: Linear regression](../05-machine-learning/01-linear-regression.md)
 <!-- /nav -->
 
 # Building a reproducible data pipeline
@@ -177,5 +177,5 @@ Only the patient number `p17`, so all of that patient's images stay in one part.
 3. Pineau et al. (2020), [Improving Reproducibility in Machine Learning Research](https://arxiv.org/abs/2003.12206)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/04-data/07-pipelines.md) · [Previous: Labelling and label quality](../04-data/06-labeling.md)
+[Contents](README.md) · [العربية](../../ar/04-data/07-pipelines.md) · [Previous: Labelling and label quality](../04-data/06-labeling.md) · [Next: Linear regression](../05-machine-learning/01-linear-regression.md)
 <!-- /nav -->
