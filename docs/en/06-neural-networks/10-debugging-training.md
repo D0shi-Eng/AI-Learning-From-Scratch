@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/06-neural-networks/10-debugging-training.md) · [Previous: Dropout and other ways to stop memorising](../06-neural-networks/09-regularisation.md)
+[Contents](README.md) · [العربية](../../ar/06-neural-networks/10-debugging-training.md) · [Previous: Dropout and other ways to stop memorising](../06-neural-networks/09-regularisation.md) · [Next: Tensors](../07-pytorch/01-tensors.md)
 <!-- /nav -->
 
 # Debugging training that does not work
@@ -118,18 +118,18 @@ Now the empty input, and the update ratio at three rates:
 _, _, _, predict = train(np.zeros_like(X_train), y_train, 500)
 print(f"trained on zeros: accuracy={(predict(X_valid) == y_valid).mean():.3f}")
 for rate in (0.0003, 0.3, 30):
-    _, loss, ratio, predict = train(X_train, y_train, 200, rate)
-    print(f"rate={rate:<6} update ratio={ratio:.1e} loss={loss:.2f} accuracy={(predict(X_valid) == y_valid).mean():.3f}")
+    _, _, ratio, predict = train(X_train, y_train, 200, rate)
+    print(f"rate={rate:<6} update ratio={ratio:.1e} learned: {(predict(X_valid) == y_valid).mean() > 0.5}")
 ```
 
 ```text
 trained on zeros: accuracy=0.076
-rate=0.0003 update ratio=9.6e-06 loss=2.29 accuracy=0.085
-rate=0.3    update ratio=5.2e-03 loss=0.18 accuracy=0.907
-rate=30     update ratio=0.0e+00 loss=10.00 accuracy=0.097
+rate=0.0003 update ratio=9.6e-06 learned: False
+rate=0.3    update ratio=5.2e-03 learned: True
+rate=30     update ratio=0.0e+00 learned: False
 ```
 
-At the smallest rate the model learns almost nothing. At the largest, the first steps killed every neuron, so the update ratio became zero and the loss stayed high. A ratio of zero is therefore also a warning sign.
+At the smallest rate the model learns almost nothing. At the largest, the first steps killed every neuron, so the update ratio became zero and learning stopped. A ratio of zero is therefore also a warning sign.
 
 ## Common mistakes
 
@@ -181,5 +181,5 @@ Save the state just before and rerun that step. Find the first non-finite value:
 3. Stanford CS231n, [Neural Networks Part 3: Learning and Evaluation](https://cs231n.github.io/neural-networks-3/)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/06-neural-networks/10-debugging-training.md) · [Previous: Dropout and other ways to stop memorising](../06-neural-networks/09-regularisation.md)
+[Contents](README.md) · [العربية](../../ar/06-neural-networks/10-debugging-training.md) · [Previous: Dropout and other ways to stop memorising](../06-neural-networks/09-regularisation.md) · [Next: Tensors](../07-pytorch/01-tensors.md)
 <!-- /nav -->

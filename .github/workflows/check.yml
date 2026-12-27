@@ -20,6 +20,8 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+      # نسخة المعالج فقط: أصغر بكثير، ولا بطاقة رسومية على خوادم الفحص
+      - run: pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests
       - run: python tools/course.py check

@@ -6,10 +6,10 @@
 
 | Lesson | You need | Status |
 |---|---|---|
-| 1. Tensors | 🟢 Any computer | 🚧 In progress |
-| 2. Autograd | 🟢 Any computer | 🚧 In progress |
-| 3. Building models with nn.Module | 🟢 Any computer | 🚧 In progress |
-| 4. The complete training loop | 🟢 Any computer | 🚧 In progress |
-| 5. Dataset and DataLoader | 🟢 Any computer | 🚧 In progress |
-| 6. GPUs and mixed precision | 🔴 GPU | 🚧 In progress |
-| 7. Saving models and reproducing results | 🟢 Any computer | 🚧 In progress |
+| 1. [Tensors](01-tensors.md) | 🟢 Any computer | ✅ Ready |
+| 2. [Autograd](02-autograd.md) | 🟢 Any computer | ✅ Ready |
+| 3. [Building models with nn.Module](03-modules.md) | 🟢 Any computer | ✅ Ready |
+| 4. [The complete training loop](04-training-loop.md) | 🟢 Any computer | ✅ Ready |
+| 5. [Dataset and DataLoader](05-datasets-and-loaders.md) | 🟢 Any computer | ✅ Ready |
+| 6. [GPUs and mixed precision](06-gpu-and-mixed-precision.md) | 🔴 GPU | ✅ Ready |
+| 7. [Saving models and reproducing results](07-saving-and-reproducibility.md) | 🟢 Any computer | ✅ Ready |

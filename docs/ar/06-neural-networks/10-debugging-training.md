@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/06-neural-networks/10-debugging-training.md) · [السابق: Dropout وتقنيات منع الحفظ](../06-neural-networks/09-regularisation.md)
+[الفهرس](README.md) · [English](../../en/06-neural-networks/10-debugging-training.md) · [السابق: Dropout وتقنيات منع الحفظ](../06-neural-networks/09-regularisation.md) · [التالي: الموترات](../07-pytorch/01-tensors.md)
 <!-- /nav -->
 
 # تشخيص تدريب لا يعمل
@@ -118,18 +118,18 @@ tiny rate           2.41     2.3118          0.082
 _, _, _, predict = train(np.zeros_like(X_train), y_train, 500)
 print(f"trained on zeros: accuracy={(predict(X_valid) == y_valid).mean():.3f}")
 for rate in (0.0003, 0.3, 30):
-    _, loss, ratio, predict = train(X_train, y_train, 200, rate)
-    print(f"rate={rate:<6} update ratio={ratio:.1e} loss={loss:.2f} accuracy={(predict(X_valid) == y_valid).mean():.3f}")
+    _, _, ratio, predict = train(X_train, y_train, 200, rate)
+    print(f"rate={rate:<6} update ratio={ratio:.1e} learned: {(predict(X_valid) == y_valid).mean() > 0.5}")
 ```
 
 ```text
 trained on zeros: accuracy=0.076
-rate=0.0003 update ratio=9.6e-06 loss=2.29 accuracy=0.085
-rate=0.3    update ratio=5.2e-03 loss=0.18 accuracy=0.907
-rate=30     update ratio=0.0e+00 loss=10.00 accuracy=0.097
+rate=0.0003 update ratio=9.6e-06 learned: False
+rate=0.3    update ratio=5.2e-03 learned: True
+rate=30     update ratio=0.0e+00 learned: False
 ```
 
-مع المعدل الأصغر لا يتعلم النموذج شيئًا يذكر. ومع الأكبر قُتلت كل الخلايا من الخطوات الأولى، فأصبحت نسبة التحديث صفرًا والخسارة عالية. النسبة الصفرية إذن علامة خطر أيضًا.
+مع المعدل الأصغر لا يتعلم النموذج شيئًا يذكر. ومع الأكبر قُتلت كل الخلايا من الخطوات الأولى، فأصبحت نسبة التحديث صفرًا وتوقف التعلم. النسبة الصفرية إذن علامة خطر أيضًا.
 
 ## أخطاء شائعة
 
@@ -181,5 +181,5 @@ rate=30     update ratio=0.0e+00 loss=10.00 accuracy=0.097
 3. Stanford CS231n، [Neural Networks Part 3: Learning and Evaluation](https://cs231n.github.io/neural-networks-3/)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/06-neural-networks/10-debugging-training.md) · [السابق: Dropout وتقنيات منع الحفظ](../06-neural-networks/09-regularisation.md)
+[الفهرس](README.md) · [English](../../en/06-neural-networks/10-debugging-training.md) · [السابق: Dropout وتقنيات منع الحفظ](../06-neural-networks/09-regularisation.md) · [التالي: الموترات](../07-pytorch/01-tensors.md)
 <!-- /nav -->
