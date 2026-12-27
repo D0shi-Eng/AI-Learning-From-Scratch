@@ -61,6 +61,9 @@ LINK = re.compile(r"\]\(([^)\s]+)\)")
 CODE = re.compile(r"(<!-- skip:[^>]*-->\n)?```python\n(.*?)```(?:\n+```text\n(.*?)```)?", re.S)
 
 
+WORKERS = 4  # عدد الصفحات التي تعمل معًا
+
+
 def load(path=ROOT / "curriculum.psv"):
     modules = []
     for row in path.read_text(encoding="utf-8").splitlines():
@@ -184,7 +187,10 @@ def execute(path):
         return []
     mark = "\x1e"
     script = f"\nprint({mark!r}, end='')\n".join(block[2] for block in blocks)
-    env = {**os.environ, "PYTHONUTF8": "1", "MPLBACKEND": "Agg", "PYTHONPATH": str(ROOT)}
+    # الصفحات تعمل بالتوازي: لو فتحت كل صفحة خيوطًا بعدد النوى لتزاحمت وتجاوزت المهلة على الخوادم الصغيرة
+    threads = str(max(1, (os.cpu_count() or 1) // WORKERS))
+    env = {"OMP_NUM_THREADS": threads, "OPENBLAS_NUM_THREADS": threads, "MKL_NUM_THREADS": threads,
+           **os.environ, "PYTHONUTF8": "1", "MPLBACKEND": "Agg", "PYTHONPATH": str(ROOT)}
     with TemporaryDirectory() as folder:
         file = Path(folder, "lesson.py")
         file.write_text(script, encoding="utf-8")
@@ -226,7 +232,7 @@ def record(modules, text):
 def run(modules, text="", action=run_page):
     pages = [p for lang in LANGS for m, l in written(modules, lang)
              if text in (p := DOCS / lang / m.folder / l.file).as_posix()]
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(WORKERS) as pool:
         problems = [x for found in pool.map(action, pages) for x in found]
     print(f"ran {len(pages)} pages")
     return problems
