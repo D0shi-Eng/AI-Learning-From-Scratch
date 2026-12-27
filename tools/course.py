@@ -187,8 +187,9 @@ def execute(path):
         return []
     mark = "\x1e"
     script = f"\nprint({mark!r}, end='')\n".join(block[2] for block in blocks)
-    # الصفحات تعمل بالتوازي: لو فتحت كل صفحة خيوطًا بعدد النوى لتزاحمت وتجاوزت المهلة على الخوادم الصغيرة
-    threads = str(max(1, (os.cpu_count() or 1) // WORKERS))
+    # الصفحات تعمل بالتوازي: لو فتحت كل صفحة خيوطًا بعدد النوى لتزاحمت وتجاوزت المهلة.
+    # والنماذج الصغيرة في الدروس لا تكسب شيئًا بعد خيطين، بل تبطؤ بالتزاحم على الأجهزة الكبيرة
+    threads = str(max(1, min(2, (os.cpu_count() or 1) // WORKERS)))
     env = {"OMP_NUM_THREADS": threads, "OPENBLAS_NUM_THREADS": threads, "MKL_NUM_THREADS": threads,
            **os.environ, "PYTHONUTF8": "1", "MPLBACKEND": "Agg", "PYTHONPATH": str(ROOT)}
     with TemporaryDirectory() as folder:

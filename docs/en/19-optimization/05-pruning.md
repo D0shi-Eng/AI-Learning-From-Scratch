@@ -44,7 +44,6 @@ Four weights $[0.3, -0.05, 0.1, -0.4]$ with the 2:4 pattern: we remove the two s
 ## Try it in code
 
 ```python
-import time
 import torch
 from labs.llm.compress import prune
 
@@ -57,27 +56,19 @@ print("2:4 pattern:  ", two_four.tolist())
 
 torch.manual_seed(0)
 big = torch.randn(1024, 1024)
-x = torch.randn(1024, 64)
-def seconds(m):
-    m @ x                                  # warm up before measuring
-    runs = []
-    for _ in range(3):
-        start = time.perf_counter()
-        for _ in range(20):
-            m @ x
-        runs.append(time.perf_counter() - start)
-    return min(runs)
-dense, sparse = seconds(big), seconds(prune(big, 0.5))
-print("half zeros is not twice as fast:", sparse > 0.5 * dense)
+sparse = prune(big, 0.5)
+print("share of zeros:", (sparse == 0).float().mean().item())
+print("stored size unchanged:", sparse.nbytes == big.nbytes, f"({sparse.nbytes / 2 ** 20:.0f} MiB each)")
 ```
 
 ```text
 magnitude 50%: [[0.30000001192092896, -0.5, 0.4000000059604645, -0.6000000238418579, 0.0, 0.0, 0.0, 0.0]]
 2:4 pattern:   [[0.0, -0.5, 0.0, -0.6000000238418579, 0.0, 0.05000000074505806, 0.0, 0.029999999329447746]]
-half zeros is not twice as fast: True
+share of zeros: 0.5
+stored size unchanged: True (4 MiB each)
 ```
 
-Magnitude pruning over the whole row removed the four smallest weights wherever they were, while 2:4 removed two of every four. Multiplying a matrix half full of zeros takes about the same time: the processor does not know they are zeros. Now our real model:
+Magnitude pruning over the whole row removed the four smallest weights wherever they were, while 2:4 removed two of every four. The pruned matrix keeps the same size in memory, and an ordinary multiply visits every entry, zeros included, because the processor does not know they are zeros. That is why unstructured pruning alone does not speed things up. Now our real model:
 
 <!-- skip: needs the trained model and a graphics card -->
 ```python

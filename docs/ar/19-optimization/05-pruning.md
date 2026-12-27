@@ -44,7 +44,6 @@ flowchart LR
 ## جرّبها بالكود
 
 ```python
-import time
 import torch
 from labs.llm.compress import prune
 
@@ -57,27 +56,19 @@ print("2:4 pattern:  ", two_four.tolist())
 
 torch.manual_seed(0)
 big = torch.randn(1024, 1024)
-x = torch.randn(1024, 64)
-def seconds(m):
-    m @ x                                  # تسخين قبل القياس
-    runs = []
-    for _ in range(3):
-        start = time.perf_counter()
-        for _ in range(20):
-            m @ x
-        runs.append(time.perf_counter() - start)
-    return min(runs)
-dense, sparse = seconds(big), seconds(prune(big, 0.5))
-print("half zeros is not twice as fast:", sparse > 0.5 * dense)
+sparse = prune(big, 0.5)
+print("share of zeros:", (sparse == 0).float().mean().item())
+print("stored size unchanged:", sparse.nbytes == big.nbytes, f"({sparse.nbytes / 2 ** 20:.0f} MiB each)")
 ```
 
 ```text
 magnitude 50%: [[0.30000001192092896, -0.5, 0.4000000059604645, -0.6000000238418579, 0.0, 0.0, 0.0, 0.0]]
 2:4 pattern:   [[0.0, -0.5, 0.0, -0.6000000238418579, 0.0, 0.05000000074505806, 0.0, 0.029999999329447746]]
-half zeros is not twice as fast: True
+share of zeros: 0.5
+stored size unchanged: True (4 MiB each)
 ```
 
-التقليم بالمقدار على الصف كله حذف أصغر أربعة أوزان أينما كانت، أما 2:4 فحذف اثنين من كل أربعة. وضرب مصفوفة نصفها أصفار يأخذ الوقت نفسه تقريبًا: المعالج لا يعرف أنها أصفار. والآن نموذجنا الحقيقي:
+التقليم بالمقدار على الصف كله حذف أصغر أربعة أوزان أينما كانت، أما 2:4 فحذف اثنين من كل أربعة. والمصفوفة المقلمة تبقى بالحجم نفسه في الذاكرة، والضرب العادي يمر على كل خاناتها، الأصفار معها، لأن المعالج لا يعرف أنها أصفار. لهذا لا يسرع التقليم غير المنظم وحده. والآن نموذجنا الحقيقي:
 
 <!-- skip: needs the trained model and a graphics card -->
 ```python

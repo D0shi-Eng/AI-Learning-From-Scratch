@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/07-pytorch/07-saving-and-reproducibility.md) · [Previous: GPUs and mixed precision](../07-pytorch/06-gpu-and-mixed-precision.md) · [Next: Define your model's goal](../16-train-from-scratch/01-define-the-goal.md)
+[Contents](README.md) · [العربية](../../ar/07-pytorch/07-saving-and-reproducibility.md) · [Previous: GPUs and mixed precision](../07-pytorch/06-gpu-and-mixed-precision.md) · [Next: Images are numbers](../08-computer-vision/01-images-as-numbers.md)
 <!-- /nav -->
 
 # Saving models and reproducing results
@@ -172,5 +172,5 @@ A mean of 89.0% with a deviation of 1.9% over five seeds. Publishing 92% alone i
 3. Hugging Face, [Safetensors](https://huggingface.co/docs/safetensors/index)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/07-pytorch/07-saving-and-reproducibility.md) · [Previous: GPUs and mixed precision](../07-pytorch/06-gpu-and-mixed-precision.md) · [Next: Define your model's goal](../16-train-from-scratch/01-define-the-goal.md)
+[Contents](README.md) · [العربية](../../ar/07-pytorch/07-saving-and-reproducibility.md) · [Previous: GPUs and mixed precision](../07-pytorch/06-gpu-and-mixed-precision.md) · [Next: Images are numbers](../08-computer-vision/01-images-as-numbers.md)
 <!-- /nav -->
