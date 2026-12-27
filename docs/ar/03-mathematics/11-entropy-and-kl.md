@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/03-mathematics/11-entropy-and-kl.md) · [السابق: اللوغاريتم وSoftmax](../03-mathematics/10-logs-and-softmax.md)
+[الفهرس](README.md) · [English](../../en/03-mathematics/11-entropy-and-kl.md) · [السابق: اللوغاريتم وSoftmax](../03-mathematics/10-logs-and-softmax.md) · [التالي: من أين تأتي البيانات؟](../04-data/01-where-data-comes-from.md)
 <!-- /nav -->
 
 # الإنتروبيا وCross-Entropy وKL
@@ -160,5 +160,5 @@ $\log_2 6 \approx 2.585$. عندما تتساوى الاحتمالات تكون 
 3. Goodfellow, Bengio, Courville، [Deep Learning, chapter 3](https://www.deeplearningbook.org/contents/prob.html)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/03-mathematics/11-entropy-and-kl.md) · [السابق: اللوغاريتم وSoftmax](../03-mathematics/10-logs-and-softmax.md)
+[الفهرس](README.md) · [English](../../en/03-mathematics/11-entropy-and-kl.md) · [السابق: اللوغاريتم وSoftmax](../03-mathematics/10-logs-and-softmax.md) · [التالي: من أين تأتي البيانات؟](../04-data/01-where-data-comes-from.md)
 <!-- /nav -->

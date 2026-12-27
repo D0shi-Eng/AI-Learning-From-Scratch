@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/03-mathematics/11-entropy-and-kl.md) · [Previous: Logarithms and softmax](../03-mathematics/10-logs-and-softmax.md)
+[Contents](README.md) · [العربية](../../ar/03-mathematics/11-entropy-and-kl.md) · [Previous: Logarithms and softmax](../03-mathematics/10-logs-and-softmax.md) · [Next: Where does data come from?](../04-data/01-where-data-comes-from.md)
 <!-- /nav -->
 
 # Entropy, cross-entropy and KL
@@ -160,5 +160,5 @@ The losses are 0.693 and 2.079, the average is 1.386, and the perplexity is 4. N
 3. Goodfellow, Bengio, Courville, [Deep Learning, chapter 3](https://www.deeplearningbook.org/contents/prob.html)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/03-mathematics/11-entropy-and-kl.md) · [Previous: Logarithms and softmax](../03-mathematics/10-logs-and-softmax.md)
+[Contents](README.md) · [العربية](../../ar/03-mathematics/11-entropy-and-kl.md) · [Previous: Logarithms and softmax](../03-mathematics/10-logs-and-softmax.md) · [Next: Where does data come from?](../04-data/01-where-data-comes-from.md)
 <!-- /nav -->
