@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/05-machine-learning/11-model-selection.md) · [Previous: Dimensionality reduction and PCA](../05-machine-learning/10-pca.md)
+[Contents](README.md) · [العربية](../../ar/05-machine-learning/11-model-selection.md) · [Previous: Dimensionality reduction and PCA](../05-machine-learning/10-pca.md) · [Next: The artificial neuron](../06-neural-networks/01-the-neuron.md)
 <!-- /nav -->
 
 # Model selection and tuning
@@ -175,5 +175,5 @@ Nested cross-validation: an inner loop chooses the settings, and an outer loop m
 3. Cawley, Talbot (2010), [On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation](https://www.jmlr.org/papers/v11/cawley10a.html)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/05-machine-learning/11-model-selection.md) · [Previous: Dimensionality reduction and PCA](../05-machine-learning/10-pca.md)
+[Contents](README.md) · [العربية](../../ar/05-machine-learning/11-model-selection.md) · [Previous: Dimensionality reduction and PCA](../05-machine-learning/10-pca.md) · [Next: The artificial neuron](../06-neural-networks/01-the-neuron.md)
 <!-- /nav -->

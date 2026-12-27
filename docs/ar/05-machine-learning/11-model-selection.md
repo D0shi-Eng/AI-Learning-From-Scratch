@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/05-machine-learning/11-model-selection.md) · [السابق: تقليل الأبعاد وPCA](../05-machine-learning/10-pca.md)
+[الفهرس](README.md) · [English](../../en/05-machine-learning/11-model-selection.md) · [السابق: تقليل الأبعاد وPCA](../05-machine-learning/10-pca.md) · [التالي: العصبون الاصطناعي](../06-neural-networks/01-the-neuron.md)
 <!-- /nav -->
 
 # اختيار النموذج وضبطه
@@ -175,5 +175,5 @@ A. الفرق أصغر بكثير من عدم اليقين، والسرعة فر
 3. Cawley, Talbot (2010)، [On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation](https://www.jmlr.org/papers/v11/cawley10a.html)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/05-machine-learning/11-model-selection.md) · [السابق: تقليل الأبعاد وPCA](../05-machine-learning/10-pca.md)
+[الفهرس](README.md) · [English](../../en/05-machine-learning/11-model-selection.md) · [السابق: تقليل الأبعاد وPCA](../05-machine-learning/10-pca.md) · [التالي: العصبون الاصطناعي](../06-neural-networks/01-the-neuron.md)
 <!-- /nav -->
