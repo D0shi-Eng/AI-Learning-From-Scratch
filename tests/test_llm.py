@@ -137,5 +137,44 @@ class EvaluateTests(unittest.TestCase):
         self.assertAlmostEqual(cohen_kappa(list("abab"), list("aabb")), 0.0)
 
 
+class CompressTests(unittest.TestCase):
+    def test_gptq_and_awq_beat_rounding_on_output_error(self):
+        from labs.llm.compress import awq, gptq, output_error, quantize_rtn
+        g = torch.Generator().manual_seed(0)
+        x = torch.randn(512, 64, generator=g) * torch.linspace(0.1, 3, 64)   # قنوات بأحجام مختلفة كما في الشبكات
+        w = torch.randn(32, 64, generator=g)
+        H = 2 * x.T @ x / len(x)
+        rtn = output_error(w, quantize_rtn(w, 3, 32), H)
+        self.assertLess(output_error(w, gptq(w, H, 3, 32), H), rtn)
+        self.assertLessEqual(output_error(w, awq(w, H, x.abs().mean(0), 3, 32), H), rtn + 1e-6)
+
+    def test_prune_ratio(self):
+        from labs.llm.compress import prune
+        w = torch.arange(1.0, 101.0).reshape(10, 10)
+        self.assertEqual(int((prune(w, 0.3) == 0).sum()), 30)
+
+    def test_cache_matches_plain_generation(self):
+        from labs.llm.serve import generate_cached
+        torch.manual_seed(0)
+        model = GPT(Config(vocab=50, context=32, width=32, layers=2, heads=4)).eval()
+        for p in model.parameters():
+            p.data.normal_(0, 0.5)          # أوزان كبيرة كي يؤثر الانتباه في الرمز التالي فيكشف أي خطأ في الذاكرة
+        start = torch.randint(0, 50, (2, 5))
+        self.assertTrue(torch.equal(generate_cached(model, start, 10), model.generate(start, 10, temperature=0)))
+
+
+class GGUFTests(unittest.TestCase):
+    def test_round_trip(self):
+        import os, tempfile
+        import numpy as np
+        from labs.llm.gguf import read_header, write
+        path = os.path.join(tempfile.mkdtemp(), "m.gguf")
+        write(path, {"general.architecture": "gpt", "gpt.context_length": 128}, {"a": np.ones((3, 5)), "b": np.zeros(7)})
+        version, meta, info = read_header(path)
+        self.assertEqual((version, meta["gpt.context_length"]), (3, 128))
+        self.assertEqual([(n, s, t) for n, s, t, _ in info], [("a", (5, 3), "F32"), ("b", (7,), "F32")])
+        self.assertEqual(info[1][3] % 32, 0)
+
+
 if __name__ == "__main__":
     unittest.main()

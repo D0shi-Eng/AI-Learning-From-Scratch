@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/18-evaluation/06-statistical-significance.md) · [السابق: النموذج حَكمًا](../18-evaluation/05-llm-as-judge.md)
+[الفهرس](README.md) · [English](../../en/18-evaluation/06-statistical-significance.md) · [السابق: النموذج حَكمًا](../18-evaluation/05-llm-as-judge.md) · [التالي: FP32 وFP16 وINT4](../19-optimization/01-number-formats.md)
 <!-- /nav -->
 
 # هل الفرق حقيقي؟
@@ -161,5 +161,5 @@ difference interval=[-0.040, 0.040] only full right=20 only LoRA right=20 p=1.00
 4. Madaan et al. (2024)، [Quantifying Variance in Evaluation Benchmarks](https://arxiv.org/abs/2406.10229)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/18-evaluation/06-statistical-significance.md) · [السابق: النموذج حَكمًا](../18-evaluation/05-llm-as-judge.md)
+[الفهرس](README.md) · [English](../../en/18-evaluation/06-statistical-significance.md) · [السابق: النموذج حَكمًا](../18-evaluation/05-llm-as-judge.md) · [التالي: FP32 وFP16 وINT4](../19-optimization/01-number-formats.md)
 <!-- /nav -->

@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/18-evaluation/06-statistical-significance.md) · [Previous: LLM as judge](../18-evaluation/05-llm-as-judge.md)
+[Contents](README.md) · [العربية](../../ar/18-evaluation/06-statistical-significance.md) · [Previous: LLM as judge](../18-evaluation/05-llm-as-judge.md) · [Next: FP32, FP16 and INT4](../19-optimization/01-number-formats.md)
 <!-- /nav -->
 
 # Is the difference real?
@@ -161,5 +161,5 @@ Because examples only resolve the spread of the test. The spread of training its
 4. Madaan et al. (2024), [Quantifying Variance in Evaluation Benchmarks](https://arxiv.org/abs/2406.10229)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/18-evaluation/06-statistical-significance.md) · [Previous: LLM as judge](../18-evaluation/05-llm-as-judge.md)
+[Contents](README.md) · [العربية](../../ar/18-evaluation/06-statistical-significance.md) · [Previous: LLM as judge](../18-evaluation/05-llm-as-judge.md) · [Next: FP32, FP16 and INT4](../19-optimization/01-number-formats.md)
 <!-- /nav -->
