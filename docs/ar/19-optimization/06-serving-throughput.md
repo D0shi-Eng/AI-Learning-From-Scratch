@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/19-optimization/06-serving-throughput.md) · [السابق: التقليم](../19-optimization/05-pruning.md)
+[الفهرس](README.md) · [English](../../en/19-optimization/06-serving-throughput.md) · [السابق: التقليم](../19-optimization/05-pruning.md) · [التالي: CPU وGPU وTPU](../20-infrastructure/01-cpu-gpu-tpu.md)
 <!-- /nav -->
 
 # سرعة الخدمة والدفعات
@@ -151,5 +151,5 @@ $40 \times 2 \times 5120 \times 2 = 819{,}200$ بايت لكل رمز، و$3.4$ 
 4. Yu et al. (2022)، [Orca: A Distributed Serving System for Transformer-Based Generative Models](https://www.usenix.org/conference/osdi22/presentation/yu)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/19-optimization/06-serving-throughput.md) · [السابق: التقليم](../19-optimization/05-pruning.md)
+[الفهرس](README.md) · [English](../../en/19-optimization/06-serving-throughput.md) · [السابق: التقليم](../19-optimization/05-pruning.md) · [التالي: CPU وGPU وTPU](../20-infrastructure/01-cpu-gpu-tpu.md)
 <!-- /nav -->

@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/19-optimization/06-serving-throughput.md) · [Previous: Pruning](../19-optimization/05-pruning.md)
+[Contents](README.md) · [العربية](../../ar/19-optimization/06-serving-throughput.md) · [Previous: Pruning](../19-optimization/05-pruning.md) · [Next: CPU, GPU and TPU](../20-infrastructure/01-cpu-gpu-tpu.md)
 <!-- /nav -->
 
 # Serving speed and batching
@@ -151,5 +151,5 @@ Because the weights are read from memory once per step whatever the number of re
 4. Yu et al. (2022), [Orca: A Distributed Serving System for Transformer-Based Generative Models](https://www.usenix.org/conference/osdi22/presentation/yu)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/19-optimization/06-serving-throughput.md) · [Previous: Pruning](../19-optimization/05-pruning.md)
+[Contents](README.md) · [العربية](../../ar/19-optimization/06-serving-throughput.md) · [Previous: Pruning](../19-optimization/05-pruning.md) · [Next: CPU, GPU and TPU](../20-infrastructure/01-cpu-gpu-tpu.md)
 <!-- /nav -->

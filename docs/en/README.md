@@ -2,7 +2,7 @@
 
 [العربية](../ar/README.md)
 
-Ready now: 100 of 200 lessons.
+Ready now: 106 of 200 lessons.
 
 **[Quick tour](quick-tour/README.md)**: 13 short ideas and 4 labs. Start here for an overview in about an hour.
 
@@ -45,7 +45,7 @@ Ready now: 100 of 200 lessons.
 | [17. Fine-Tuning](17-fine-tuning/README.md) | 9/9 |
 | [18. Evaluation](18-evaluation/README.md) | 6/6 |
 | [19. Quantization and Speed](19-optimization/README.md) | 6/6 |
-| [20. Hardware and Infrastructure](20-infrastructure/README.md) | 0/6 |
+| [20. Hardware and Infrastructure](20-infrastructure/README.md) | 6/6 |
 
 ## E. Build and research
 
