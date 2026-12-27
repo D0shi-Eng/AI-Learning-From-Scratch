@@ -77,5 +77,42 @@ class Model(unittest.TestCase):
         self.assertAlmostEqual(rate(1000, plan), 0.1)
 
 
+class FineTuneTests(unittest.TestCase):
+    def test_mask_covers_only_the_answer(self):
+        from labs.llm.finetune import END, encode
+        tok = Tokenizer.train("### Q\nhow many\n### A\n3\n" * 5, 270)
+        ids, mask = encode(tok, "how many", "3", context=64)
+        self.assertEqual(ids[-1], END)
+        self.assertEqual([i for i, m in zip(ids, mask) if m], tok.encode("3") + [END])
+
+    def test_lora_starts_as_the_base_and_merges_exactly(self):
+        import torch
+        from labs.llm.finetune import LoRALinear
+        torch.manual_seed(0)
+        base = torch.nn.Linear(8, 6)
+        lora = LoRALinear(base, rank=2)
+        x = torch.randn(3, 8)
+        self.assertTrue(torch.equal(lora(x), base(x)))
+        lora.B.data.normal_()
+        self.assertTrue(torch.allclose(lora.merged()(x), lora(x), atol=1e-5))
+
+    def test_nf4_beats_even_levels_on_normal_weights(self):
+        import torch
+        from labs.llm.finetune import NF4, dequantize, quantize
+        w = torch.randn(64, 64, generator=torch.Generator().manual_seed(0))
+        def error(levels):
+            codes, scale = quantize(w, levels)
+            return (dequantize(codes, scale, w.shape, levels) - w).pow(2).mean()
+        self.assertEqual(int(quantize(torch.zeros(64) + 1.0)[0].max()), 15)  # القيمة العظمى تصبح المستوى الأخير
+        self.assertLess(error(NF4), error(torch.linspace(-1, 1, 16)))
+
+    def test_dpo_rewards_the_margin_not_the_probability(self):
+        import torch
+        from labs.llm.finetune import dpo_loss
+        ref = torch.tensor([-1.0])
+        lower_both, _ = dpo_loss(ref - 5, ref - 10, ref, ref)
+        self.assertLess(lower_both.item(), dpo_loss(ref, ref, ref, ref)[0].item())   # هذا هو انزياح الاحتمال
+
+
 if __name__ == "__main__":
     unittest.main()

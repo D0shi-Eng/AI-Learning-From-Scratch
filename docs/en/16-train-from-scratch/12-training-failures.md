@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/16-train-from-scratch/12-training-failures.md) · [Previous: Planning a 100M model](../16-train-from-scratch/11-train-100m.md)
+[Contents](README.md) · [العربية](../../ar/16-train-from-scratch/12-training-failures.md) · [Previous: Planning a 100M model](../16-train-from-scratch/11-train-100m.md) · [Next: When should you fine-tune?](../17-fine-tuning/01-when-to-fine-tune.md)
 <!-- /nav -->
 
 # When training fails
@@ -137,5 +137,5 @@ In the code, not the data: the optimiser does not see the parameters, `zero_grad
 3. Zhang et al. (2022), [OPT: Open Pre-trained Transformer Language Models](https://arxiv.org/abs/2205.01068)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/16-train-from-scratch/12-training-failures.md) · [Previous: Planning a 100M model](../16-train-from-scratch/11-train-100m.md)
+[Contents](README.md) · [العربية](../../ar/16-train-from-scratch/12-training-failures.md) · [Previous: Planning a 100M model](../16-train-from-scratch/11-train-100m.md) · [Next: When should you fine-tune?](../17-fine-tuning/01-when-to-fine-tune.md)
 <!-- /nav -->

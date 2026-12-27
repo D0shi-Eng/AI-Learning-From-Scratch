@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/16-train-from-scratch/12-training-failures.md) · [السابق: خطة نموذج 100M](../16-train-from-scratch/11-train-100m.md)
+[الفهرس](README.md) · [English](../../en/16-train-from-scratch/12-training-failures.md) · [السابق: خطة نموذج 100M](../16-train-from-scratch/11-train-100m.md) · [التالي: متى تضبط النموذج؟](../17-fine-tuning/01-when-to-fine-tune.md)
 <!-- /nav -->
 
 # عندما يفشل التدريب
@@ -137,5 +137,5 @@ leak:          train=1.9 valid=1.9  fresh text=2.8
 3. Zhang et al. (2022)، [OPT: Open Pre-trained Transformer Language Models](https://arxiv.org/abs/2205.01068)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/16-train-from-scratch/12-training-failures.md) · [السابق: خطة نموذج 100M](../16-train-from-scratch/11-train-100m.md)
+[الفهرس](README.md) · [English](../../en/16-train-from-scratch/12-training-failures.md) · [السابق: خطة نموذج 100M](../16-train-from-scratch/11-train-100m.md) · [التالي: متى تضبط النموذج؟](../17-fine-tuning/01-when-to-fine-tune.md)
 <!-- /nav -->
