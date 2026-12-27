@@ -6,3 +6,4 @@ scikit-learn==1.10.0
 zensical==0.1.8
 detect-secrets==1.5.0
 torch==2.11.0
+pyarrow==27.0.0

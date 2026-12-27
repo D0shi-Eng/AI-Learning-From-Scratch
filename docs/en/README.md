@@ -2,7 +2,7 @@
 
 [العربية](../ar/README.md)
 
-Ready now: 67 of 200 lessons.
+Ready now: 79 of 200 lessons.
 
 **[Quick tour](quick-tour/README.md)**: 13 short ideas and 4 labs. Start here for an overview in about an hour.
 
@@ -41,7 +41,7 @@ Ready now: 67 of 200 lessons.
 
 | Module | Ready |
 |---|---|
-| [16. Train Your Model from Scratch](16-train-from-scratch/README.md) | 0/12 |
+| [16. Train Your Model from Scratch](16-train-from-scratch/README.md) | 12/12 |
 | [17. Fine-Tuning](17-fine-tuning/README.md) | 0/9 |
 | [18. Evaluation](18-evaluation/README.md) | 0/6 |
 | [19. Quantization and Speed](19-optimization/README.md) | 0/6 |

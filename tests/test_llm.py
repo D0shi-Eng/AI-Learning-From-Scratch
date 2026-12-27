@@ -1,0 +1,81 @@
+import unittest
+
+import torch
+
+from labs.llm.corpus import clean, deduplicate, is_valid, jaccard
+from labs.llm.model import GPT, SIZES, Config
+from labs.llm.tokenizer import Tokenizer
+from labs.llm.train import Plan, fit, rate, starts
+
+TEXT = "القطة تجلس على السجادة. والقطة تأكل السمك. The cat sat on the mat. The cat ate 123 fish!\n" * 20
+
+
+class Corpus(unittest.TestCase):
+    def test_clean_arabic(self):
+        self.assertEqual(clean("مـــرحبًا   بكم.\n\n في ﻻ؟\nالمراجع\nمواليد 1993"), "مرحبا بكم.\nفي لا؟")
+        self.assertEqual(clean("عنوان", sentences_only=False), "عنوان")
+
+    def test_dedup_and_split(self):
+        self.assertEqual(list(deduplicate(["a", "b", "a"])), ["a", "b"])
+        self.assertEqual(is_valid("doc-7"), is_valid("doc-7"))
+        self.assertAlmostEqual(sum(is_valid(i, 0.2) for i in range(5000)) / 5000, 0.2, delta=0.02)
+        self.assertEqual(jaccard("a b c d e f g", "a b c d e f h"), 2 / 4)  # 3 شرائح لكل نص، مشتركتان
+
+
+class Tokens(unittest.TestCase):
+    def test_round_trip_and_compression(self):
+        tok = Tokenizer.train(TEXT, 300)
+        self.assertEqual(tok.size, 300)
+        for text in (TEXT, "نص جديد لم يره 😀", ""):
+            self.assertEqual(tok.decode(tok.encode(text)), text)
+        self.assertLess(len(tok.encode(TEXT)), len(TEXT.encode("utf-8")) / 2)
+
+    def test_fast_training_matches_the_clear_version(self):
+        self.assertEqual(Tokenizer.train(TEXT, 330).merges, Tokenizer.train_slowly(TEXT, 330).merges)
+
+    def test_merges_never_cross_words(self):
+        tok = Tokenizer.train(TEXT, 320)
+        self.assertTrue(all(b" " not in tok.vocab[t][1:] for t in tok.vocab))
+
+
+class Model(unittest.TestCase):
+    def test_causal(self):
+        torch.manual_seed(0)
+        model = GPT(Config(vocab=50, context=16, width=32, layers=2, heads=4)).eval()
+        x = torch.randint(0, 50, (1, 16))
+        y = x.clone(); y[0, 10:] = (y[0, 10:] + 1) % 50
+        self.assertTrue(torch.allclose(model(x)[0, :10], model(y)[0, :10], atol=1e-6))
+        self.assertFalse(torch.allclose(model(x)[0, 10:], model(y)[0, 10:]))
+
+    def test_sizes(self):
+        self.assertTrue(0.8e6 < GPT(SIZES["1m"]).count() < 1.2e6)
+        self.assertTrue(8e6 < GPT(SIZES["10m"]).count() < 12e6)
+
+    def test_learns_a_repeating_text(self):
+        import numpy as np
+        tokens = np.array(list(range(20)) * 200, dtype=np.uint16)
+        config = Config(vocab=20, context=16, width=32, layers=2, heads=2)
+        _, history = fit(tokens, tokens, config, Plan(steps=150, batch=16, top=3e-3, warmup=10, every=150), log=lambda *_: None)
+        self.assertLess(history[-1]["valid"], 0.1)
+
+    def test_evaluation_covers_the_whole_file(self):
+        s = starts(10_000, 16, 20)
+        self.assertEqual((s[0], len(s)), (0, 20))
+        self.assertEqual(s[-1] + 17, 10_000)
+
+    def test_bigram_baseline(self):
+        import numpy as np
+        from labs.llm.report import bigram_loss
+        cycle = np.array([0, 1, 2] * 100, dtype=np.uint16)
+        self.assertLess(bigram_loss(cycle, cycle, 3, smoothing=1e-6), 1e-4)        # كل رمز يحدد التالي
+        noise = np.random.default_rng(0).integers(0, 3, 30000).astype(np.uint16)
+        self.assertAlmostEqual(bigram_loss(noise, noise[:3000], 3), np.log(3), delta=0.01)
+
+    def test_schedule(self):
+        plan = Plan(steps=1000, warmup=100, top=1.0)
+        self.assertAlmostEqual(rate(99, plan), 1.0)
+        self.assertAlmostEqual(rate(1000, plan), 0.1)
+
+
+if __name__ == "__main__":
+    unittest.main()

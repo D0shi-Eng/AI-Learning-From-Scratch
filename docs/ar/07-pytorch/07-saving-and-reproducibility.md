@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/07-pytorch/07-saving-and-reproducibility.md) · [السابق: بطاقة الرسوميات والدقة المختلطة](../07-pytorch/06-gpu-and-mixed-precision.md)
+[الفهرس](README.md) · [English](../../en/07-pytorch/07-saving-and-reproducibility.md) · [السابق: بطاقة الرسوميات والدقة المختلطة](../07-pytorch/06-gpu-and-mixed-precision.md) · [التالي: حدد هدف نموذجك](../16-train-from-scratch/01-define-the-goal.md)
 <!-- /nav -->
 
 # حفظ النماذج وإعادة النتائج
@@ -172,5 +172,5 @@ refused: UnpicklingError
 3. Hugging Face، [Safetensors](https://huggingface.co/docs/safetensors/index)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/07-pytorch/07-saving-and-reproducibility.md) · [السابق: بطاقة الرسوميات والدقة المختلطة](../07-pytorch/06-gpu-and-mixed-precision.md)
+[الفهرس](README.md) · [English](../../en/07-pytorch/07-saving-and-reproducibility.md) · [السابق: بطاقة الرسوميات والدقة المختلطة](../07-pytorch/06-gpu-and-mixed-precision.md) · [التالي: حدد هدف نموذجك](../16-train-from-scratch/01-define-the-goal.md)
 <!-- /nav -->

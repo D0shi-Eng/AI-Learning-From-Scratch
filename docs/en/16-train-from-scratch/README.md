@@ -6,15 +6,15 @@
 
 | Lesson | You need | Status |
 |---|---|---|
-| 1. Define your model's goal | 📖 Reading | 🚧 In progress |
-| 2. Collect a corpus | 🟢 Any computer | 🚧 In progress |
-| 3. Clean and deduplicate | 🟢 Any computer | 🚧 In progress |
-| 4. Train an Arabic and English tokenizer | 🟢 Any computer | 🚧 In progress |
-| 5. Design the architecture | 🟢 Any computer | 🚧 In progress |
-| 6. Estimate memory and time | 🟢 Any computer | 🚧 In progress |
-| 7. Write the transformer line by line | 🟢 Any computer | 🚧 In progress |
-| 8. Write the trainer | 🟢 Any computer | 🚧 In progress |
-| 9. Train a 1M model | 🟢 Any computer | 🚧 In progress |
-| 10. Train a 10M model | 🔴 GPU | 🚧 In progress |
-| 11. Planning a 100M model | 🔴 GPU | 🚧 In progress |
-| 12. When training fails | 🟢 Any computer | 🚧 In progress |
+| 1. [Define your model's goal](01-define-the-goal.md) | 📖 Reading | ✅ Ready |
+| 2. [Collect a corpus](02-collect-a-corpus.md) | 🟢 Any computer | ✅ Ready |
+| 3. [Clean and deduplicate](03-clean-and-deduplicate.md) | 🟢 Any computer | ✅ Ready |
+| 4. [Train an Arabic and English tokenizer](04-train-a-tokenizer.md) | 🟢 Any computer | ✅ Ready |
+| 5. [Design the architecture](05-design-the-architecture.md) | 🟢 Any computer | ✅ Ready |
+| 6. [Estimate memory and time](06-estimate-memory-and-time.md) | 🟢 Any computer | ✅ Ready |
+| 7. [Write the transformer line by line](07-write-the-model.md) | 🟢 Any computer | ✅ Ready |
+| 8. [Write the trainer](08-write-the-trainer.md) | 🟢 Any computer | ✅ Ready |
+| 9. [Train a 1M model](09-train-1m.md) | 🟢 Any computer | ✅ Ready |
+| 10. [Train a 10M model](10-train-10m.md) | 🔴 GPU | ✅ Ready |
+| 11. [Planning a 100M model](11-train-100m.md) | 🔴 GPU | ✅ Ready |
+| 12. [When training fails](12-training-failures.md) | 🟢 Any computer | ✅ Ready |
