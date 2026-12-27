@@ -114,5 +114,28 @@ class FineTuneTests(unittest.TestCase):
         self.assertLess(lower_both.item(), dpo_loss(ref, ref, ref, ref)[0].item())   # هذا هو انزياح الاحتمال
 
 
+class EvaluateTests(unittest.TestCase):
+    def test_perplexity_and_bits(self):
+        import math
+        from labs.llm.evaluate import bits_per_char, perplexity
+        self.assertAlmostEqual(perplexity(math.log(50)), 50)
+        self.assertAlmostEqual(bits_per_char(math.log(2) * 3, 3), 1.0)
+
+    def test_bootstrap_contains_the_mean(self):
+        from labs.llm.evaluate import bootstrap
+        low, high = bootstrap([1] * 80 + [0] * 20)
+        self.assertTrue(low < 0.8 < high and high - low < 0.2)
+
+    def test_mcnemar_ignores_agreements(self):
+        from labs.llm.evaluate import mcnemar
+        same = [1] * 50
+        self.assertEqual(mcnemar(same + [1] * 10, same + [0] * 10), (10, 0, 2 / 1024))
+
+    def test_kappa(self):
+        from labs.llm.evaluate import cohen_kappa
+        self.assertEqual(cohen_kappa(list("aabb"), list("aabb")), 1.0)
+        self.assertAlmostEqual(cohen_kappa(list("abab"), list("aabb")), 0.0)
+
+
 if __name__ == "__main__":
     unittest.main()

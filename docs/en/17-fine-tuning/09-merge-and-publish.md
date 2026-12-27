@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/17-fine-tuning/09-merge-and-publish.md) · [Previous: Forgetting and continual learning](../17-fine-tuning/08-continual-learning.md)
+[Contents](README.md) · [العربية](../../ar/17-fine-tuning/09-merge-and-publish.md) · [Previous: Forgetting and continual learning](../17-fine-tuning/08-continual-learning.md) · [Next: Why evaluation matters more than training](../18-evaluation/01-why-evaluate.md)
 <!-- /nav -->
 
 # Merging and publishing a model
@@ -190,5 +190,5 @@ It miscounts in about a third of cases; it understands only the `### Q / ### A` 
 3. Hugging Face, [Model Cards](https://huggingface.co/docs/hub/model-cards)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/17-fine-tuning/09-merge-and-publish.md) · [Previous: Forgetting and continual learning](../17-fine-tuning/08-continual-learning.md)
+[Contents](README.md) · [العربية](../../ar/17-fine-tuning/09-merge-and-publish.md) · [Previous: Forgetting and continual learning](../17-fine-tuning/08-continual-learning.md) · [Next: Why evaluation matters more than training](../18-evaluation/01-why-evaluate.md)
 <!-- /nav -->

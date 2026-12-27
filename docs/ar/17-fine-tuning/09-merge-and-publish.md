@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/17-fine-tuning/09-merge-and-publish.md) · [السابق: النسيان والتعلم المستمر](../17-fine-tuning/08-continual-learning.md)
+[الفهرس](README.md) · [English](../../en/17-fine-tuning/09-merge-and-publish.md) · [السابق: النسيان والتعلم المستمر](../17-fine-tuning/08-continual-learning.md) · [التالي: لماذا التقييم أهم من التدريب؟](../18-evaluation/01-why-evaluate.md)
 <!-- /nav -->
 
 # دمج النموذج ونشره
@@ -190,5 +190,5 @@ $7 \times 10^9 \times 2 = 14$ جيجابايت، وتُقسم عادة إلى ع
 3. Hugging Face، [Model Cards](https://huggingface.co/docs/hub/model-cards)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/17-fine-tuning/09-merge-and-publish.md) · [السابق: النسيان والتعلم المستمر](../17-fine-tuning/08-continual-learning.md)
+[الفهرس](README.md) · [English](../../en/17-fine-tuning/09-merge-and-publish.md) · [السابق: النسيان والتعلم المستمر](../17-fine-tuning/08-continual-learning.md) · [التالي: لماذا التقييم أهم من التدريب؟](../18-evaluation/01-why-evaluate.md)
 <!-- /nav -->

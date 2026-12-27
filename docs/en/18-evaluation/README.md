@@ -6,9 +6,9 @@
 
 | Lesson | You need | Status |
 |---|---|---|
-| 1. Why evaluation matters more than training | 🟢 Any computer | 🚧 In progress |
-| 2. Perplexity | 🟢 Any computer | 🚧 In progress |
-| 3. Benchmarks and how they mislead | 🟢 Any computer | 🚧 In progress |
-| 4. Build your own eval | 🟢 Any computer | 🚧 In progress |
-| 5. LLM as judge | 🟢 Any computer | 🚧 In progress |
-| 6. Is the difference real? | 🟢 Any computer | 🚧 In progress |
+| 1. [Why evaluation matters more than training](01-why-evaluate.md) | 🟢 Any computer | ✅ Ready |
+| 2. [Perplexity](02-perplexity.md) | 🟢 Any computer | ✅ Ready |
+| 3. [Benchmarks and how they mislead](03-benchmarks.md) | 🟢 Any computer | ✅ Ready |
+| 4. [Build your own eval](04-build-your-eval.md) | 🟢 Any computer | ✅ Ready |
+| 5. [LLM as judge](05-llm-as-judge.md) | 🟢 Any computer | ✅ Ready |
+| 6. [Is the difference real?](06-statistical-significance.md) | 🟢 Any computer | ✅ Ready |
