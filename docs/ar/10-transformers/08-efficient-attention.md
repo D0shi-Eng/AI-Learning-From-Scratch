@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/10-transformers/08-efficient-attention.md) · [السابق: BERT وGPT وT5](../10-transformers/07-encoder-decoder.md) · [التالي: حدد هدف نموذجك](../16-train-from-scratch/01-define-the-goal.md)
+[الفهرس](README.md) · [English](../../en/10-transformers/08-efficient-attention.md) · [السابق: BERT وGPT وT5](../10-transformers/07-encoder-decoder.md) · [التالي: ما هو النموذج اللغوي الكبير؟](../11-llms/01-what-is-an-llm.md)
 <!-- /nav -->
 
 # الانتباه الفعال
@@ -183,5 +183,5 @@ $32768^2 \times 4 = 4.3 \times 10^9$ بايت، أي 4 GiB لرأس واحد.
 3. Ainslie et al. (2023)، [GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](https://arxiv.org/abs/2305.13245)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/10-transformers/08-efficient-attention.md) · [السابق: BERT وGPT وT5](../10-transformers/07-encoder-decoder.md) · [التالي: حدد هدف نموذجك](../16-train-from-scratch/01-define-the-goal.md)
+[الفهرس](README.md) · [English](../../en/10-transformers/08-efficient-attention.md) · [السابق: BERT وGPT وT5](../10-transformers/07-encoder-decoder.md) · [التالي: ما هو النموذج اللغوي الكبير؟](../11-llms/01-what-is-an-llm.md)
 <!-- /nav -->

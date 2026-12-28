@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/10-transformers/08-efficient-attention.md) · [Previous: BERT, GPT and T5](../10-transformers/07-encoder-decoder.md) · [Next: Define your model's goal](../16-train-from-scratch/01-define-the-goal.md)
+[Contents](README.md) · [العربية](../../ar/10-transformers/08-efficient-attention.md) · [Previous: BERT, GPT and T5](../10-transformers/07-encoder-decoder.md) · [Next: What is a large language model?](../11-llms/01-what-is-an-llm.md)
 <!-- /nav -->
 
 # Efficient attention
@@ -183,5 +183,5 @@ About $32 \times 4096 = 131{,}072$ tokens, because each layer extends the reach 
 3. Ainslie et al. (2023), [GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](https://arxiv.org/abs/2305.13245)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/10-transformers/08-efficient-attention.md) · [Previous: BERT, GPT and T5](../10-transformers/07-encoder-decoder.md) · [Next: Define your model's goal](../16-train-from-scratch/01-define-the-goal.md)
+[Contents](README.md) · [العربية](../../ar/10-transformers/08-efficient-attention.md) · [Previous: BERT, GPT and T5](../10-transformers/07-encoder-decoder.md) · [Next: What is a large language model?](../11-llms/01-what-is-an-llm.md)
 <!-- /nav -->
