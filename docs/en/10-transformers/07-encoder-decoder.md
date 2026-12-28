@@ -71,7 +71,7 @@ def fill_middle(causal):
     future = nn.Transformer.generate_square_subsequent_mask(9) if causal else None
     run = lambda x: out(layer(embed(x) + position(torch.arange(9)), src_mask=future, is_causal=causal))[:, 4]
     generator = torch.Generator().manual_seed(0)
-    for step in range(800):
+    for step in range(2000):
         x, y = batch(64, generator)
         loss = nn.functional.cross_entropy(run(x), y)
         optimizer.zero_grad()
