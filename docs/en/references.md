@@ -51,7 +51,7 @@
 - Ruder (2016), [An overview of gradient descent optimization algorithms](https://arxiv.org/abs/1609.04747) · [Lesson](03-mathematics/07-gradient-descent.md)
 - Dauphin et al. (2014), [Identifying and attacking the saddle point problem in high-dimensional non-convex optimization](https://arxiv.org/abs/1406.2572) · [Lesson](03-mathematics/07-gradient-descent.md)
 - Goodfellow, Bengio, Courville, [Deep Learning, chapter 8](https://www.deeplearningbook.org/contents/optimization.html) · [Lesson](03-mathematics/07-gradient-descent.md)
-- Harvard, [Statistics 110: Probability](https://projects.iq.harvard.edu/stat110) · [Lesson](03-mathematics/08-probability.md)
+- Blitzstein & Hwang (2019), [Introduction to Probability](https://doi.org/10.1201/9780429428357) · [Lesson](03-mathematics/08-probability.md)
 - Seeing Theory, [Basic Probability](https://seeing-theory.brown.edu/basic-probability/index.html) · [Lesson](03-mathematics/08-probability.md)
 - 3Blue1Brown, [Bayes' theorem](https://www.3blue1brown.com/lessons/bayes-theorem) · [Lesson](03-mathematics/08-probability.md)
 - Seeing Theory, [Probability Distributions](https://seeing-theory.brown.edu/probability-distributions/index.html) · [Lesson](03-mathematics/09-distributions-and-statistics.md)

@@ -52,12 +52,12 @@ TEXT = {
                needs="تحتاج", state="الحالة", ready="جاهز", contents="منهج الدورة", tour="الجولة السريعة",
                tour_text="13 فكرة قصيرة و4 مختبرات. ابدأ بها إن أردت نظرة عامة في ساعة.",
                progress="الجاهز الآن: {done} من {total} درسًا.", module="الوحدة",
-               site="تعلّم الذكاء الاصطناعي من الصفر"),
+               site="تعلّم الذكاء الاصطناعي من الصفر", projects="مشاريع التخرج"),
     "en": dict(home="Contents", other="العربية", prev="Previous", next="Next", soon="In progress", lesson="Lesson",
                needs="You need", state="Status", ready="Ready", contents="Course contents", tour="Quick tour",
                tour_text="13 short ideas and 4 labs. Start here for an overview in about an hour.",
                progress="Ready now: {done} of {total} lessons.", module="Module",
-               site="AI Learning From Scratch"),
+               site="AI Learning From Scratch", projects="Capstone projects"),
 }
 SECTIONS = {
     "ar": ["ماذا ستتعلم", "المشكلة", "مثال من الحياة", "الفكرة بالرسم", "الشرح", "أخطاء شائعة", "تمارين", "الخلاصة", "المراجع"],
@@ -114,8 +114,8 @@ def outputs(modules):
         page = [f"# {t['contents']}", f"[{t['other']}](../{other}/README.md)",
                 t["progress"].format(done=len(ready), total=total),
                 f"**[{t['tour']}](quick-tour/README.md)**: {t['tour_text']}",
-                " · ".join(f"**[{appendix.TEXT[lang][key]}]({page})**"
-                           for key, page in (("glossary", appendix.GLOSSARY), ("references", appendix.REFERENCES)))]
+                " · ".join([f"**[{t['projects']}](projects.md)**"] + [f"**[{appendix.TEXT[lang][key]}]({page})**"
+                           for key, page in (("glossary", appendix.GLOSSARY), ("references", appendix.REFERENCES))])]
         for part, names in PARTS.items():
             rows = [f"| {t['module']} | {t['ready']} |", "|---|---|"]
             for m in (m for m in modules if m.part == part):
@@ -267,7 +267,7 @@ def site(modules):
                 text = re.sub(rf"\]\({re.escape(up)}{other}/([^)]*?)(?:README)?(?:\.md)?\)", rf"]({BASE}/{other}/\1)", text)
             text = re.sub(rf"\]\({re.escape(up)}\.\./([^)]+)\)", rf"]({REPO}/blob/develop/\1)", text)
             page.write_text(text.replace("<details>", '<details markdown="1">'), encoding="utf-8")
-        nav = [{t["contents"]: "README.md"}, {t["tour"]: "quick-tour/README.md"},
+        nav = [{t["contents"]: "README.md"}, {t["tour"]: "quick-tour/README.md"}, {t["projects"]: "projects.md"},
                {appendix.TEXT[lang]["glossary"]: appendix.GLOSSARY}, {appendix.TEXT[lang]["references"]: appendix.REFERENCES}]
         for part, names in PARTS.items():
             nav.append({names[lang]: [

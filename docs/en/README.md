@@ -6,7 +6,7 @@ Ready now: 200 of 200 lessons.
 
 **[Quick tour](quick-tour/README.md)**: 13 short ideas and 4 labs. Start here for an overview in about an hour.
 
-**[Glossary](glossary.md)** · **[Reference index](references.md)**
+**[Capstone projects](projects.md)** · **[Glossary](glossary.md)** · **[Reference index](references.md)**
 
 ## A. From zero
 

@@ -40,15 +40,40 @@ flowchart LR
     D --> E
 ```
 
-المنهج 27 وحدة و200 درس بكل لغة، ويُكتب على دفعات. كل درس في [الفهرس](docs/ar/README.md) عليه علامة ✅ جاهز أو 🚧 قيد الإعداد.
+| 27 | 200 × 2 | 600 | 200 | 309 | 484 | 12 |
+|---|---|---|---|---|---|---|
+| وحدة · modules | درس بكل لغة · lessons per language | تمرين محلول · solved exercises | رسم · diagrams | [مصطلح](docs/ar/glossary.md) · [terms](docs/en/glossary.md) | [مرجع](docs/ar/references.md) · [references](docs/en/references.md) | [مشروع تخرج](docs/ar/projects.md) · [capstones](docs/en/projects.md) |
 
-The curriculum has 27 modules and 200 lessons in each language, written in batches. Every lesson in the [contents](docs/en/README.md) is marked ✅ ready or 🚧 in progress.
+كل درس: المشكلة، ومثال من الحياة، ورسم، وشرح، وحساب يدوي، وكود يعمل، وأخطاء شائعة، وثلاثة تمارين بحلولها، ومراجع.
+
+Every lesson: the problem, an everyday example, a diagram, the explanation, a hand calculation, working code, common mistakes, three solved exercises, and references.
+
+## طريقة الاستخدام · How to use
+
+**1. اقرأ على GitHub مباشرة · Read on GitHub.** افتح [الفهرس العربي](docs/ar/README.md) أو [the English contents](docs/en/README.md). كل درس يربط بنسخته في اللغة الأخرى.
+
+**2. شغّل الدروس على جهازك · Run the lessons on your computer.**
+
+```bash
+git clone https://github.com/D0shi-Eng/AI-Learning-From-Scratch.git
+cd AI-Learning-From-Scratch
+python -m venv .venv
+source .venv/Scripts/activate   # Windows (Git Bash); macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python tools/course.py run 05-machine-learning   # يشغّل كود وحدة ويقارنه بالمكتوب · runs a module's code and compares it with the page
+```
+
+**3. ابنِ الموقع بالبحث والوضع الليلي · Build the website with search and dark mode.** `python tools/course.py site` ثم `python -m http.server -d site` وافتح http://localhost:8000.
+
+**4. علامة كل درس تقول ما يحتاجه · Each lesson's badge says what it needs:** 📖 قراءة · Reading، 🟢 أي جهاز · Any computer، 🟡 Colab، 🔴 بطاقة رسومية · GPU.
 
 ## كيف نتأكد من صحة الدروس؟ · How are lessons checked?
 
 - كل كود داخل الدروس يُشغَّل آليًا وتُقارن نتيجته بالمكتوب. / Code in lessons is run automatically and its output is compared with the page.
 - كل درس موجود بالعربية والإنجليزية بالبنية والمراجع نفسها. / Every lesson exists in both languages with the same structure and references.
 - أرقام الأداء مقيسة، ومعها الجهاز والإعدادات. / Performance numbers are measured and state the hardware and settings.
+- كل مرجع تحقق منه: أوراق arXiv بعناوينها، والـDOI عبر Crossref، والروابط تعمل. / Every reference was checked: arXiv titles, DOIs through Crossref, and working links.
+- الفحص نفسه يعمل في CI على Linux وWindows مع كل رفعة. / The same checks run in CI on Linux and Windows on every push.
 
 ## المساهمة والرخصة · Contributing and licence
 

@@ -163,7 +163,7 @@ Zero, because it never saw it. Any sentence containing it then has probability z
 
 ## References
 
-1. Harvard, [Statistics 110: Probability](https://projects.iq.harvard.edu/stat110)
+1. Blitzstein & Hwang (2019), [Introduction to Probability](https://doi.org/10.1201/9780429428357)
 2. Seeing Theory, [Basic Probability](https://seeing-theory.brown.edu/basic-probability/index.html)
 3. 3Blue1Brown, [Bayes' theorem](https://www.3blue1brown.com/lessons/bayes-theorem)
 

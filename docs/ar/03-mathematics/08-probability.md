@@ -163,7 +163,7 @@ $\frac{0.6 \times 0.2}{0.6 \times 0.2 + 0.05 \times 0.8} = \frac{0.12}{0.16} = 0
 
 ## المراجع
 
-1. Harvard، [Statistics 110: Probability](https://projects.iq.harvard.edu/stat110)
+1. Blitzstein & Hwang (2019)، [Introduction to Probability](https://doi.org/10.1201/9780429428357)
 2. Seeing Theory، [Basic Probability](https://seeing-theory.brown.edu/basic-probability/index.html)
 3. 3Blue1Brown، [Bayes' theorem](https://www.3blue1brown.com/lessons/bayes-theorem)
 
