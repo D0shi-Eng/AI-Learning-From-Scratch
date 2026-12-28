@@ -50,10 +50,13 @@ from sklearn.datasets import load_digits
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import confusion_matrix
 from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
 digits = load_digits()
 x_train, x_test, y_train, y_test = train_test_split(digits.data, digits.target, test_size=0.3, random_state=0)
-model = LogisticRegression(max_iter=3000).fit(x_train, y_train)
+# scaling and a strict tolerance: training reaches the same solution on every machine
+model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=10000, tol=1e-10)).fit(x_train, y_train)
 predicted = model.predict(x_test)
 
 per_digit = {d: (predicted[y_test == d] == d).mean() for d in range(10)}
@@ -99,10 +102,10 @@ Out of scope: bank cheques, licence plates, camera photos, children's handwritin
 ## Data
 UCI handwritten digits via scikit-learn: 1257 training and 540 test images, fingerprint 24306472c89c.
 ## Performance
-Overall accuracy 95.2% on the held-out test set.
-Strongest digit: 0 at 100.0%. Weakest digit: 8 at 86.9%.
+Overall accuracy 95.9% on the held-out test set.
+Strongest digit: 0 at 100.0%. Weakest digit: 8 at 90.2%.
 ## Limitations
-Most common error: true 8 read as 1 (3 times in the test set).
+Most common error: true 5 read as 9 (3 times in the test set).
 ## Risks
 A misread digit changes a number silently; route low-confidence predictions to a person when errors are costly.
 
