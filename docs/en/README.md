@@ -2,7 +2,7 @@
 
 [العربية](../ar/README.md)
 
-Ready now: 146 of 200 lessons.
+Ready now: 151 of 200 lessons.
 
 **[Quick tour](quick-tour/README.md)**: 13 short ideas and 4 labs. Start here for an overview in about an hour.
 
@@ -33,7 +33,7 @@ Ready now: 146 of 200 lessons.
 | [10. Transformers](10-transformers/README.md) | 8/8 |
 | [11. Large Language Models](11-llms/README.md) | 10/10 |
 | [12. Generative AI](12-generative-ai/README.md) | 7/7 |
-| [13. Audio and Speech](13-audio/README.md) | 0/5 |
+| [13. Audio and Speech](13-audio/README.md) | 5/5 |
 | [14. Multimodal AI](14-multimodal/README.md) | 0/4 |
 | [15. Reinforcement Learning](15-reinforcement-learning/README.md) | 0/7 |
 

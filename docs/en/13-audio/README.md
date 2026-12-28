@@ -6,8 +6,8 @@
 
 | Lesson | You need | Status |
 |---|---|---|
-| 1. Sound is numbers | 🟢 Any computer | 🚧 In progress |
-| 2. Spectrograms | 🟢 Any computer | 🚧 In progress |
-| 3. Speech recognition | 🟡 Colab | 🚧 In progress |
-| 4. Text to speech | 🟡 Colab | 🚧 In progress |
-| 5. Audio classification | 🟢 Any computer | 🚧 In progress |
+| 1. [Sound is numbers](01-sound-as-numbers.md) | 🟢 Any computer | ✅ Ready |
+| 2. [Spectrograms](02-spectrograms.md) | 🟢 Any computer | ✅ Ready |
+| 3. [Speech recognition](03-speech-recognition.md) | 🟡 Colab | ✅ Ready |
+| 4. [Text to speech](04-text-to-speech.md) | 🟡 Colab | ✅ Ready |
+| 5. [Audio classification](05-audio-classification.md) | 🟢 Any computer | ✅ Ready |

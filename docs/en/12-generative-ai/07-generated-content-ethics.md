@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/12-generative-ai/07-generated-content-ethics.md) · [Previous: Video generation](../12-generative-ai/06-video-generation.md) · [Next: Define your model's goal](../16-train-from-scratch/01-define-the-goal.md)
+[Contents](README.md) · [العربية](../../ar/12-generative-ai/07-generated-content-ethics.md) · [Previous: Video generation](../12-generative-ai/06-video-generation.md) · [Next: Sound is numbers](../13-audio/01-sound-as-numbers.md)
 <!-- /nav -->
 
 # Generated content and detecting it
@@ -144,5 +144,5 @@ The watermark is hidden statistically in the content itself, while C2PA is a sig
 3. C2PA, [Coalition for Content Provenance and Authenticity](https://c2pa.org/)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/12-generative-ai/07-generated-content-ethics.md) · [Previous: Video generation](../12-generative-ai/06-video-generation.md) · [Next: Define your model's goal](../16-train-from-scratch/01-define-the-goal.md)
+[Contents](README.md) · [العربية](../../ar/12-generative-ai/07-generated-content-ethics.md) · [Previous: Video generation](../12-generative-ai/06-video-generation.md) · [Next: Sound is numbers](../13-audio/01-sound-as-numbers.md)
 <!-- /nav -->

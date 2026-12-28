@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/12-generative-ai/07-generated-content-ethics.md) · [السابق: توليد الفيديو](../12-generative-ai/06-video-generation.md) · [التالي: حدد هدف نموذجك](../16-train-from-scratch/01-define-the-goal.md)
+[الفهرس](README.md) · [English](../../en/12-generative-ai/07-generated-content-ethics.md) · [السابق: توليد الفيديو](../12-generative-ai/06-video-generation.md) · [التالي: الصوت أرقام](../13-audio/01-sound-as-numbers.md)
 <!-- /nav -->
 
 # المحتوى المولّد وكشفه
@@ -144,5 +144,5 @@ after replacing 50% of the tokens: z = 3.3
 3. C2PA، [Coalition for Content Provenance and Authenticity](https://c2pa.org/)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/12-generative-ai/07-generated-content-ethics.md) · [السابق: توليد الفيديو](../12-generative-ai/06-video-generation.md) · [التالي: حدد هدف نموذجك](../16-train-from-scratch/01-define-the-goal.md)
+[الفهرس](README.md) · [English](../../en/12-generative-ai/07-generated-content-ethics.md) · [السابق: توليد الفيديو](../12-generative-ai/06-video-generation.md) · [التالي: الصوت أرقام](../13-audio/01-sound-as-numbers.md)
 <!-- /nav -->
