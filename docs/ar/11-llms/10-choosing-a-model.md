@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/11-llms/10-choosing-a-model.md) · [السابق: التوليد التخميني](../11-llms/09-speculative-decoding.md) · [التالي: حدد هدف نموذجك](../16-train-from-scratch/01-define-the-goal.md)
+[الفهرس](README.md) · [English](../../en/11-llms/10-choosing-a-model.md) · [السابق: التوليد التخميني](../11-llms/09-speculative-decoding.md) · [التالي: ما معنى التوليد؟](../12-generative-ai/01-what-is-generative.md)
 <!-- /nav -->
 
 # كيف تختار نموذجًا؟
@@ -137,5 +137,5 @@ fits on a 16 GB GPU, 8192 context, one user:
 3. Liang et al. (2022)، [Holistic Evaluation of Language Models](https://arxiv.org/abs/2211.09110)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/11-llms/10-choosing-a-model.md) · [السابق: التوليد التخميني](../11-llms/09-speculative-decoding.md) · [التالي: حدد هدف نموذجك](../16-train-from-scratch/01-define-the-goal.md)
+[الفهرس](README.md) · [English](../../en/11-llms/10-choosing-a-model.md) · [السابق: التوليد التخميني](../11-llms/09-speculative-decoding.md) · [التالي: ما معنى التوليد؟](../12-generative-ai/01-what-is-generative.md)
 <!-- /nav -->

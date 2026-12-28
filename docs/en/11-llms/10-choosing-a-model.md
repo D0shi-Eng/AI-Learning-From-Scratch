@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/11-llms/10-choosing-a-model.md) · [Previous: Speculative decoding](../11-llms/09-speculative-decoding.md) · [Next: Define your model's goal](../16-train-from-scratch/01-define-the-goal.md)
+[Contents](README.md) · [العربية](../../ar/11-llms/10-choosing-a-model.md) · [Previous: Speculative decoding](../11-llms/09-speculative-decoding.md) · [Next: What does generating mean?](../12-generative-ai/01-what-is-generative.md)
 <!-- /nav -->
 
 # How to choose a model
@@ -137,5 +137,5 @@ About 50 to 100, with a confidence interval as in module 18, because fewer gives
 3. Liang et al. (2022), [Holistic Evaluation of Language Models](https://arxiv.org/abs/2211.09110)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/11-llms/10-choosing-a-model.md) · [Previous: Speculative decoding](../11-llms/09-speculative-decoding.md) · [Next: Define your model's goal](../16-train-from-scratch/01-define-the-goal.md)
+[Contents](README.md) · [العربية](../../ar/11-llms/10-choosing-a-model.md) · [Previous: Speculative decoding](../11-llms/09-speculative-decoding.md) · [Next: What does generating mean?](../12-generative-ai/01-what-is-generative.md)
 <!-- /nav -->

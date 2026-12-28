@@ -6,10 +6,10 @@
 
 | Lesson | You need | Status |
 |---|---|---|
-| 1. What does generating mean? | 🟢 Any computer | 🚧 In progress |
-| 2. Autoencoders and VAEs | 🟢 Any computer | 🚧 In progress |
-| 3. GANs | 🟢 Any computer | 🚧 In progress |
-| 4. Diffusion models | 🟢 Any computer | 🚧 In progress |
-| 5. Text to image | 🔴 GPU | 🚧 In progress |
-| 6. Video generation | 📖 Reading | 🚧 In progress |
-| 7. Generated content and detecting it | 📖 Reading | 🚧 In progress |
+| 1. [What does generating mean?](01-what-is-generative.md) | 🟢 Any computer | ✅ Ready |
+| 2. [Autoencoders and VAEs](02-autoencoders.md) | 🟢 Any computer | ✅ Ready |
+| 3. [GANs](03-gans.md) | 🟢 Any computer | ✅ Ready |
+| 4. [Diffusion models](04-diffusion.md) | 🟢 Any computer | ✅ Ready |
+| 5. [Text to image](05-text-to-image.md) | 🔴 GPU | ✅ Ready |
+| 6. [Video generation](06-video-generation.md) | 📖 Reading | ✅ Ready |
+| 7. [Generated content and detecting it](07-generated-content-ethics.md) | 📖 Reading | ✅ Ready |
