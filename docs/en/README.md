@@ -1,10 +1,14 @@
-# Course contents
+<!-- hero -->
 
-[العربية](../ar/README.md)
+# AI Learning From Scratch
+
+From your first line of Python to a model you trained yourself.
 
 Ready now: 200 of 200 lessons.
 
-**[Quick tour](quick-tour/README.md)**: 13 short ideas and 4 labs. Start here for an overview in about an hour.
+[Start the first lesson](00-start-here/01-how-to-use.md) [Quick tour](quick-tour/README.md) [العربية](../ar/README.md)
+
+<!-- /hero -->
 
 **[Capstone projects](projects.md)** · **[Glossary](glossary.md)** · **[Reference index](references.md)**
 

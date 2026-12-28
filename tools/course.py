@@ -50,12 +50,12 @@ NEEDS = {
 TEXT = {
     "ar": dict(home="الفهرس", other="English", prev="السابق", next="التالي", soon="قيد الإعداد", lesson="الدرس",
                needs="تحتاج", state="الحالة", ready="جاهز", contents="منهج الدورة", tour="الجولة السريعة",
-               tour_text="13 فكرة قصيرة و4 مختبرات. ابدأ بها إن أردت نظرة عامة في ساعة.",
+               tagline="من أول سطر Python إلى نموذج درّبته بنفسك.", start="ابدأ الدرس الأول",
                progress="الجاهز الآن: {done} من {total} درسًا.", module="الوحدة",
                site="تعلّم الذكاء الاصطناعي من الصفر", projects="مشاريع التخرج"),
     "en": dict(home="Contents", other="العربية", prev="Previous", next="Next", soon="In progress", lesson="Lesson",
                needs="You need", state="Status", ready="Ready", contents="Course contents", tour="Quick tour",
-               tour_text="13 short ideas and 4 labs. Start here for an overview in about an hour.",
+               tagline="From your first line of Python to a model you trained yourself.", start="Start the first lesson",
                progress="Ready now: {done} of {total} lessons.", module="Module",
                site="AI Learning From Scratch", projects="Capstone projects"),
 }
@@ -112,9 +112,11 @@ def outputs(modules, problems=None):
             body = NAV.sub("", path.read_text(encoding="utf-8")).strip()
             result[path] = f"{nav}\n{body}\n\n{nav}"
 
-        page = [f"# {t['contents']}", f"[{t['other']}](../{other}/README.md)",
-                t["progress"].format(done=len(ready), total=total),
-                f"**[{t['tour']}](quick-tour/README.md)**: {t['tour_text']}",
+        first = f"{ready[0][0].folder}/{ready[0][1].file}"
+        # علامتا hero تعليقان لا يظهران في GitHub، ويحوّلهما site إلى لوحة الواجهة
+        page = ["<!-- hero -->", f"# {t['site']}", t["tagline"], t["progress"].format(done=len(ready), total=total),
+                f"[{t['start']}]({first}) [{t['tour']}](quick-tour/README.md) [{t['other']}](../{other}/README.md)",
+                "<!-- /hero -->",
                 " · ".join([f"**[{t['projects']}](projects.md)**"] + [f"**[{appendix.TEXT[lang][key]}]({page})**"
                            for key, page in (("glossary", appendix.GLOSSARY), ("references", appendix.REFERENCES))])]
         for part, names in PARTS.items():
@@ -270,6 +272,7 @@ def site(modules):
             for other in LANGS:
                 text = re.sub(rf"\]\({re.escape(up)}{other}/([^)]*?)(?:README)?(?:\.md)?\)", rf"]({BASE}/{other}/\1)", text)
             text = re.sub(rf"\]\({re.escape(up)}\.\./([^)]+)\)", rf"]({REPO}/blob/develop/\1)", text)
+            text = text.replace("<!-- hero -->", '<div class="hero" markdown="1">').replace("<!-- /hero -->", "</div>")
             page.write_text(text.replace("<details>", '<details markdown="1">'), encoding="utf-8")
         nav = [{t["contents"]: "README.md"}, {t["tour"]: "quick-tour/README.md"}, {t["projects"]: "projects.md"},
                {appendix.TEXT[lang]["glossary"]: appendix.GLOSSARY}, {appendix.TEXT[lang]["references"]: appendix.REFERENCES}]
