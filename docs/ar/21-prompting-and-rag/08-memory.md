@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/21-prompting-and-rag/08-memory.md) · [السابق: تقييم RAG](../21-prompting-and-rag/07-evaluating-rag.md)
+[الفهرس](README.md) · [English](../../en/21-prompting-and-rag/08-memory.md) · [السابق: تقييم RAG](../21-prompting-and-rag/07-evaluating-rag.md) · [التالي: ما هو الوكيل؟](../22-agents/01-what-is-an-agent.md)
 <!-- /nav -->
 
 # ذاكرة المساعد
@@ -170,5 +170,5 @@ after the user asks to forget the GPU: recalled []
 3. Liu et al. (2023)، [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/21-prompting-and-rag/08-memory.md) · [السابق: تقييم RAG](../21-prompting-and-rag/07-evaluating-rag.md)
+[الفهرس](README.md) · [English](../../en/21-prompting-and-rag/08-memory.md) · [السابق: تقييم RAG](../21-prompting-and-rag/07-evaluating-rag.md) · [التالي: ما هو الوكيل؟](../22-agents/01-what-is-an-agent.md)
 <!-- /nav -->

@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/21-prompting-and-rag/08-memory.md) · [Previous: Evaluating RAG](../21-prompting-and-rag/07-evaluating-rag.md)
+[Contents](README.md) · [العربية](../../ar/21-prompting-and-rag/08-memory.md) · [Previous: Evaluating RAG](../21-prompting-and-rag/07-evaluating-rag.md) · [Next: What is an agent?](../22-agents/01-what-is-an-agent.md)
 <!-- /nav -->
 
 # Assistant memory
@@ -170,5 +170,5 @@ Yes: it starts with "I use", and contains no secret.
 3. Liu et al. (2023), [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/21-prompting-and-rag/08-memory.md) · [Previous: Evaluating RAG](../21-prompting-and-rag/07-evaluating-rag.md)
+[Contents](README.md) · [العربية](../../ar/21-prompting-and-rag/08-memory.md) · [Previous: Evaluating RAG](../21-prompting-and-rag/07-evaluating-rag.md) · [Next: What is an agent?](../22-agents/01-what-is-an-agent.md)
 <!-- /nav -->
