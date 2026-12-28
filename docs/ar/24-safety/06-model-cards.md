@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/24-safety/06-model-cards.md) · [السابق: تفسير النماذج](../24-safety/05-interpretability.md)
+[الفهرس](README.md) · [English](../../en/24-safety/06-model-cards.md) · [السابق: تفسير النماذج](../24-safety/05-interpretability.md) · [التالي: الإحساس والتخطيط والفعل](../25-robotics-and-world-models/01-sense-plan-act.md)
 <!-- /nav -->
 
 # بطاقة النموذج والمسؤولية
@@ -161,5 +161,5 @@ missing sections: []
 3. Hugging Face، [Model cards](https://huggingface.co/docs/hub/model-cards)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/24-safety/06-model-cards.md) · [السابق: تفسير النماذج](../24-safety/05-interpretability.md)
+[الفهرس](README.md) · [English](../../en/24-safety/06-model-cards.md) · [السابق: تفسير النماذج](../24-safety/05-interpretability.md) · [التالي: الإحساس والتخطيط والفعل](../25-robotics-and-world-models/01-sense-plan-act.md)
 <!-- /nav -->

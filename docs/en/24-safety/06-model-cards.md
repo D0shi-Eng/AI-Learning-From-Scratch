@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/24-safety/06-model-cards.md) · [Previous: Interpretability](../24-safety/05-interpretability.md)
+[Contents](README.md) · [العربية](../../ar/24-safety/06-model-cards.md) · [Previous: Interpretability](../24-safety/05-interpretability.md) · [Next: Sense, plan, act](../25-robotics-and-world-models/01-sense-plan-act.md)
 <!-- /nav -->
 
 # Model cards and responsibility
@@ -161,5 +161,5 @@ So the reader knows exactly which data produced these numbers, and can confirm t
 3. Hugging Face, [Model cards](https://huggingface.co/docs/hub/model-cards)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/24-safety/06-model-cards.md) · [Previous: Interpretability](../24-safety/05-interpretability.md)
+[Contents](README.md) · [العربية](../../ar/24-safety/06-model-cards.md) · [Previous: Interpretability](../24-safety/05-interpretability.md) · [Next: Sense, plan, act](../25-robotics-and-world-models/01-sense-plan-act.md)
 <!-- /nav -->
