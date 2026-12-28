@@ -52,7 +52,7 @@ def normalise(x):
     return x / np.linalg.norm(x, axis=-1, keepdims=True)
 
 a, b, c = normalise(np.array([[0.6, 0.8], [0.8, 0.6], [0.8, -0.6]]))
-print(f"cosine(a, b) = {a @ b:.2f}, cosine(a, c) = {a @ c:.2f}")
+print(f"cosine(a, b) = {a @ b:.2f}, cosine(a, c) = {abs(a @ c):.2f}")
 
 rng = np.random.default_rng(0)
 topics = rng.normal(size=(300, 64))                             # 300 topics; each document is near one
