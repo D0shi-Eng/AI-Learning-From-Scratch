@@ -21,7 +21,7 @@ A professional chef learning a new cuisine. They do not start from zero: they kn
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     S["Source task: lots of data"] --> F["Feature layers"]
     F --> H1["Source head"]
     F -.->|"copy them"| F2["Feature layers"]

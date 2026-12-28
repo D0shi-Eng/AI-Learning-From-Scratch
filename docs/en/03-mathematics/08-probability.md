@@ -21,7 +21,7 @@ In the morning you see wet ground. Did it rain? In summer in Riyadh you would sa
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart LR
     A["10,000 people"] --> S["100 ill (1%)"]
     A --> H["9,900 healthy"]
     S --> SP["99 test positive"]

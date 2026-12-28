@@ -23,7 +23,7 @@ When you install Python, you are hiring that interpreter. When the computer says
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Text file<br/>hello.py"] --> B["Python interpreter"]
     B --> C["Machine instructions"]
     C --> D["Result on the screen"]
@@ -65,6 +65,12 @@ Then activate it. On Windows:
 
 ```powershell
 .venv\Scripts\Activate.ps1
+```
+
+If a message says that running scripts is disabled, run this command and then activate again. It affects the current PowerShell window only:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 ```
 
 On macOS and Linux:

@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart TD
+flowchart TB
     A["ابدأ بأوزان عشوائية"] --> B["احسب الخسارة"]
     B --> C["احسب التدرج"]
     C --> D["w = w - rate × gradient"]

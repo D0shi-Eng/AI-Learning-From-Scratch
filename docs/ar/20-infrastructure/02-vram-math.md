@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart TB
+flowchart RL
     W["الأوزان: 4 بايت لكل معامل"]
     G["التدرجات: 4"]
     A["Adam: زخم وتباين 8"]
@@ -80,6 +80,8 @@ our model: fixed part 162 MB, logits at batch 32 about 671 MB
 
 التشغيل بأربعة بتات يجعل نموذج سبعة مليارات يتسع في بطاقة بثمانية جيجابايتات، أما تدريبه الكامل فيحتاج إلى عدة بطاقات كبيرة. والآن نقيس ذروة الذاكرة الحقيقية لنموذجنا بثلاثة أحجام دفعة، مع حفظ نقاط التفعيل وبدونه:
 
+> تحتاج هذه الكتلة إلى ملفات على جهازك. أنشئها أولًا بأوامر درس [درّب نموذج 1M](../16-train-from-scratch/09-train-1m.md).
+
 <!-- skip: needs a graphics card -->
 ```python
 import numpy as np, torch
@@ -87,7 +89,7 @@ from torch.nn import functional as F
 from torch.utils.checkpoint import checkpoint
 from labs.llm.model import GPT, SIZES
 
-text = np.memmap("D:/AI-LEARNING/datasets/tokens/train.bin", dtype=np.uint16, mode="r")
+text = np.memmap("datasets/tokens/train.bin", dtype=np.uint16, mode="r")
 rng = np.random.default_rng(0)
 
 def peak_memory(batch, use_checkpoint):

@@ -21,7 +21,7 @@ Sheet music: the horizontal axis is time, the vertical one pitch. Read it and yo
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["Signal"] --> W["Overlapping windows: 25 ms every 10 ms"]
     W --> F["Fourier per window"]
     F --> S["Table: time × frequency"]

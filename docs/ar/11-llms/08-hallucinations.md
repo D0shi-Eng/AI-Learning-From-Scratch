@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     Q["سؤال عن حقيقة نادرة"] --> P["توزيع على الرموز، مجموعه دائمًا 1"]
     P --> S["يُختار رمز في كل الأحوال"]
     S --> H["جواب سليم الشكل، وقد يكون مخترعًا"]
@@ -88,6 +88,8 @@ answer only the most confident 40%: accuracy 0.99
 
 حتى حين تتقارب الدرجات تمامًا، يعطي softmax توزيعًا كاملًا ويُختار جواب: لا مكان في الآلية لـ«لا أعرف». والنموذج الضعيف المدرب على 60 مثالًا يصيب في أقل من 90%، لكن ثقته مفيدة: الأجوبة منخفضة الثقة دقتها ضعيفة والعالية دقيقة جدًا. وحين نجيب فقط عن الأكثر ثقة، ترتفع الدقة مع انخفاض التغطية. والآن نموذجنا اللغوي: نسأله عن عاصمة دولة حقيقية وعاصمة دولة خيالية، ونقيس ثقته بالإنتروبيا:
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model on the author's machine -->
 ```python
 import torch
@@ -95,8 +97,8 @@ from pathlib import Path
 from labs.llm.report import load
 from labs.llm.tokenizer import Tokenizer
 
-tokenizer = Tokenizer.load(Path("D:/AI-LEARNING/datasets/tokens/tokenizer.json"))
-llm, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cpu")
+tokenizer = Tokenizer.load(Path("datasets/tokens/tokenizer.json"))
+llm, _ = load("runs/10m/best.pt", "cpu")
 for prompt in ("The capital of France is", "The capital of Atlantis is"):
     with torch.no_grad():
         p = llm(torch.tensor([tokenizer.encode(prompt)]))[0, -1].softmax(-1)

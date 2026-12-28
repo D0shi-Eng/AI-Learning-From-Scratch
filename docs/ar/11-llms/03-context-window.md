@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart RL
     D["نص طويل: 10,000 رمز"] --> W1["قص: آخر 256 رمزًا"]
     D --> W2["تلخيص الأقدم"]
     D --> W3["استرجاع المقاطع المهمة RAG"]
@@ -83,13 +83,15 @@ changing token 0 of 40 changes nothing (it fell out of the window): True
 
 النموذج بسياق 16 يرفض 20 رمزًا لأن جدول المواضع ينتهي عند 15، و`generate` يتفادى ذلك بقص النص، فتغيير الرمز الأول من أربعين لم يغير شيئًا: سقط من النافذة. والآن القياس على نموذج العشرة ملايين: نأخذ 64 نافذة من بيانات التحقق بطول 256، ونحسب متوسط الخسارة حسب موضع الرمز في النافذة.
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and the token files on the author's machine -->
 ```python
 import numpy as np
 from labs.llm.report import load
 
-llm, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cpu")
-valid = np.fromfile("D:/AI-LEARNING/datasets/tokens/valid.bin", dtype=np.uint16)
+llm, _ = load("runs/10m/best.pt", "cpu")
+valid = np.fromfile("datasets/tokens/valid.bin", dtype=np.uint16)
 windows = torch.from_numpy(np.stack([valid[s:s + 257] for s in range(0, 64_000, 1000)]).astype(np.int64))
 with torch.no_grad():
     logits = llm(windows[:, :-1])

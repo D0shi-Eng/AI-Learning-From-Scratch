@@ -21,7 +21,7 @@ A chess player thinks: "if I move the knight here, the bishop will take it, then
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     D["Random play: (state, action) → next state"] --> M["Learned world model"]
     M --> I["Imagine 64 plans of 15 steps"]
     I --> B["Pick the lowest-cost plan"]

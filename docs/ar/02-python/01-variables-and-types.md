@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart RL
     N1["weight"] --> V1["0.5<br/>float"]
     N2["epochs"] --> V2["30<br/>int"]
     N3["name"] --> V3["'سارة'<br/>str"]

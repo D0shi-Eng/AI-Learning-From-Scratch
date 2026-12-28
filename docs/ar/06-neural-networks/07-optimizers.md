@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     G["التدرج"] --> M["متوسط الاتجاه m"]
     G --> V["متوسط المربع v"]
     M --> S["m / √v"]

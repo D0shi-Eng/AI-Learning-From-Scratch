@@ -21,7 +21,7 @@ Pandas تشبه جدول Excel تتحكم فيه بالأوامر بدل الن�
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     F["ملف CSV"] --> D["DataFrame"]
     D --> L["انظر<br/>head, info, describe"]
     L --> C["نظّف<br/>dropna, fillna"]

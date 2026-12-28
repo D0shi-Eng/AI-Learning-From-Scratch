@@ -21,7 +21,7 @@ A cooking contest: judges do not give each dish a precise absolute score, which 
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["Model answers to prompts"] --> H["Humans compare: A better than B"]
     H --> R["A reward model learns from the comparisons"]
     R --> O["Optimise the model toward higher reward + KL constraint"]

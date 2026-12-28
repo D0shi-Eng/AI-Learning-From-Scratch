@@ -21,7 +21,7 @@ A dish arrives too salty. The customer tells the waiter "too salty". The waiter 
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     W["w"] --> M["×"]
     X["x"] --> M
     M -->|"z"| P["+"]

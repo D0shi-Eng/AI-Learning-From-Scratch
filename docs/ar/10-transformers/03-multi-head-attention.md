@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["X: عرض 320"] --> H1["رأس 1: 64"]
     X --> H2["رأس 2: 64"]
     X --> H3["..."]
@@ -91,6 +91,8 @@ parameters: 410880
 
 الكود اليدوي يطابق وحدة المختبر حتى الخانة الخامسة، وعدد المعاملات ثابت مهما تغيرت الرؤوس. والآن نسأل نموذج العشرة ملايين المدرب: على 256 رمزًا من ويكيبيديا، كم يضع كل رأس من انتباهه على الرمز السابق مباشرة، وما متوسط المسافة التي ينظر إليها؟
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and the Wikipedia files on the author's machine -->
 ```python
 from pathlib import Path
@@ -98,9 +100,9 @@ from labs.llm.corpus import clean, read_parquet
 from labs.llm.report import load
 from labs.llm.tokenizer import Tokenizer
 
-tokenizer = Tokenizer.load(Path("D:/AI-LEARNING/datasets/tokens/tokenizer.json"))
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cpu")
-text = " ".join(clean(t) for _, t in read_parquet(Path("D:/AI-LEARNING/datasets/wikipedia/20231101.simple-train-00000-of-00001.parquet"), 20000))
+tokenizer = Tokenizer.load(Path("datasets/tokens/tokenizer.json"))
+model, _ = load("runs/10m/best.pt", "cpu")
+text = " ".join(clean(t) for _, t in read_parquet(Path("datasets/wikipedia/20231101.simple-train-00000-of-00001.parquet"), 20000))
 tokens = torch.tensor([tokenizer.encode(text)[:256]])
 def head_weights(module, x):
     batch, length, width = x.shape

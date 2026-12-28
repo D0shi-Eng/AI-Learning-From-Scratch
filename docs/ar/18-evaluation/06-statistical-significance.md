@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     T["300 نتيجة: صح أو خطأ"] --> R["أعد السحب مع الإرجاع 2000 مرة"]
     R --> D["2000 دقة"]
     D --> I["المئين 2.5 و97.5 = فترة 95%"]
@@ -74,6 +74,8 @@ only A right=12 only B right=4 p=0.077
 
 الطريقتان تعطيان فترة متقاربة. والفرق بين النظامين 2.7 نقطة. فترته المزدوجة لا تشمل الصفر إلا بالكاد أو تلمسه، وقيمة p لماكنمار قريبة من 0.05: حالة حدية لا نحسم فيها. والآن المقارنة الحقيقية من الوحدة 17: الضبط الكامل وLoRA على الأمثلة نفسها.
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import copy, torch
@@ -82,10 +84,10 @@ from labs.llm.evaluate import bootstrap, mcnemar, paired_bootstrap
 from labs.llm.finetune import add_lora, answer, task_data, tune
 from labs.llm.report import load, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 tok = tokenizer_of(data)
 train, test = task_data(tok, data)
-base, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+base, _ = load("runs/10m/best.pt", "cuda")
 results = {}
 for method in ("full", "lora"):
     torch.manual_seed(0)

@@ -83,13 +83,15 @@ changing token 0 of 40 changes nothing (it fell out of the window): True
 
 The model with context 16 rejects 20 tokens because the positions table ends at 15, and `generate` avoids this by truncating, so changing the first of forty tokens changed nothing: it fell out of the window. Now the measurement on the ten-million model: we take 64 windows of validation data of length 256 and compute the mean loss by the token's position in the window.
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and the token files on the author's machine -->
 ```python
 import numpy as np
 from labs.llm.report import load
 
-llm, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cpu")
-valid = np.fromfile("D:/AI-LEARNING/datasets/tokens/valid.bin", dtype=np.uint16)
+llm, _ = load("runs/10m/best.pt", "cpu")
+valid = np.fromfile("datasets/tokens/valid.bin", dtype=np.uint16)
 windows = torch.from_numpy(np.stack([valid[s:s + 257] for s in range(0, 64_000, 1000)]).astype(np.int64))
 with torch.no_grad():
     logits = llm(windows[:, :-1])

@@ -21,7 +21,7 @@ Reading a novel: you do not reread the book from the start with every page; you 
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     X1["x₁"] --> H1["h₁"]
     H1 --> H2["h₂"]
     X2["x₂"] --> H2

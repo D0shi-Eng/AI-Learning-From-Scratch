@@ -21,7 +21,7 @@ A skilled surgeon moves to a related specialty. They do not go back to medical s
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     B["10M model"] -->|"600 steps, rate 0.0001"| S["Tuned model"]
     D["4000 masked examples"] --> S
     S --> A["Accuracy on 300 new examples"]
@@ -74,6 +74,8 @@ test accuracy between 40% and 80%: True
 
 The small model, trained from scratch on 400 examples from four sentences, memorised the training examples so its loss fell below 0.1, but its accuracy on new examples stayed between 40% and 80%: it has no language to build on. Now the real model that knows both languages, on the card and with the real text:
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import time, torch
@@ -81,10 +83,10 @@ from pathlib import Path
 from labs.llm.finetune import accuracy, by_task, task_data, tune
 from labs.llm.report import load, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 tok = tokenizer_of(data)
 train, test = task_data(tok, data)
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+model, _ = load("runs/10m/best.pt", "cuda")
 print("before:", accuracy(model, tok, test, "cuda"))
 torch.manual_seed(0)
 start = time.perf_counter()

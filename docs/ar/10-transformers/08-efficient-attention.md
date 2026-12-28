@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph N["الساذج"]
         N1["Q·Kᵀ كاملة في الذاكرة"] --> N2["softmax"] --> N3["·V"]
     end

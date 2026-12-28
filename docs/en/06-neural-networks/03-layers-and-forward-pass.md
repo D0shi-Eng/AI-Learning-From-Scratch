@@ -21,7 +21,7 @@ A panel of five judges rates contestants. Each contestant has four scores: voice
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["Input<br/>(32, 784)"] -->|"W1: (784, 128)"| H["Hidden<br/>(32, 128)"]
     H -->|"W2: (128, 10)"| O["Output<br/>(32, 10)"]
     O --> S["Softmax<br/>(32, 10)"]

@@ -21,7 +21,7 @@ Searching a digital library: you type a question (the query), each book has a sh
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["Word representations X"] --> Q["Q = X·W_Q"]
     X --> K["K = X·W_K"]
     X --> V["V = X·W_V"]

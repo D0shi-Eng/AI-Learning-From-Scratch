@@ -21,7 +21,7 @@ Driving a car on a road: you do not turn the wheel once and close your eyes. You
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     S["Sense: noisy reading"] --> E["Estimate: combine reading with prediction"]
     E --> P["Plan: how far left?"]
     P --> A["Act: command the motor"]

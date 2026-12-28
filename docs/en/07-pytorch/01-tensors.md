@@ -21,7 +21,7 @@ A shipping crate carries a label with three things: its dimensions, the kind of 
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     N["NumPy array"] -->|"from_numpy"| T["Tensor<br/>shape · dtype · device"]
     T -->|".to('cuda')"| G["On the graphics card"]
     G -->|".cpu()"| T

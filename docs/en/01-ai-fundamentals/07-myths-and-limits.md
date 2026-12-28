@@ -23,7 +23,7 @@ You would not dismiss them, because they save you a great deal of time. But you 
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart TB
     Q1{"Is a mistake costly?"}
     Q1 -->|"no"| A["Use it directly<br/>ideas and drafts"]
     Q1 -->|"yes"| Q2{"Can you check<br/>the output?"}

@@ -21,7 +21,7 @@ A restaurant manager wants to know whether the new chef is good. Tasting one dis
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     U["Real use"] --> C["Categories covering it"]
     C --> E["Examples per category"]
     E --> N["Normalise answers"]
@@ -78,6 +78,8 @@ errors by true count: Counter({6: 3, 5: 2, 2: 1})
 
 Normalisation rescued four correct answers that a literal comparison would count as wrong, and did not confuse "Arabic" with "English". Now the error analysis of the real tuned model on 300 examples:
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import torch
@@ -86,10 +88,10 @@ from pathlib import Path
 from labs.llm.finetune import add_lora, answer, by_task, task_data, tune
 from labs.llm.report import load, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 tok = tokenizer_of(data)
 train, test = task_data(tok, data)
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+model, _ = load("runs/10m/best.pt", "cuda")
 torch.manual_seed(0)
 tune(model, add_lora(model), train, tok, lr=1e-3, device="cuda")
 model.eval()

@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart TB
+flowchart RL
     subgraph E["دمج مبكر"]
         I1["خصائص الصورة"] --> C["دمج المتجهين"]
         T1["خصائص النص"] --> C

@@ -21,7 +21,7 @@ In a small village, you say: "a woman in her forties, living in the north quarte
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     D["Private data"] --> T["Training"]
     T --> M["Model"]
     M --> Q{"The attacker asks: how confident are you on this record?"}

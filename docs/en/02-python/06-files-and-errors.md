@@ -21,7 +21,7 @@ Someone is sorting mail. When a letter with no address arrives, they do not stop
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart TB
     F["Data file"] --> R["Read a line"]
     R --> Q{"Is it valid?"}
     Q -->|"yes"| G["Add it to the data"]

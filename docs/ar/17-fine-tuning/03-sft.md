@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     B["نموذج 10M"] -->|"600 خطوة، معدل 0.0001"| S["نموذج مضبوط"]
     D["4000 مثال بقناع"] --> S
     S --> A["دقة على 300 مثال جديد"]
@@ -74,6 +74,8 @@ test accuracy between 40% and 80%: True
 
 النموذج الصغير، المدرب من الصفر على 400 مثال من أربع جمل، حفظ أمثلة التدريب فنزلت خسارته تحت 0.1، لكن دقته على الأمثلة الجديدة بقيت بين 40% و80%: لا يعرف لغة يبني عليها. والآن النموذج الحقيقي الذي يعرف اللغتين، على البطاقة وبالنصوص الحقيقية:
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import time, torch
@@ -81,10 +83,10 @@ from pathlib import Path
 from labs.llm.finetune import accuracy, by_task, task_data, tune
 from labs.llm.report import load, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 tok = tokenizer_of(data)
 train, test = task_data(tok, data)
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+model, _ = load("runs/10m/best.pt", "cuda")
 print("before:", accuracy(model, tok, test, "cuda"))
 torch.manual_seed(0)
 start = time.perf_counter()

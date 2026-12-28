@@ -21,7 +21,7 @@ You are cleaning rice before cooking. You remove the pebbles because they are no
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart TB
     R["A suspicious value"] --> Q{"Is it impossible?"}
     Q -->|"yes, age 999"| M["Treat it as missing"]
     Q -->|"no, a high salary"| K["Keep it and check its source"]

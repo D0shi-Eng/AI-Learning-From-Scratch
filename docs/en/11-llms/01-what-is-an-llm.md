@@ -21,7 +21,7 @@ The sentence-completion game: I say "in the morning I drink a cup of..." and you
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["Pretraining: next token on trillions of tokens"] --> S["Instruction tuning: question and answer"]
     S --> R["Preference tuning: which answer is better?"]
     R --> A["An assistant"]
@@ -89,6 +89,8 @@ P('the sun barks') = 0.000
 
 This is all a language model does, but with a small hand-written table instead of a transformer with billions of parameters. Greedy choice always gives the same sentence, sampling gives variety. And the model gives a probability to any sentence; "the sun barks" has probability zero because it is not in its table. Now our real ten-million-parameter model:
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model on the author's machine -->
 ```python
 import torch
@@ -96,8 +98,8 @@ from pathlib import Path
 from labs.llm.report import load
 from labs.llm.tokenizer import Tokenizer
 
-tokenizer = Tokenizer.load(Path("D:/AI-LEARNING/datasets/tokens/tokenizer.json"))
-llm, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cpu")
+tokenizer = Tokenizer.load(Path("datasets/tokens/tokenizer.json"))
+llm, _ = load("runs/10m/best.pt", "cpu")
 print(f"parameters: {llm.count():,}, vocabulary: {llm.config.vocab}, context: {llm.config.context}")
 prompt = "The city of"
 tokens = torch.tensor([tokenizer.encode(prompt)])

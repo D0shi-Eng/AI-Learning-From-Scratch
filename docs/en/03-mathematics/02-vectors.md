@@ -21,7 +21,7 @@ You describe films to a friend with three numbers from 0 to 10: how much comedy,
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     W1["cat"] --> V1["[0.9, 0.8, 0.1]"]
     W2["dog"] --> V2["[0.8, 0.9, 0.1]"]
     W3["plane"] --> V3["[0.1, 0.0, 0.9]"]

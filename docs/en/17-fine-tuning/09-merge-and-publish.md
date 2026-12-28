@@ -21,7 +21,7 @@ A new medicine is not enough by being effective. It needs a sealed package provi
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     B["Base + LoRA"] -->|"merge"| M["One model"]
     M --> C{"Same outputs?"}
     C -->|"yes"| S["model.safetensors + sha256"]
@@ -87,6 +87,8 @@ same outputs after reload: True
 
 The merge changed the outputs by floating-point error only. The only key missing after loading is the output matrix, which is tied to the token matrix and needs no saving. Now the real model: we tune it with LoRA, merge, save and write its card, then load it from the file and measure its accuracy.
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import hashlib, json, torch
@@ -96,10 +98,10 @@ from labs.llm.finetune import accuracy, add_lora, merge_lora, task_data, tune
 from labs.llm.model import GPT, Config
 from labs.llm.report import load, tokenizer_of
 
-data, out = Path("D:/AI-LEARNING/datasets/tokens"), Path("D:/AI-LEARNING/runs/publish")
+data, out = Path("datasets/tokens"), Path("runs/publish")
 tok = tokenizer_of(data)
 train, test = task_data(tok, data)
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+model, _ = load("runs/10m/best.pt", "cuda")
 torch.manual_seed(0)
 tune(model, add_lora(model), train, tok, lr=1e-3, device="cuda")
 x = torch.tensor([tok.encode("### Q\nWhich language is this text? hello\n### A\n")], device="cuda")

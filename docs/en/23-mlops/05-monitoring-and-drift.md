@@ -21,7 +21,7 @@ A doctor measures a patient's blood pressure every month. They do not wait for a
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     T["Training distribution (reference)"] --> C{"Compare each week: PSI"}
     P["This week's production inputs"] --> C
     C -->|"PSI < 0.1"| OK["Stable"]

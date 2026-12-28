@@ -21,7 +21,7 @@ You moved to a new district and want to know a fair rent for your flat. You ask 
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart TB
     N["New example"] --> K["KNN"]
     N --> B["Naive Bayes"]
     K --> K1["Measure distance to all examples"]

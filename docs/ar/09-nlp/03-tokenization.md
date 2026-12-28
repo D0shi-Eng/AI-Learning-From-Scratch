@@ -79,6 +79,8 @@ subwords: ['the', 'cat', '##s', 'sat', 'on', 'a', 'mat']
 
 الحروف لا تجهل شيئًا لكنها طويلة، والكلمات قصيرة لكنها جهلت «cats». القطع البسيطة عرفت «cat» وأضافت «s». الـtokenizer الحقيقي يتعلم قطعه من البيانات. هذا tokenizer نموذجنا من الوحدة 16، بمفردات 8192، تعلم من نص ربعه تقريبًا عربي:
 
+> تحتاج هذه الكتلة إلى ملفات على جهازك. أنشئها أولًا بأوامر درس [درّب نموذج 1M](../16-train-from-scratch/09-train-1m.md).
+
 <!-- skip: needs the trained tokenizer and the Wikipedia files on the author's machine -->
 ```python
 import re
@@ -86,8 +88,8 @@ from pathlib import Path
 from labs.llm.corpus import clean, read_parquet
 from labs.llm.tokenizer import Tokenizer
 
-tokenizer = Tokenizer.load(Path("D:/AI-LEARNING/datasets/tokens/tokenizer.json"))
-folder = Path("D:/AI-LEARNING/datasets/wikipedia")
+tokenizer = Tokenizer.load(Path("datasets/tokens/tokenizer.json"))
+folder = Path("datasets/wikipedia")
 for name, file in (("Arabic", "20231101.ar-train-00004-of-00007.parquet"), ("English", "20231101.simple-train-00000-of-00001.parquet")):
     text = " ".join(clean(t) for _, t in read_parquet(folder / file, 200_000))[:200_000]
     tokens = tokenizer.encode(text)

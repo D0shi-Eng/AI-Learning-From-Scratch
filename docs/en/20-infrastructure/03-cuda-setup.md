@@ -43,8 +43,10 @@ flowchart TB
 nvidia-smi
 # install PyTorch with CUDA 12.8 in an isolated environment
 python -m venv .venv
-.venv/Scripts/python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+.venv/Scripts/python -m pip install torch==2.11.0+cu128 --index-url https://download.pytorch.org/whl/cu128
 ```
+
+On Linux, write `.venv/bin/python` instead of `.venv/Scripts/python`. The `+cu128` suffix matters: without it, pip treats an installed processor-only build as good enough and does not replace it.
 
 ## Work it out by hand
 

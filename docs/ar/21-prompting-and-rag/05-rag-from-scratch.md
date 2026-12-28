@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     D["الوثائق"] --> C["قطع + متجهات (مرة واحدة)"]
     Q["السؤال"] --> R["استرجاع أقرب القطع"]
     C --> R
@@ -94,7 +94,7 @@ for threshold in (0.10, 0.15, 0.20):
 ```
 
 ```text
-indexed 162 lessons as 1039 chunks
+indexed 162 lessons as 1046 chunks
 Answer only from the sources below and cite the source number. If they do not contain the answer, say you don't know.  [1] (15-reinforcement-learning/ ...
 
 Q: why does the agent store past steps and train on random batches

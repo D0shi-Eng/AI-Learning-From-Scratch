@@ -21,7 +21,7 @@ A basketball player practising shots: they do not compute the "value" of each mo
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["Policy π: probability of each action"] --> E["Play a full episode"]
     E --> G["Return from each step G_t"]
     G --> U["Raise log π(a|s) in proportion to G_t"]

@@ -21,7 +21,7 @@ A **forest** is like asking 300 people to guess an ox's weight. Each guess is of
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart TB
     subgraph F["Forest: in parallel"]
         D1["sample 1"] --> T1["tree"] --> V["average or vote"]
         D2["sample 2"] --> T2["tree"] --> V

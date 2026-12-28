@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     U["غير منظم: أصفار متفرقة"] -->|"لا يسرع بلا دعم خاص"| S1["الحجم نفسه في الحساب"]
     P["نمط 2:4: صفران في كل أربعة"] -->|"بطاقات حديثة"| S2["حتى ضعف السرعة"]
     T["منظم: حذف صفوف أو رؤوس"] -->|"مصفوفات أصغر فعلًا"| S3["أسرع في كل مكان"]
@@ -70,6 +70,8 @@ stored size unchanged: True (4 MiB each)
 
 التقليم بالمقدار على الصف كله حذف أصغر أربعة أوزان أينما كانت، أما 2:4 فحذف اثنين من كل أربعة. والمصفوفة المقلمة تبقى بالحجم نفسه في الذاكرة، والضرب العادي يمر على كل خاناتها، الأصفار معها، لأن المعالج لا يعرف أنها أصفار. لهذا لا يسرع التقليم غير المنظم وحده. والآن نموذجنا الحقيقي:
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import copy, numpy as np, torch
@@ -78,10 +80,10 @@ from labs.llm.compress import linears, prune
 from labs.llm.report import load
 from labs.llm.train import evaluate
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 valid = np.fromfile(data / "valid.bin", dtype=np.uint16)
 text = np.memmap(data / "train.bin", dtype=np.uint16, mode="r")
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+model, _ = load("runs/10m/best.pt", "cuda")
 print(f"original: {evaluate(model, valid, 256, 'cuda'):.4f}")
 for share in (0.3, 0.5, 0.7):
     m = copy.deepcopy(model)

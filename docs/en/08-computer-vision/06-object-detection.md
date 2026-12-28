@@ -21,7 +21,7 @@ The "where's the dog?" game in children's books. The child does not just say "th
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     I["Image"] --> B["Convolutional network"]
     B --> C["Class head: what?"]
     B --> R["Box head: x0, y0, x1, y1"]

@@ -21,7 +21,7 @@ A dairy factory: milk enters at one end and passes through fixed stations: inspe
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     R["Raw, never modified"] --> V["Validate"]
     V -->|"broken"| S["Stop with a clear reason"]
     V --> C["Clean"]

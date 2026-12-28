@@ -21,7 +21,7 @@ A student got the exam questions before the day and memorised the answers. Their
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     D["All data"] --> T["Train"]
     D --> V["Validation: choose settings"]
     D --> X["Test: opened once at the end"]

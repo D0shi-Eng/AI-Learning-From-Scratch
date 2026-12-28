@@ -21,7 +21,7 @@ A cooking-contest jury always tasted the dishes in the same order. The organiser
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     Q["Question + answer A + answer B"] --> J1["Judge: A then B"]
     Q --> J2["Judge: B then A"]
     J1 & J2 --> C{"Same winner?"}

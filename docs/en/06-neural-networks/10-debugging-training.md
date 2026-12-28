@@ -21,7 +21,7 @@ A car will not start. A good mechanic does not replace the engine first. They ch
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart TB
     A["Look at the data"] --> B["Does the loss start at ln k?"]
     B --> C["Can it memorise one batch?"]
     C -->|"no"| X["Bug in code or rate"]

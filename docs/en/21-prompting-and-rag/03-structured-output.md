@@ -21,7 +21,7 @@ A government form: a free letter explaining your situation is not accepted, only
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["Prompt + schema"] --> M["Model"]
     M --> V{"Validate against schema"}
     V -->|"valid"| D["Program uses the data"]

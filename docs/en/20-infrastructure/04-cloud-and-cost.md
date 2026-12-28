@@ -21,7 +21,7 @@ A car trip: the distance is known, the top speed is on the dial, but you never d
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     N["Parameters N"] --> F["Compute ≈ 6ND"]
     D["Tokens D"] --> F
     F --> H["Hours = compute ÷ (ceiling × MFU)"]

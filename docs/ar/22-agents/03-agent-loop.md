@@ -113,7 +113,7 @@ print(f"looping agent stopped after {len(record)} calls, answer: {answer}")
   2. Wrong name; the list says 15-reinforcement-learning. -> ['01-agent-and-reward', '02-bandits', '03-q-learning', '04-d
   3. Count 01-agent-and-reward.                   -> 1357
   4. Count 02-bandits.                            -> 1096
-  5. Count 03-q-learning.                         -> 1287
+  5. Count 03-q-learning.                         -> 1284
   6. Count 04-deep-q-networks.                    -> 1371
   7. Count 05-policy-gradients.                   -> 1174
   8. Count 06-ppo.                                -> 1422

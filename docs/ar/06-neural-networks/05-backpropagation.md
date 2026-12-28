@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     W["w"] --> M["×"]
     X["x"] --> M
     M -->|"z"| P["+"]

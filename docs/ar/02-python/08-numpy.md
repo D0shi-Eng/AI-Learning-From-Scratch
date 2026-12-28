@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     S["رقم واحد<br/>shape ()"] --> V["متجه<br/>shape (3,)"]
     V --> M["مصفوفة<br/>shape (2, 3)"]
     M --> T["دفعة صور ملونة<br/>shape (64, 3, 224, 224)"]

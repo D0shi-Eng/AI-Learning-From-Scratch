@@ -21,7 +21,7 @@ The nutrition label on a food package: calories, ingredients, allergens and expi
 ## The idea in a picture
 
 ```mermaid
-flowchart TB
+flowchart LR
     C["Model card"] --> U["Intended and out-of-scope use"]
     C --> D["Data: source, size and fingerprint"]
     C --> P["Performance: overall and per slice"]

@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     W["أوزان المجموعة"] --> M["أكبر قيمة مطلقة"]
     M --> S["المقياس = الأكبر ÷ 7"]
     S --> R["قرّب w ÷ المقياس"]
@@ -73,6 +73,8 @@ group=    64 relative error=0.110 weights rounded to zero=15%
 
 مقياس واحد للمصفوفة كلها حول أغلب الأوزان إلى أصفار بسبب وزن واحد. والمجموعات الصغيرة حصرت أثر القيمة الشاذة في مجموعتها. والآن نموذجنا بالبتات الثلاثة:
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import copy, numpy as np, torch
@@ -81,8 +83,8 @@ from labs.llm.compress import linears, quantize_rtn
 from labs.llm.report import load
 from labs.llm.train import evaluate
 
-valid = np.fromfile(Path("D:/AI-LEARNING/datasets/tokens/valid.bin"), dtype=np.uint16)
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+valid = np.fromfile(Path("datasets/tokens/valid.bin"), dtype=np.uint16)
+model, _ = load("runs/10m/best.pt", "cuda")
 print(f"original: {evaluate(model, valid, 256, 'cuda'):.4f}")
 quantised = sum(layer.weight.numel() for _, layer in linears(model))
 for bits in (8, 4, 3):

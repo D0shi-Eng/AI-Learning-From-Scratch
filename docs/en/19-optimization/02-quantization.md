@@ -21,7 +21,7 @@ A ruler with only 16 marks. If the longest piece you measure is a metre, the mar
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     W["Group weights"] --> M["Largest absolute value"]
     M --> S["Scale = largest ÷ 7"]
     S --> R["Round w ÷ scale"]
@@ -73,6 +73,8 @@ group=    64 relative error=0.110 weights rounded to zero=15%
 
 One scale for the whole matrix turned most weights into zeros because of one weight. Small groups confined the outlier's effect to its own group. Now our model at the three bit widths:
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import copy, numpy as np, torch
@@ -81,8 +83,8 @@ from labs.llm.compress import linears, quantize_rtn
 from labs.llm.report import load
 from labs.llm.train import evaluate
 
-valid = np.fromfile(Path("D:/AI-LEARNING/datasets/tokens/valid.bin"), dtype=np.uint16)
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+valid = np.fromfile(Path("datasets/tokens/valid.bin"), dtype=np.uint16)
+model, _ = load("runs/10m/best.pt", "cuda")
 print(f"original: {evaluate(model, valid, 256, 'cuda'):.4f}")
 quantised = sum(layer.weight.numel() for _, layer in linears(model))
 for bits in (8, 4, 3):

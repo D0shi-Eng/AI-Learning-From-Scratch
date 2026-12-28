@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["التدريب المسبق: الرمز التالي على تريليونات الرموز"] --> S["الضبط على التعليمات: سؤال وجواب"]
     S --> R["الضبط على التفضيل: أي جواب أفضل؟"]
     R --> A["مساعد"]
@@ -89,6 +89,8 @@ P('the sun barks') = 0.000
 
 هذا كل ما يفعله النموذج اللغوي، لكن بجدول صغير مكتوب يدويًا بدل محول بمليارات المعاملات. الاختيار الجشع يعطي دائمًا الجملة نفسها، وأخذ العينات يعطي تنوعًا. والنموذج يعطي احتمالًا لأي جملة، وجملة «the sun barks» احتمالها صفر لأنها لم ترد في جدوله. والآن نموذجنا الحقيقي ذو العشرة ملايين معامل:
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model on the author's machine -->
 ```python
 import torch
@@ -96,8 +98,8 @@ from pathlib import Path
 from labs.llm.report import load
 from labs.llm.tokenizer import Tokenizer
 
-tokenizer = Tokenizer.load(Path("D:/AI-LEARNING/datasets/tokens/tokenizer.json"))
-llm, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cpu")
+tokenizer = Tokenizer.load(Path("datasets/tokens/tokenizer.json"))
+llm, _ = load("runs/10m/best.pt", "cpu")
 print(f"parameters: {llm.count():,}, vocabulary: {llm.config.vocab}, context: {llm.config.context}")
 prompt = "The city of"
 tokens = torch.tensor([tokenizer.encode(prompt)])

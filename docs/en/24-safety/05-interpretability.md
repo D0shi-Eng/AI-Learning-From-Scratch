@@ -21,7 +21,7 @@ The horse "Clever Hans" in the early twentieth century: it answered arithmetic q
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     I["Digit image + mark in the corner"] --> M["Model"]
     M --> S["Saliency map: where does it look?"]
     M --> PI["Permutation importance: what spoils the prediction?"]

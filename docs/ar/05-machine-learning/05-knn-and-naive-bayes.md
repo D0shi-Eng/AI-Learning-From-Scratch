@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart TD
+flowchart TB
     N["مثال جديد"] --> K["KNN"]
     N --> B["Naive Bayes"]
     K --> K1["قس المسافة إلى كل الأمثلة"]

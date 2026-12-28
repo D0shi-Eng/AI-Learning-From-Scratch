@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     U["الاستخدام الحقيقي"] --> C["فئات تغطيه"]
     C --> E["أمثلة لكل فئة"]
     E --> N["توحيد الأجوبة"]
@@ -78,6 +78,8 @@ errors by true count: Counter({6: 3, 5: 2, 2: 1})
 
 التوحيد أنقذ أربعة أجوبة صحيحة كانت المقارنة الحرفية ستعدها خطأ، ولم يخلط بين «Arabic» و«English». والآن تحليل أخطاء النموذج المضبوط الحقيقي على 300 مثال:
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import torch
@@ -86,10 +88,10 @@ from pathlib import Path
 from labs.llm.finetune import add_lora, answer, by_task, task_data, tune
 from labs.llm.report import load, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 tok = tokenizer_of(data)
 train, test = task_data(tok, data)
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+model, _ = load("runs/10m/best.pt", "cuda")
 torch.manual_seed(0)
 tune(model, add_lora(model), train, tok, lr=1e-3, device="cuda")
 model.eval()

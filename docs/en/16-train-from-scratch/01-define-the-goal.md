@@ -21,7 +21,7 @@ An engineer does not start a bridge by pouring concrete. They start with questio
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     G["Goal: what and for whom?"] --> M["Metric: how do I know it worked?"]
     M --> B["Budget: data, memory, time"]
     B --> S["Size: number of parameters"]

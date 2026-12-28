@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart RL
     subgraph E["المشفر BERT"]
         E1["كل موضع يرى الكل"]
     end

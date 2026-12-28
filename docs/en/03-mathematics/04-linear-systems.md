@@ -21,7 +21,7 @@ Hold your hand in front of a lamp and its shadow appears on the wall. Rotate you
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart TB
     P["Data points"] --> R["Rotation<br/>det = 1"]
     P --> S["Stretching<br/>det = 4"]
     P --> F["Projection onto a line<br/>det = 0"]

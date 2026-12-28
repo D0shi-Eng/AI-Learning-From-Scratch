@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["سؤال"] --> C["جواب مفضل"]
     P --> R["جواب مرفوض"]
     C --> M["الهامش: كم تغير كل منهما مقارنة بالمرجع"]
@@ -73,6 +73,8 @@ both answers fall, rejected faster:
 
 الخسارة تنزل باستمرار بينما احتمال الجواب المفضل ينهار من 0.22 إلى 0.00001. الخسارة وحدها لا ترى المشكلة. والآن التجربة الحقيقية:
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import copy, numpy as np, torch
@@ -80,10 +82,10 @@ from pathlib import Path
 from labs.llm.finetune import accuracy, add_lora, answer, batch, dpo_loss, make_tasks, merge_lora, sentences, sequence_logprob, task_data, tune
 from labs.llm.report import load, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 tok = tokenizer_of(data)
 train, test = task_data(tok, data)
-base, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+base, _ = load("runs/10m/best.pt", "cuda")
 torch.manual_seed(0)
 tune(base, add_lora(base), train, tok, lr=1e-3, device="cuda")
 reference = merge_lora(base).eval()

@@ -21,7 +21,7 @@ Your neighbour leaves a bicycle outside without a lock. You are able to take it,
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart TB
     A["A dataset"] --> B{"Is there a clear licence?"}
     B -->|"no"| X["Do not use it, or ask permission"]
     B -->|"yes"| C{"Does it allow your use?"}

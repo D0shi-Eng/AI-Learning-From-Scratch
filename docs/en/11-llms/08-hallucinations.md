@@ -21,7 +21,7 @@ A student in an oral exam who does not know the answer, but has learned that sil
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     Q["A question about a rare fact"] --> P["A distribution over tokens, always summing to 1"]
     P --> S["A token is chosen regardless"]
     S --> H["A well-formed answer, possibly invented"]
@@ -88,6 +88,8 @@ answer only the most confident 40%: accuracy 0.99
 
 Even when scores are nearly equal, softmax gives a full distribution and an answer is chosen: there is no place in the mechanism for "I don't know". The weak model trained on 60 examples is right less than 90% of the time, but its confidence is useful: low-confidence answers are poor and high-confidence ones very accurate. When we answer only the most confident, accuracy rises as coverage falls. Now our language model: we ask it about the capital of a real country and of a fictional one, and measure its confidence with entropy:
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model on the author's machine -->
 ```python
 import torch
@@ -95,8 +97,8 @@ from pathlib import Path
 from labs.llm.report import load
 from labs.llm.tokenizer import Tokenizer
 
-tokenizer = Tokenizer.load(Path("D:/AI-LEARNING/datasets/tokens/tokenizer.json"))
-llm, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cpu")
+tokenizer = Tokenizer.load(Path("datasets/tokens/tokenizer.json"))
+llm, _ = load("runs/10m/best.pt", "cpu")
 for prompt in ("The capital of France is", "The capital of Atlantis is"):
     with torch.no_grad():
         p = llm(torch.tensor([tokenizer.encode(prompt)]))[0, -1].softmax(-1)

@@ -21,10 +21,10 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart RL
     S["حالة s، فعل a"] --> R["مكافأة r، حالة s′"]
-    R --> QL["Q-learning: الهدف r + γ·max Q(s′, ·)"]
-    R --> SA["SARSA: الهدف r + γ·Q(s′, a′) للفعل المختار فعلًا"]
+    R --> QL["Q-learning: الهدف<br/>r + γ·max Q(s′, ·)"]
+    R --> SA["SARSA: الهدف<br/>r + γ·Q(s′, a′)<br/>للفعل المختار فعلًا"]
 ```
 
 ## الشرح

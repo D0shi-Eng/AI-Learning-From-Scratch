@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     W["w"] -->|"dz/dw = x"| Z["z = wx + b"]
     B["b"] -->|"dz/db = 1"| Z
     Z -->|"da/dz = a(1-a)"| A["a = sigmoid(z)"]

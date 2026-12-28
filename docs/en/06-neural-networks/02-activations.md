@@ -21,7 +21,7 @@ You have flat mirrors. However many you place one after another, the image keeps
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     L1["Linear layer"] --> A["Activation: a bend"]
     A --> L2["Linear layer"]
     L2 --> A2["Activation: a bend"]

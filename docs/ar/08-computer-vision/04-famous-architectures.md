@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["x"] --> F["التفاف ثم ReLU"]
     F --> P(("+"))
     X -->|"الطريق المختصر"| P

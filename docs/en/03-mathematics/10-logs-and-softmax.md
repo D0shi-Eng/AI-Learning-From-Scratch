@@ -21,7 +21,7 @@ The earthquake scale: a magnitude 7 quake is not slightly stronger than a 6. Its
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     Z["Raw scores (logits)<br/>2.0, 1.0, -1.0"] --> E["e^z<br/>7.39, 2.72, 0.37"]
     E --> N["Divide by the sum<br/>10.48"]
     N --> P["Probabilities<br/>0.71, 0.26, 0.04"]

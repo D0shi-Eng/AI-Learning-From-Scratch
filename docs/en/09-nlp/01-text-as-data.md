@@ -21,7 +21,7 @@ A librarian indexing books: each book has a card listing its important words and
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     T["\"the cat eats fish\""] --> V["Vocabulary: a number per word"]
     V --> B["Bag of words: count of each word"]
     B --> W["TF-IDF: more weight to rare words"]

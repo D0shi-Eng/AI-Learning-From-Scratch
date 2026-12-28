@@ -21,7 +21,7 @@ A coffee machine is a function: you put in coffee and water, press the button, a
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Predictions"] --> F["mse()"]
     B["Correct answers"] --> F
     F --> R["One number: the loss"]

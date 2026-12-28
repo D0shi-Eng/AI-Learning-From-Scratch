@@ -21,7 +21,7 @@ A phone keyboard suggests the next word. You type "good" and it suggests "mornin
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     U["Unigram: P(w)"] --> B["Bigram: P(w ∣ previous)"]
     B --> T["Trigram: P(w ∣ two previous)"]
     T -->|"longer context = unseen contexts"| X["Smoothing or a neural model"]
@@ -89,14 +89,16 @@ generated: the cat . the cat sleeps on the garden . the
 
 Smaller smoothing is better here because our text is very small with few words. The generated text is locally correct, every pair in it was seen, but meaningless as a sentence, because the model remembers only one word. Now the real experiment: N-gram models on 5 million tokens of the module 16 data, measured on the same validation data we used for the ten-million model:
 
+> This block needs files on your computer. Create them first with the commands in [Train a 1M model](../16-train-from-scratch/09-train-1m.md).
+
 <!-- skip: needs the token files on the author's machine -->
 ```python
 import math
 import numpy as np
 from collections import Counter
 
-tokens = np.memmap("D:/AI-LEARNING/datasets/tokens/train.bin", dtype=np.uint16, mode="r")[:5_000_000].astype(np.int64)
-valid = np.fromfile("D:/AI-LEARNING/datasets/tokens/valid.bin", dtype=np.uint16).astype(np.int64)[:200_000]
+tokens = np.memmap("datasets/tokens/train.bin", dtype=np.uint16, mode="r")[:5_000_000].astype(np.int64)
+valid = np.fromfile("datasets/tokens/valid.bin", dtype=np.uint16).astype(np.int64)[:200_000]
 V = 8192
 uni = np.bincount(tokens, minlength=V).astype(float)
 bi = Counter(zip(tokens[:-1].tolist(), tokens[1:].tolist()))

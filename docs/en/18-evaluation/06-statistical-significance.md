@@ -21,7 +21,7 @@ A poll asked 300 people and 52% said "yes". Newspapers write "most say yes", but
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     T["300 results: right or wrong"] --> R["Resample with replacement 2000 times"]
     R --> D["2000 accuracies"]
     D --> I["Percentiles 2.5 and 97.5 = 95% interval"]
@@ -74,6 +74,8 @@ only A right=12 only B right=4 p=0.077
 
 The two methods give close intervals. The gap between the systems is 2.7 points. Its paired interval barely excludes zero or touches it, and McNemar's p-value is near 0.05: a borderline case we do not settle. Now the real comparison from module 17: full tuning and LoRA on the same examples.
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import copy, torch
@@ -82,10 +84,10 @@ from labs.llm.evaluate import bootstrap, mcnemar, paired_bootstrap
 from labs.llm.finetune import add_lora, answer, task_data, tune
 from labs.llm.report import load, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 tok = tokenizer_of(data)
 train, test = task_data(tok, data)
-base, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+base, _ = load("runs/10m/best.pt", "cuda")
 results = {}
 for method in ("full", "lora"):
     torch.manual_seed(0)

@@ -21,7 +21,7 @@ A small magnifying glass you pass over a page looking for a word. The glass is t
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     I["Image 8 × 8"] -->|"a sliding 3 × 3 window"| K["multiply by the filter and sum"]
     K --> O["6 × 6 map: where the pattern appears"]
 ```

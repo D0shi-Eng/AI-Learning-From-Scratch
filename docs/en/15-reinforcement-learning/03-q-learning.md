@@ -23,8 +23,8 @@ You drive to work expecting to arrive in 30 minutes. After 10 minutes you hit un
 ```mermaid
 flowchart LR
     S["State s, action a"] --> R["Reward r, state s′"]
-    R --> QL["Q-learning: target r + γ·max Q(s′, ·)"]
-    R --> SA["SARSA: target r + γ·Q(s′, a′) for the action actually chosen"]
+    R --> QL["Q-learning: target<br/>r + γ·max Q(s′, ·)"]
+    R --> SA["SARSA: target<br/>r + γ·Q(s′, a′)<br/>for the action actually chosen"]
 ```
 
 ## Explanation

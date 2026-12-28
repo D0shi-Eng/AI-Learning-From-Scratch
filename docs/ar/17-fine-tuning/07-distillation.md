@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["نص"] --> T["المعلم 10M مجمد"]
     X --> S["الطالب 1M"]
     T -->|"توزيع ÷ T"| K["KL"]
@@ -78,6 +78,8 @@ confident in the wrong token   hard loss=4.14 distillation loss=3.98
 
 لاحظ الطالب الثاني: الخسارة العادية تكاد لا تفرق بينه وبين الأول، لأن الرمز الصحيح في القمة عند الاثنين. أما خسارة التقطير فتعاقبه لأنه رتب الرمزين الآخرين بعكس المعلم. والآن التجربة الحقيقية: طالب بحجم 1M يتدرب 1500 خطوة ثلاث مرات، ببذرتين لكل مرة.
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import time, numpy as np, torch
@@ -88,10 +90,10 @@ from labs.llm.model import GPT, SIZES
 from labs.llm.report import load
 from labs.llm.train import Plan, evaluate, rate
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 text = np.memmap(data / "train.bin", dtype=np.uint16, mode="r")
 valid = np.fromfile(data / "valid.bin", dtype=np.uint16)
-teacher, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+teacher, _ = load("runs/10m/best.pt", "cuda")
 plan = Plan(steps=1500, top=3e-3, warmup=100)
 for mix in (0.0, 0.5, 1.0):
     for seed in (0, 1):

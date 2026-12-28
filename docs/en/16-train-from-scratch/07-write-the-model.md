@@ -21,7 +21,7 @@ A sports commentator describes a live match. They can talk about what has happen
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["x (batch, length, width)"] --> QKV["One layer → Q, K, V"]
     QKV --> H["Split into heads"]
     H --> S["softmax(QKᵀ/√d + mask)"]

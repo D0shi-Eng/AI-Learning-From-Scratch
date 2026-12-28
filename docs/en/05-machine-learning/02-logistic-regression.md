@@ -21,7 +21,7 @@ An admissions panel adds up points for an applicant: experience raises the total
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["Features"] --> Z["Weighted sum z"]
     Z --> S["sigmoid"]
     S --> P["Probability 0 to 1"]

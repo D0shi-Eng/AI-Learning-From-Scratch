@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     D["29 مليون رمز"] -->|"×4 تقريبًا"| R["115 مليون رمز تدريبي"]
     R --> M["نموذج 10M على البطاقة"]
     M --> V["تحقق: 3.31"]
@@ -33,7 +33,7 @@ flowchart LR
 **الإعدادات.** 14000 خطوة بدفعة 32 جملة من 256 رمزًا، أي 115 مليون رمز. معدل التعلم الأقصى 0.0015، نصف ما استخدمناه للمليون، لأن النماذج الأعرض تحتاج إلى خطوات أصغر. والتدريب بـ`bfloat16` على البطاقة:
 
 ```bash
-python -m labs.llm.train --data D:/AI-LEARNING/datasets/tokens --size 10m --steps 14000 --batch 32 --top 1.5e-3 --out D:/AI-LEARNING/runs/10m
+python -m labs.llm.train --data datasets/tokens --size 10m --steps 14000 --batch 32 --top 1.5e-3 --out runs/10m
 ```
 
 **الوقت.** قدرنا في درس الذاكرة نحو 6 دقائق بسرعة 300 ألف رمز في الثانية. التدريب الفعلي استغرق 9 دقائق، لأن التقييم والحفظ كل 250 خطوة يأخذان وقتًا، ولأن نموذجًا آخر كان يعمل على البطاقة نفسها. فرق 50% بين التقدير والقياس طبيعي، وهو سبب الهامش.
@@ -78,11 +78,11 @@ import json, torch
 from pathlib import Path
 from labs.llm.report import load, language_losses, samples, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
-history = json.loads(torch.load("D:/AI-LEARNING/runs/10m/last.pt", weights_only=True, map_location="cpu")["history"])
+data = Path("datasets/tokens")
+history = json.loads(torch.load("runs/10m/last.pt", weights_only=True, map_location="cpu")["history"])
 for row in history[3::8] + [history[-1]]:
     print(f"step={row['step']:5} train={row['train']:.2f} valid={row['valid']:.2f} gap={row['valid'] - row['train']:+.2f}")
-model, step = load("D:/AI-LEARNING/runs/10m/best.pt")
+model, step = load("runs/10m/best.pt")
 print("best step:", step, language_losses(model, data))
 for text in samples(model, tokenizer_of(data), ["كانت مدينة بغداد", "The city of London"]):
     print(repr(text))

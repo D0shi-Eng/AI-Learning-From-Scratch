@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart TD
+flowchart RL
     Q{"ماذا تتوقع؟"} -->|"رقم"| M["MSE / MAE / Huber"]
     Q -->|"نعم أو لا"| B["Binary cross-entropy"]
     Q -->|"صنف من عدة أصناف"| C["Softmax + cross-entropy"]

@@ -91,6 +91,8 @@ python -m venv .venv
 
 <div dir="rtl">
 
+إذا قالت PowerShell إن تشغيل السكربتات معطّل فنفّذ `Set-ExecutionPolicy -Scope Process RemoteSigned` ثم أعد التفعيل. أثره في النافذة الحالية فقط.
+
 في macOS أو Linux:
 
 </div>

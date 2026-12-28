@@ -78,6 +78,8 @@ torch.float8_e5m2    bits= 8 max=5.734e+04    smallest normal=6.1e-05    step at
 
 لاحظ أن 70000 تصبح لانهاية في float16 ويبقى قريبًا منها في bfloat16، وأن float8 لا يحمل 1000.3 ولا 70000 أصلًا: يتجاوزان مداه فيتحولان إلى nan. والرقم $10^{-8}$ يصبح صفرًا في float16 ويبقى في bfloat16. والآن نموذجنا: ماذا يحدث لخسارته لو خزنا أوزانه بستة عشر بتًا؟
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import copy, numpy as np, torch
@@ -85,8 +87,8 @@ from pathlib import Path
 from labs.llm.report import load
 from labs.llm.train import evaluate
 
-valid = np.fromfile(Path("D:/AI-LEARNING/datasets/tokens/valid.bin"), dtype=np.uint16)
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+valid = np.fromfile(Path("datasets/tokens/valid.bin"), dtype=np.uint16)
+model, _ = load("runs/10m/best.pt", "cuda")
 for dtype in (torch.float32, torch.float16, torch.bfloat16):
     stored = copy.deepcopy(model).to(dtype).float()      # نخزن ثم نعيد إلى float32 لنقيس أثر التخزين وحده
     size = sum(p.numel() for p in model.parameters()) * torch.finfo(dtype).bits / 8 / 1e6

@@ -21,7 +21,7 @@ A sculptor before a rough marble block does not make the statue in one blow. The
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     X0["Data x₀"] -->|"add noise"| X1["x₁"] -->|"..."| XT["Pure noise x_T"]
     XT -->|"network removes noise"| Y1["x_{T-1}"] -->|"..."| Y0["A new sample"]
 ```

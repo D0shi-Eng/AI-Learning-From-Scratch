@@ -21,7 +21,7 @@ Sheet music: the composer writes the melody in standard notation once. The piani
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     T["PyTorch model"] --> X["Trace: record the operations"]
     X --> G["Graph: linear, relu, linear + weights"]
     G --> F["Standalone file"]

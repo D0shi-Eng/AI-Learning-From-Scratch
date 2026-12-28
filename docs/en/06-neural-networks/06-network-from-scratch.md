@@ -21,7 +21,7 @@ A child is learning to read digits from cards. You show her 32 cards, she guesse
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     B["Random batch"] --> F["Forward"]
     F --> L["Loss"]
     L --> G["Backward"]

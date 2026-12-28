@@ -21,7 +21,7 @@ You are looking for your friend in a city you do not know. One way: search all n
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     S["Start"] --> Q["Priority queue: cheapest cell first"]
     Q --> X["Examine the cell: is it the goal?"]
     X -->|"no"| N["Add its neighbours with their cost"]

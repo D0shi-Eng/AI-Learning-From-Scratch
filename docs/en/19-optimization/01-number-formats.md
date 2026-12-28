@@ -78,6 +78,8 @@ torch.float8_e5m2    bits= 8 max=5.734e+04    smallest normal=6.1e-05    step at
 
 Note that 70000 becomes infinity in float16 and stays close in bfloat16, and that float8 cannot hold 1000.3 or 70000 at all: they exceed its range and turn into nan. The number $10^{-8}$ becomes zero in float16 and survives in bfloat16. Now our model: what happens to its loss if we store its weights in sixteen bits?
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import copy, numpy as np, torch
@@ -85,8 +87,8 @@ from pathlib import Path
 from labs.llm.report import load
 from labs.llm.train import evaluate
 
-valid = np.fromfile(Path("D:/AI-LEARNING/datasets/tokens/valid.bin"), dtype=np.uint16)
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+valid = np.fromfile(Path("datasets/tokens/valid.bin"), dtype=np.uint16)
+model, _ = load("runs/10m/best.pt", "cuda")
 for dtype in (torch.float32, torch.float16, torch.bfloat16):
     stored = copy.deepcopy(model).to(dtype).float()      # store, then back to float32, to measure storage alone
     size = sum(p.numel() for p in model.parameters()) * torch.finfo(dtype).bits / 8 / 1e6

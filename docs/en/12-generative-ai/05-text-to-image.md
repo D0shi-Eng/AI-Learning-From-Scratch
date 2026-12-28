@@ -21,7 +21,7 @@ An illustrator working for a client: if you say "draw something", they draw what
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["Text: \"draw a 3\""] --> E["Text encoder (CLIP or T5)"]
     E --> N["Denoising network"]
     X["x_t"] --> N

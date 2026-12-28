@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart RL
     subgraph T["التدريب"]
         A["h1"] --> O["مخرج"]
         B["h2 ✗"] -.- O

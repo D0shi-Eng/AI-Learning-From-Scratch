@@ -33,7 +33,7 @@ That equation is a model. Distance is an input and changes with each trip. The p
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["Input<br/>distance x"] --> M["Model<br/>y = w × x + b"]
     W["Parameters<br/>w and b"] --> M
     M --> Y["Output<br/>predicted price"]

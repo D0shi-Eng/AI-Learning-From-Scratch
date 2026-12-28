@@ -21,7 +21,7 @@ A teacher gives students practice questions, then a mock exam, then a final. If 
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     D["All data"] --> T["Train 70%"]
     D --> V["Validation 15%"]
     D --> X["Test 15%"]

@@ -21,7 +21,7 @@ A good cook chooses a supplier before cooking: they know where the meat comes fr
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     S["Source and licence"] --> D["Download at a pinned revision with a hash"]
     D --> R["Read in batches"]
     R --> I["Inspect: lengths, languages, samples"]
@@ -35,6 +35,12 @@ flowchart LR
 **The licence is not a detail.** Before any download, read three things: does the source allow training, does it allow publishing a model trained on it, and what are the conditions? Data scraped from the internet without a clear licence, or containing personal information, brings problems no code can fix. This is also why we do not commit the data to the repository: it stays on your machine, and the repository holds only the code that prepares it.
 
 **Pin the version.** Sources change. Download from a fixed revision and keep a SHA-256 hash for every file, then check it after downloading. Anyone who repeats your experiment then gets the same bytes, and you catch an incomplete or corrupted download at once.
+
+This command does all of that: it downloads the two files (222 megabytes) from a fixed revision and rejects any file whose hash differs. A file that is already there and intact is not downloaded again.
+
+```bash
+python -m labs.llm.download datasets/wikipedia
+```
 
 **Parquet.** The Wikipedia files are stored as Parquet: a compressed table split into columns and row groups. You can read just two columns and one batch at a time, so you never need to load the whole file. The 65-megabyte compressed Arabic file holds about 84 million characters, more than 150 megabytes once decompressed, because an Arabic letter takes two bytes.
 
@@ -84,7 +90,7 @@ The third page is far too short, and the fourth is more digits than words. The c
 import statistics
 from labs.llm.corpus import read_parquet
 
-folder = "D:/AI-LEARNING/datasets/wikipedia/"
+folder = "datasets/wikipedia/"
 for name in ("20231101.ar-train-00004-of-00007.parquet", "20231101.simple-train-00000-of-00001.parquet"):
     lengths = [len(text) for _, text in read_parquet(folder + name, 10 ** 12)]
     print(f"{name[9:15]} pages={len(lengths):,} chars={sum(lengths) / 1e6:.0f}M median={statistics.median(lengths):.0f} "

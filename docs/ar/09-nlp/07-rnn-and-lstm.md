@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     X1["x₁"] --> H1["h₁"]
     H1 --> H2["h₂"]
     X2["x₂"] --> H2

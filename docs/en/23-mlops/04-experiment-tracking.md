@@ -21,7 +21,7 @@ A chemist's lab notebook: every experiment is recorded before it starts: the mat
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     C["Settings"] --> R["Run"]
     D["Data fingerprint"] --> R
     V["Code version"] --> R

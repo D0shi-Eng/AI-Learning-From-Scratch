@@ -23,7 +23,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["ملف نصي<br/>hello.py"] --> B["مفسّر Python"]
     B --> C["تعليمات للجهاز"]
     C --> D["النتيجة على الشاشة"]
@@ -65,6 +65,12 @@ python -m venv .venv
 
 ```powershell
 .venv\Scripts\Activate.ps1
+```
+
+إذا ظهرت رسالة تقول إن تشغيل السكربتات معطّل، فنفّذ هذا الأمر ثم أعد أمر التفعيل. أثره في نافذة PowerShell الحالية فقط:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 ```
 
 وعلى macOS وLinux:

@@ -21,7 +21,7 @@ Learning to cook from a taster who does not cook: they taste two dishes and say 
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["Question"] --> C["Preferred"]
     P --> R["Rejected"]
     C --> M["Margin: how much each changed against the reference"]
@@ -73,6 +73,8 @@ both answers fall, rejected faster:
 
 The loss keeps falling while the preferred answer's probability collapses from 0.22 to 0.00001. The loss alone cannot see the problem. Now the real experiment:
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import copy, numpy as np, torch
@@ -80,10 +82,10 @@ from pathlib import Path
 from labs.llm.finetune import accuracy, add_lora, answer, batch, dpo_loss, make_tasks, merge_lora, sentences, sequence_logprob, task_data, tune
 from labs.llm.report import load, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 tok = tokenizer_of(data)
 train, test = task_data(tok, data)
-base, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+base, _ = load("runs/10m/best.pt", "cuda")
 torch.manual_seed(0)
 tune(base, add_lora(base), train, tok, lr=1e-3, device="cuda")
 reference = merge_lora(base).eval()

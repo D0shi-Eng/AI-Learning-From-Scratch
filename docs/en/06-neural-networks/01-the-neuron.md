@@ -21,7 +21,7 @@ You are deciding whether to go for a walk. You look at three things: the weather
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     X1["x₁"] -->|"w₁"| S(("Σ"))
     X2["x₂"] -->|"w₂"| S
     X3["x₃"] -->|"w₃"| S

@@ -1,6 +1,6 @@
 """مدرّب النموذج: دفعات عشوائية من ملف رموز، AdamW، إحماء ثم تناقص، ونقاط حفظ كاملة.
 
-python -m labs.llm.train --data D:/AI-LEARNING/datasets/tokens --size 1m --steps 3000 --out runs/1m
+python -m labs.llm.train --data datasets/tokens --size 1m --steps 3000 --out runs/1m
 """
 import argparse
 import json

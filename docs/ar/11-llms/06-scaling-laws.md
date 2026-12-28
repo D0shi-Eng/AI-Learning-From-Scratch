@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart RL
     C["ميزانية الحساب C ≈ 6·N·D"] --> N["المعاملات N"]
     C --> D["الرموز D"]
     N --> L["الخسارة L = E + A/N^α + B/D^β"]

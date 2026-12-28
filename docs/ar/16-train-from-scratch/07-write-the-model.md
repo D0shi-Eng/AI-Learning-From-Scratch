@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["x (دفعة، طول، عرض)"] --> QKV["طبقة واحدة ← Q و K و V"]
     QKV --> H["تقسيم إلى رؤوس"]
     H --> S["softmax(QKᵀ/√d + قناع)"]

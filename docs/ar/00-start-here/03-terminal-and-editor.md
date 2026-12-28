@@ -24,7 +24,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart TD
+flowchart TB
     R["مجلد الدورة"] --> L["labs"]
     R --> D["docs"]
     R --> DA["data"]

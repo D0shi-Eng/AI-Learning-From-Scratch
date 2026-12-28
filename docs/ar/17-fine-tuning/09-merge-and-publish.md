@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     B["أساس + LoRA"] -->|"دمج"| M["نموذج واحد"]
     M --> C{"نفس المخرجات؟"}
     C -->|"نعم"| S["model.safetensors + sha256"]
@@ -87,6 +87,8 @@ same outputs after reload: True
 
 الدمج غيّر المخرجات بمقدار خطأ الأرقام العشرية فقط. والمفتاح الوحيد الناقص بعد التحميل هو مصفوفة الإخراج، وهي مربوطة بمصفوفة الرموز فلا تحتاج إلى حفظ. والآن النموذج الحقيقي: نضبطه بـLoRA وندمجه ونحفظه ونكتب بطاقته، ثم نحمّله من الملف ونقيس دقته.
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import hashlib, json, torch
@@ -96,10 +98,10 @@ from labs.llm.finetune import accuracy, add_lora, merge_lora, task_data, tune
 from labs.llm.model import GPT, Config
 from labs.llm.report import load, tokenizer_of
 
-data, out = Path("D:/AI-LEARNING/datasets/tokens"), Path("D:/AI-LEARNING/runs/publish")
+data, out = Path("datasets/tokens"), Path("runs/publish")
 tok = tokenizer_of(data)
 train, test = task_data(tok, data)
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+model, _ = load("runs/10m/best.pt", "cuda")
 torch.manual_seed(0)
 tune(model, add_lora(model), train, tok, lr=1e-3, device="cuda")
 x = torch.tensor([tok.encode("### Q\nWhich language is this text? hello\n### A\n")], device="cuda")

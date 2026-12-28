@@ -21,7 +21,7 @@ A city map: restaurants cluster on one street, schools in one district, hospital
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     C["Lots of text"] --> M["Who neighbours whom? co-occurrence table"]
     M --> R["Compress to a few dimensions"]
     R --> E["A vector per word"]
@@ -91,14 +91,16 @@ eats   nearest: ['likes', 'horse', 'camel']
 
 We told the algorithm no groups. From neighbourhood alone, the nearest neighbours of "cat" became animals, of "rice" foods, and of "paris" cities. The verb "eats" has "likes" as neighbour because they appear in the same position, then animals because they always precede it. Now the embedding layer of the ten-million model we trained in module 16, unchanged:
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model on the author's machine -->
 ```python
 from pathlib import Path
 from labs.llm.report import load
 from labs.llm.tokenizer import Tokenizer
 
-tokenizer = Tokenizer.load(Path("D:/AI-LEARNING/datasets/tokens/tokenizer.json"))
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cpu")
+tokenizer = Tokenizer.load(Path("datasets/tokens/tokenizer.json"))
+model, _ = load("runs/10m/best.pt", "cpu")
 table = model.tokens.weight.detach()
 table = table / table.norm(dim=1, keepdim=True)
 print("embedding table:", tuple(table.shape))

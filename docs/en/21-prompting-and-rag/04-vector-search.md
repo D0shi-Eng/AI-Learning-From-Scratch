@@ -21,7 +21,7 @@ In a big library, books are arranged by subject: cookbooks together, astronomy b
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     Q["Question"] --> E["Embedding model"]
     E --> V["Question vector"]
     V --> C["Nearest cluster centres"]

@@ -21,7 +21,7 @@ Building bricks. Several bricks make a wheel, four wheels and a body make a car,
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart LR
     M["Classifier (nn.Module)"] --> B1["Block 1"]
     M --> B2["Block 2"]
     M --> H["head: Linear"]

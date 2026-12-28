@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     U["أحادي: P(w)"] --> B["ثنائي: P(w ∣ السابقة)"]
     B --> T["ثلاثي: P(w ∣ السابقتان)"]
     T -->|"سياق أطول = سياقات لم تُرَ"| X["تنعيم أو نموذج عصبي"]
@@ -89,14 +89,16 @@ generated: the cat . the cat sleeps on the garden . the
 
 التنعيم الأصغر أفضل هنا لأن نصنا صغير جدًا ومفرداته قليلة. والنص المولد صحيح محليًا، كل زوج فيه رأيناه، لكنه بلا معنى كجملة، لأن النموذج لا يتذكر إلا كلمة واحدة. والآن التجربة الحقيقية: نماذج N-gram على 5 ملايين رمز من بيانات الوحدة 16، تقاس على بيانات التحقق نفسها التي قسنا عليها نموذج العشرة ملايين:
 
+> تحتاج هذه الكتلة إلى ملفات على جهازك. أنشئها أولًا بأوامر درس [درّب نموذج 1M](../16-train-from-scratch/09-train-1m.md).
+
 <!-- skip: needs the token files on the author's machine -->
 ```python
 import math
 import numpy as np
 from collections import Counter
 
-tokens = np.memmap("D:/AI-LEARNING/datasets/tokens/train.bin", dtype=np.uint16, mode="r")[:5_000_000].astype(np.int64)
-valid = np.fromfile("D:/AI-LEARNING/datasets/tokens/valid.bin", dtype=np.uint16).astype(np.int64)[:200_000]
+tokens = np.memmap("datasets/tokens/train.bin", dtype=np.uint16, mode="r")[:5_000_000].astype(np.int64)
+valid = np.fromfile("datasets/tokens/valid.bin", dtype=np.uint16).astype(np.int64)[:200_000]
 V = 8192
 uni = np.bincount(tokens, minlength=V).astype(float)
 bi = Counter(zip(tokens[:-1].tolist(), tokens[1:].tolist()))

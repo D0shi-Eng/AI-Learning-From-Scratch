@@ -21,7 +21,7 @@ Before flying a new aircraft on a long journey, a pilot makes a short flight aro
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     W["Wikipedia"] -->|"prepare"| T["29M tokens"]
     T -->|"train --size 1m"| C["best.pt"]
     C --> E["Loss per language"]
@@ -31,14 +31,14 @@ flowchart LR
 
 ## Explanation
 
-**Just two commands.** Prepare, then train:
+**Just two commands.** Prepare, then train. Run them from the course folder after [downloading the data](02-collect-a-corpus.md). Training at this speed needs an NVIDIA card and [PyTorch with CUDA](../20-infrastructure/03-cuda-setup.md):
 
 ```bash
-python -m labs.llm.prepare D:/AI-LEARNING/datasets/wikipedia D:/AI-LEARNING/datasets/tokens
-python -m labs.llm.train --data D:/AI-LEARNING/datasets/tokens --size 1m --steps 3000 --batch 64 --out D:/AI-LEARNING/runs/1m
+python -m labs.llm.prepare datasets/wikipedia datasets/tokens
+python -m labs.llm.train --data datasets/tokens --size 1m --steps 3000 --batch 64 --out runs/1m
 ```
 
-Preparing took about a minute and produced 28.8 million training tokens and 290 thousand for validation. Training is 3000 steps with batches of 64 sentences of 128 tokens, 24.6 million tokens, close to the Chinchilla rule for a one-million-parameter model (20 million). All data and checkpoints stay on the `D:` drive, outside the repository.
+Preparing took about a minute and produced 28.8 million training tokens and 290 thousand for validation. Training is 3000 steps with batches of 64 sentences of 128 tokens, 24.6 million tokens, close to the Chinchilla rule for a one-million-parameter model (20 million). The data is in `datasets/` and the checkpoints in `runs/`, and Git ignores both folders. If training stops, run the same command again to continue from the last checkpoint. To start from zero, use a new `--out` folder.
 
 **Read the log.** Every 250 steps the trainer writes a line: the step, the loss of the last batch, the validation loss, the gradient length, the learning rate and the seconds. Signs of healthy training: validation loss falls together with training loss, the gap between them is small, and the gradient length is stable, not jumping.
 
@@ -85,7 +85,7 @@ The model completed both sentences exactly as they are in the text. The code is 
 <!-- skip: needs the trained checkpoint -->
 ```python
 import json, torch
-history = json.loads(torch.load("D:/AI-LEARNING/runs/1m/last.pt", weights_only=True, map_location="cpu")["history"])
+history = json.loads(torch.load("runs/1m/last.pt", weights_only=True, map_location="cpu")["history"])
 for row in history[::2] + [history[-1]]:
     print({k: row[k] for k in ("step", "train", "valid", "norm", "lr")})
 print(f"seconds={history[-1]['seconds']} tokens={3000 * 64 * 128 / 1e6:.1f}M")
@@ -108,9 +108,9 @@ import numpy as np
 from pathlib import Path
 from labs.llm.report import bigram_loss, load, language_losses, samples, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 train = np.memmap(data / "train.bin", dtype=np.uint16, mode="r")
-model, step = load("D:/AI-LEARNING/runs/1m/best.pt")
+model, step = load("runs/1m/best.pt")
 print("parameters:", model.count(), " best step:", step)
 print("bigram:", {lang: round(bigram_loss(train, np.fromfile(data / f"valid_{lang}.bin", dtype=np.uint16), 8192), 3) for lang in ("ar", "en")})
 print("model: ", language_losses(model, data))
@@ -167,7 +167,7 @@ Increase the share of Arabic, for example by taking more Arabic Wikipedia files,
 
 ## Summary
 
-- Two commands are enough: prepare, then train, with results on disk outside the repository.
+- Two commands are enough: prepare, then train, with results in two folders that Git ignores.
 - Test the code by memorising a small text before real training.
 - The 1M model beat the bigram in both languages, and Arabic is harder.
 - The samples imitate Wikipedia's shape without coherent meaning.

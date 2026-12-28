@@ -21,7 +21,7 @@ An "open book" exam: you are not asked to memorise the whole book, but to know w
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     D["Documents"] --> C["Chunks + vectors (once)"]
     Q["Question"] --> R["Retrieve nearest chunks"]
     C --> R
@@ -94,7 +94,7 @@ for threshold in (0.10, 0.15, 0.20):
 ```
 
 ```text
-indexed 162 lessons as 1039 chunks
+indexed 162 lessons as 1046 chunks
 Answer only from the sources below and cite the source number. If they do not contain the answer, say you don't know.  [1] (15-reinforcement-learning/ ...
 
 Q: why does the agent store past steps and train on random batches

@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart RL
     subgraph RNN["المتكررة: سلسلة"]
         A1["x₁"] --> A2["x₂"] --> A3["..."] --> A4["x₅₀"]
     end

@@ -21,7 +21,7 @@ A hospital with dozens of specialist doctors. Not every patient sees every docto
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["Token representation"] --> R["Router: a probability per expert"]
     R -->|"top 2"| E2["Expert 2"]
     R -->|"top 2"| E5["Expert 5"]

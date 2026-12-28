@@ -1,5 +1,6 @@
 # مخرجات التشغيل
 runs/
+datasets/
 site/
 .build/
 .cache/

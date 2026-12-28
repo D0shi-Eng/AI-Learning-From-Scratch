@@ -21,7 +21,7 @@ You watch a football match, then close your eyes for a second. You predict: "the
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["View A: signal + texture"] --> E["Encoder"]
     E --> P["Predictor"]
     Y["View B: same signal + other texture"] --> T["Target encoder (EMA, no gradient)"]

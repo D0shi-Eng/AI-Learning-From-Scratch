@@ -21,7 +21,7 @@ You want to place three coffee stands in a crowded square. First you put them in
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Pick k centres"] --> B["Assign each point to the nearest centre"]
     B --> C["Move each centre to the mean of its points"]
     C --> D{"Did anything change?"}

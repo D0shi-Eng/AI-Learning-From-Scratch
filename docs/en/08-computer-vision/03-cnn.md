@@ -21,7 +21,7 @@ A detective gathering evidence: first scattered footprints, then linking them in
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     I["1 × 8 × 8"] -->|"conv 3×3, 8 filters"| A["8 × 8 × 8"]
     A -->|"pool 2×2"| B["8 × 4 × 4"]
     B -->|"conv 3×3, 16"| C["16 × 4 × 4"]

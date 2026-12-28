@@ -1,6 +1,6 @@
 """يحوّل ملفات ويكيبيديا إلى رموز: تنظيف، وحذف المكرر، وتقسيم، وتدريب Tokenizer، وكتابة train.bin وvalid.bin.
 
-python -m labs.llm.prepare D:/AI-LEARNING/datasets/wikipedia D:/AI-LEARNING/datasets/tokens
+python -m labs.llm.prepare datasets/wikipedia datasets/tokens
 """
 import argparse
 import hashlib

@@ -21,7 +21,7 @@ An interpreter between two delegations: each speaks its own language fluently, a
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     I["Image 336×336"] --> V["Frozen vision encoder (CLIP ViT): 576 vectors"]
     V --> P["Bridge: one or two layers (trained)"]
     P --> T["576 visual \"tokens\""]

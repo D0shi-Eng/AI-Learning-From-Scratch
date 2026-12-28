@@ -21,7 +21,7 @@ You want to know what people think of a restaurant, so you ask those sitting in 
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     W["Reality"] -->|"who was not asked?"| C["Collection"]
     C -->|"what was dropped?"| F["Cleaning"]
     F -->|"who chose the labels?"| L["Labelling"]

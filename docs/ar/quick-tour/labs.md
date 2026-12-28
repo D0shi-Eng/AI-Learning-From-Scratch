@@ -8,7 +8,7 @@
 
 ```powershell
 py -3.12 --version
-py -3.12 -m unittest discover -s tests
+py -3.12 -m unittest tests.test_toolkit
 ```
 
 ## 1. من الصفر إلى أول وزن

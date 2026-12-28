@@ -21,7 +21,7 @@ You walk through a maze unrolling a thread behind you. You need no map to return
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     W["w<br/>requires_grad"] --> M["MulBackward"]
     X["x"] --> M
     M --> A["AddBackward"]

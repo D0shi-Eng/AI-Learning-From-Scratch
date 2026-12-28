@@ -21,7 +21,7 @@ Two players guess a word. The first guesses the next letter, the second the next
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     L["Loss per token"] -->|"e^L"| P["Perplexity"]
     L -->|"÷ ln 2"| B["Bits per token"]
     B -->|"÷ chars per token"| C["Bits per character"]
@@ -68,6 +68,8 @@ short tokens loss per token=1.39 perplexity=   4.0 bits per char=2.00
 
 Both models gave the text the same probability, yet perplexity differs 64-fold between the two splits. Bits per character are equal, which is correct. Now our two real models:
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained models and a graphics card -->
 ```python
 import numpy as np
@@ -75,7 +77,7 @@ from pathlib import Path
 from labs.llm.evaluate import bits_per_char, perplexity
 from labs.llm.report import language_losses, load, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 tok = tokenizer_of(data)
 chars = {}
 for lang in ("ar", "en"):
@@ -83,7 +85,7 @@ for lang in ("ar", "en"):
     chars[lang] = len(tok.decode(ids.tolist())) / len(ids)
 print("characters per token:", {k: round(v, 2) for k, v in chars.items()})
 for size in ("1m", "10m"):
-    model, _ = load(f"D:/AI-LEARNING/runs/{size}/best.pt", "cuda")
+    model, _ = load(f"runs/{size}/best.pt", "cuda")
     for lang, loss in language_losses(model, data, "cuda").items():
         print(f"{size:3} {lang}: loss={loss:.3f} perplexity={perplexity(loss):6.1f} bits per char={bits_per_char(loss, chars[lang]):.2f}")
 ```

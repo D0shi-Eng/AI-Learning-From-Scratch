@@ -21,7 +21,7 @@ A key and a lock. You can try to open the lock with a huge set of general tools,
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     F["Failure: current models do not generalise"] --> W["Why? What is the problem's structure?"]
     W --> H["Hypothesis: the task is a distant comparison of two tokens"]
     H --> D["Design: a module comparing the first token with all tokens"]

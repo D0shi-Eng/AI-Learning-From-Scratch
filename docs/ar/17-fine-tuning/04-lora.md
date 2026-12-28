@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["x"] --> W["W مجمدة"]
     X --> A["A: من d إلى r"]
     A --> B["B: من r إلى d، يبدأ صفرًا"]
@@ -88,6 +88,8 @@ merged equals unmerged: True
 
 LoRA وجدت التغيير تقريبًا بالكامل لأن رتبته 2 فقط، أقل من 8. والطبقة المدموجة تعطي النتيجة نفسها. وفي النموذج الحقيقي: 92 ألف معامل قابلة للتدريب. لاحظ أن `count` تحسب الآن معاملات LoRA أيضًا، فالنسبة أقل من 1%. والآن المقارنة الحقيقية بثلاث بذور:
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import copy, statistics, torch
@@ -95,10 +97,10 @@ from pathlib import Path
 from labs.llm.finetune import accuracy, add_lora, task_data, tune
 from labs.llm.report import load, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 tok = tokenizer_of(data)
 train, test = task_data(tok, data)
-base, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+base, _ = load("runs/10m/best.pt", "cuda")
 results = {"full": [], "lora": []}
 for seed in (0, 1, 2):
     for method in results:

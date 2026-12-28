@@ -21,7 +21,7 @@ The processor is a brilliant professor who solves any problem quickly, one after
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     C["Processor"] -->|"data transfer: slow"| M["Card memory"]
     M --> G["Thousands of units in parallel"]
     G --> M

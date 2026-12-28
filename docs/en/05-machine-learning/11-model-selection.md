@@ -21,7 +21,7 @@ A school picks a pupil for a competition. It gives ten short tests and takes the
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart TB
     D["All data"] --> T["Test, locked"]
     D --> R["Training"]
     R --> B["Baseline"]

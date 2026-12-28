@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     D["الصغير يقترح k رموز"] --> V["الكبير يمر مرة واحدة على النص + المسودة"]
     V --> C{"أين أول اختلاف؟"}
     C --> A["اقبل ما قبله، وخذ رمز الكبير مكانه"]
@@ -92,6 +92,8 @@ acceptance 0.9: expected tokens per pass with k=4: 4.10
 
 النتيجة مطابقة حرفيًا للنموذج الكبير وحده حتى مع مسودة عشوائية لا تقبل منها شيئًا تقريبًا: في هذه الحالة يكلف التخمين فقط ولا يضر الصحة. ومع مسودة مثالية، يكفي مرور واحد لكل خمسة رموز. والآن الحالة الحقيقية: نموذجنا ذو المليون معامل يقترح، ونموذج العشرة ملايين يتحقق، على المعالج:
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained models on the author's machine -->
 ```python
 import time
@@ -99,9 +101,9 @@ from pathlib import Path
 from labs.llm.report import load
 from labs.llm.tokenizer import Tokenizer
 
-tokenizer = Tokenizer.load(Path("D:/AI-LEARNING/datasets/tokens/tokenizer.json"))
-large, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cpu")
-small, _ = load("D:/AI-LEARNING/runs/1m/best.pt", "cpu")
+tokenizer = Tokenizer.load(Path("datasets/tokens/tokenizer.json"))
+large, _ = load("runs/10m/best.pt", "cpu")
+small, _ = load("runs/1m/best.pt", "cpu")
 prompt = torch.tensor([tokenizer.encode("The history of the city")])
 start = time.perf_counter()
 with torch.no_grad():

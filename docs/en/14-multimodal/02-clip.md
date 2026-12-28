@@ -21,7 +21,7 @@ A matching game: on the table are ten pictures and ten description cards, and yo
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     I["A batch of images"] --> EI["Image encoder"] --> VI["Image vectors"]
     T["Their texts"] --> ET["Text encoder"] --> VT["Text vectors"]
     VI --> S["N × N similarity matrix: the diagonal is correct"]

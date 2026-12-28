@@ -21,7 +21,7 @@ A list is like the queue at a bakery: everyone has a position, order matters, an
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     T["Mary reads books"] --> L["List of words"]
     L --> D["Dictionary: word to number"]
     D --> I["[2, 3, 1]"]

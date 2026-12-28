@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart RL
     subgraph D["تمييزي: P(y ∣ x)"]
         X1["صورة"] --> Y1["«هذا 3»"]
     end

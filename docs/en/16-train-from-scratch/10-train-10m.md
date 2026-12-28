@@ -21,7 +21,7 @@ A student prepares for an exam with one book. The first reading teaches the most
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     D["29M tokens"] -->|"≈ ×4"| R["115M training tokens"]
     R --> M["10M model on the card"]
     M --> V["Validation: 3.31"]
@@ -33,7 +33,7 @@ flowchart LR
 **The settings.** 14000 steps with batches of 32 sentences of 256 tokens, 115 million tokens. A peak learning rate of 0.0015, half of what we used for the million, because wider models need smaller steps. Training in `bfloat16` on the card:
 
 ```bash
-python -m labs.llm.train --data D:/AI-LEARNING/datasets/tokens --size 10m --steps 14000 --batch 32 --top 1.5e-3 --out D:/AI-LEARNING/runs/10m
+python -m labs.llm.train --data datasets/tokens --size 10m --steps 14000 --batch 32 --top 1.5e-3 --out runs/10m
 ```
 
 **The time.** In the memory lesson we estimated about 6 minutes at 300 thousand tokens per second. The real run took 9 minutes, because evaluating and saving every 250 steps takes time, and because another model was running on the same card. A 50% gap between estimate and measurement is normal, and it is why we keep a margin.
@@ -78,11 +78,11 @@ import json, torch
 from pathlib import Path
 from labs.llm.report import load, language_losses, samples, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
-history = json.loads(torch.load("D:/AI-LEARNING/runs/10m/last.pt", weights_only=True, map_location="cpu")["history"])
+data = Path("datasets/tokens")
+history = json.loads(torch.load("runs/10m/last.pt", weights_only=True, map_location="cpu")["history"])
 for row in history[3::8] + [history[-1]]:
     print(f"step={row['step']:5} train={row['train']:.2f} valid={row['valid']:.2f} gap={row['valid'] - row['train']:+.2f}")
-model, step = load("D:/AI-LEARNING/runs/10m/best.pt")
+model, step = load("runs/10m/best.pt")
 print("best step:", step, language_losses(model, data))
 for text in samples(model, tokenizer_of(data), ["كانت مدينة بغداد", "The city of London"]):
     print(repr(text))

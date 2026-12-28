@@ -21,7 +21,7 @@ A doctor sees hundreds of patients. They do not remember the details of every vi
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     U["User message"] --> W["Window: latest messages"]
     U --> F["Extract facts: 'my machine has 16 GB'"]
     F --> S["Fact store (deletable)"]

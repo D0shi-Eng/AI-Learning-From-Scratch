@@ -35,7 +35,7 @@ flowchart TB
 
 **أسماء التكميم.** `Q8_0`: ثمانية بتات، مقياس لكل 32 وزنًا. `Q4_0`: أربعة بتات بمقياس لكل 32. الأنواع التي تنتهي بـK مثل `Q4_K` تستخدم كتلًا كبيرة من 256 وزنًا مقسمة إلى كتل صغيرة، ومقاييس الكتل الصغيرة نفسها مكممة، فتقترب الكلفة من 4.5 بت للوزن بدقة أفضل. واللاحقة `_S` و`_M` و`_L` تعني خلطة: بعض المصفوفات الحساسة، مثل مصفوفة الإخراج وبعض طبقات الانتباه، تُحفظ ببتات أكثر. `Q4_K_M` الاختيار الشائع: توازن جيد بين الحجم والجودة.
 
-**llama.cpp مع نموذجنا.** llama.cpp يدعم بنى محددة يعرفها، مثل Llama وQwen وGemma. نموذجنا بنية خاصة بنا، فلا يشغله llama.cpp دون إضافة البنية إلى كوده. لذلك نكتب له ملفًا بالصيغة الصحيحة ونقرؤه بأنفسنا، ونقرأ رأس ملف حقيقي من نموذج تضمين صغير موجود على الجهاز. وهذه هي الأوامر المعتادة لنموذج مدعوم:
+**llama.cpp مع نموذجنا.** llama.cpp يدعم بنى محددة يعرفها، مثل Llama وQwen وGemma. نموذجنا بنية خاصة بنا، فلا يشغله llama.cpp دون إضافة البنية إلى كوده. لذلك نكتب له ملفًا بالصيغة الصحيحة ونقرؤه بأنفسنا، ونقرأ رأس ملف حقيقي من نموذج تضمين صغير موجود على الجهاز. وهذه هي الأوامر المعتادة لنموذج مدعوم، من داخل مجلد [llama.cpp](https://github.com/ggml-org/llama.cpp) بعد بنائه:
 
 ```bash
 # تحويل نموذج Hugging Face إلى GGUF ثم تكميمه
@@ -89,13 +89,15 @@ file size: 292096 bytes for 72576 numbers
 
 لاحظ أن الأبعاد معكوسة: مصفوفة الرموز في PyTorch بحجم 300 × 48، وفي GGUF تُكتب 48 ثم 300، لأن ggml يبدأ بالبعد الذي يتغير أسرع في الذاكرة. والآن رأس ملف حقيقي: نموذج التضمين `multilingual-e5-small` بتكميم `Q8_0`، نقرأ رأسه فقط دون تحميل أوزانه.
 
+> تحتاج هذه الكتلة إلى ملف GGUF على جهازك. ضع مساره في `path`، ويصلح أي ملف GGUF مع تغيير أسماء المفاتيح.
+
 <!-- skip: needs a GGUF file on the author's machine -->
 ```python
 import os
 from collections import Counter
 from labs.llm.gguf import read_header
 
-path = "C:/AI Models/Embeddings/multilingual-e5-small/multilingual-e5-small-Q8_0.gguf"
+path = "multilingual-e5-small-Q8_0.gguf"
 version, meta, info = read_header(path)
 print(f"version={version} keys={len(meta)} tensors={len(info)} size={os.path.getsize(path) / 1e6:.1f} MB")
 for key in ("general.architecture", "bert.block_count", "bert.context_length", "bert.embedding_length", "bert.attention.head_count", "tokenizer.ggml.model"):

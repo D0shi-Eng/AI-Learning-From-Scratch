@@ -21,7 +21,7 @@ The plan of a house is not a house, but you can build ten houses from it. Each h
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart TB
     C["Class Neuron<br/>the plan"] --> A["object a<br/>weight = 0.5"]
     C --> B["object b<br/>weight = 2.0"]
     A --> P["a(3) = 1.5"]

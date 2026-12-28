@@ -21,7 +21,7 @@ Two referees in a match. If the rule says "rough play is forbidden", they will d
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart TB
     G["Write instructions with hard examples"] --> P["Two people label 100 examples separately"]
     P --> K{"Is agreement good?"}
     K -->|"no"| D["Discuss differences, revise instructions"]

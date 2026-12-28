@@ -27,7 +27,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart RL
     subgraph B["متصفحك"]
         C1["خلية 1<br/>تحميل البيانات"]
         C2["خلية 2<br/>تدريب"]

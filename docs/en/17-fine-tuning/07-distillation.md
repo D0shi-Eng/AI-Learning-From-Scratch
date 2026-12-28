@@ -21,7 +21,7 @@ A student learning from an answer book sees only the final answer. Another stude
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["Text"] --> T["Teacher 10M, frozen"]
     X --> S["Student 1M"]
     T -->|"distribution ÷ T"| K["KL"]
@@ -78,6 +78,8 @@ confident in the wrong token   hard loss=4.14 distillation loss=3.98
 
 Note the second student: the ordinary loss barely separates it from the first, because the correct token is on top for both. The distillation loss penalises it for ordering the other two tokens opposite to the teacher. Now the real experiment: a 1M-sized student trains for 1500 steps three ways, with two seeds each.
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import time, numpy as np, torch
@@ -88,10 +90,10 @@ from labs.llm.model import GPT, SIZES
 from labs.llm.report import load
 from labs.llm.train import Plan, evaluate, rate
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 text = np.memmap(data / "train.bin", dtype=np.uint16, mode="r")
 valid = np.fromfile(data / "valid.bin", dtype=np.uint16)
-teacher, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+teacher, _ = load("runs/10m/best.pt", "cuda")
 plan = Plan(steps=1500, top=3e-3, warmup=100)
 for mix in (0.0, 0.5, 1.0):
     for seed in (0, 1):

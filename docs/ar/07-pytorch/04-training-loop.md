@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     Z["zero_grad()"] --> F["loss = f(model(x), y)"]
     F --> B["loss.backward()"]
     B --> C["clip_grad_norm_"]

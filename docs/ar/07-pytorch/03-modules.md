@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart TD
+flowchart RL
     M["Classifier (nn.Module)"] --> B1["Block 1"]
     M --> B2["Block 2"]
     M --> H["head: Linear"]

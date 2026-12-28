@@ -26,7 +26,7 @@ Think of four ways a child learns:
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart LR
     Q{"Where does the<br/>correct answer come from?"}
     Q -->|"a person wrote it for each example"| S["Supervised"]
     Q -->|"there is no answer"| U["Unsupervised"]

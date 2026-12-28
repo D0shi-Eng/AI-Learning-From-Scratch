@@ -21,7 +21,7 @@ Optical illusions in humans: two equal lines look different because of arrows at
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["Image: 7 (98% confident)"] --> P["+ ε × sign of gradient"]
     P --> XA["Looks like 7 to a human"]
     XA --> M["Model: 3"]

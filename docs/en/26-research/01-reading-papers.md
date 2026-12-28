@@ -21,7 +21,7 @@ A detective reading a case file: they do not start with every page from the firs
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     P1["Pass 1 (10 min): title, abstract, figures, conclusion"] --> D{"Worth it?"}
     D -->|"no"| S["Stop"]
     D -->|"yes"| P2["Pass 2 (1 h): method, experiments, comparisons"]

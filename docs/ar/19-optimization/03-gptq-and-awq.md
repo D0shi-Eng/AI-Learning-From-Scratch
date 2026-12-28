@@ -66,6 +66,8 @@ for bits in (4, 3):
 
 في هذا المثال المصنوع قنوات الدخل مستقلة، فـ$H$ قطرية تقريبًا، ولا يجد GPTQ ما يعوضه إلا قليلًا، كما في التمرين الأول. أما AWQ فيستفيد كثيرًا من القنوات الأربع النشطة جدًا. والآن نموذجنا الحقيقي، بمعايرة من 64 تسلسلًا:
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import copy, numpy as np, torch
@@ -74,10 +76,10 @@ from labs.llm.compress import awq, calibrate, gptq, linears, quantize_rtn
 from labs.llm.report import load
 from labs.llm.train import evaluate
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 valid = np.fromfile(data / "valid.bin", dtype=np.uint16)
 text = np.memmap(data / "train.bin", dtype=np.uint16, mode="r")
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+model, _ = load("runs/10m/best.pt", "cuda")
 model.eval()
 rng = np.random.default_rng(0)
 batches = [torch.from_numpy(np.stack([text[s:s + 256] for s in rng.integers(0, len(text) - 257, 8)]).astype(np.int64)).cuda() for _ in range(8)]

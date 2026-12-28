@@ -25,7 +25,7 @@ In adventure games you save your progress before facing the boss. If you lose, y
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     W["Your files<br/>edit freely"] -->|"git add"| S["Staging area<br/>what you will save"]
     S -->|"git commit"| C["Local history<br/>permanent save points"]
     C -->|"git push"| G["GitHub<br/>a copy on the internet"]

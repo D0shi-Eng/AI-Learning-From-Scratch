@@ -21,7 +21,7 @@ A film of a fast car: sometimes the wheels seem to turn slowly or backwards. The
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Air pressure: a continuous wave"] --> M["Microphone: voltage"]
     M --> S["Sampling: 16000 measurements a second"]
     S --> Q["Quantisation: each measurement 16 bits"]

@@ -21,7 +21,7 @@ LoRA توفر ذاكرة التدرجات والمحسّن، لكن الأوزا
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     W["كتلة من 64 وزنًا"] --> S["اقسم على أكبرها: المقياس"]
     S --> N["أقرب مستوى من 16 مستوى NF4"]
     N --> C["4 بت لكل وزن + مقياس للكتلة"]
@@ -72,6 +72,8 @@ float32=1.23 MB  4-bit with scales=0.17 MB
 
 خطأ NF4 أقل بوضوح من المستويات المتساوية بالبتات نفسها، والحجم أقل من سُبع حجم `float32`. والآن على نموذجنا الحقيقي: نقيس خطأ التكميم في أوزانه الفعلية، ثم ندرب QLoRA ونقارن.
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import copy, torch
@@ -79,10 +81,10 @@ from pathlib import Path
 from labs.llm.finetune import Linear4bit, accuracy, add_lora, task_data, to_4bit, tune
 from labs.llm.report import load, language_losses, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 tok = tokenizer_of(data)
 train, test = task_data(tok, data)
-base, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+base, _ = load("runs/10m/best.pt", "cuda")
 model = to_4bit(copy.deepcopy(base))
 layers = [m for m in model.modules() if isinstance(m, Linear4bit)]
 before = sum(m.shape.numel() * 4 for m in layers)

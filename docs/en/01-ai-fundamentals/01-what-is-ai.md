@@ -26,7 +26,7 @@ A month later the scammers change their style. The first employee needs a new sh
 ## The idea in a picture
 
 ```mermaid
-flowchart TB
+flowchart LR
     subgraph R["Rules written by people"]
         A1["Data"] --> C1["Program"]
         A2["Rules from an expert"] --> C1

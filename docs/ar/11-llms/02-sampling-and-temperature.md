@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     L["الدرجات logits"] --> T["÷ الحرارة T"]
     T --> K["Top-k: أبقِ أعلى k"]
     K --> P["Top-p: أبقِ أصغر مجموعة مجموعها p"]
@@ -99,6 +99,8 @@ T=2.0: 1000 samples, odd choices (soup/ink/sand): 58
 
 الحرارة المنخفضة تعطي الرمز الأعلى أغلب الاحتمال، والعالية توزعه. Top-k أبقى ثلاثة دائمًا، أما top-p فأبقى أربعة حين كان النموذج مترددًا، وواحدًا فقط حين كان واثقًا. والعد الأخير يوضح الخطر: عند حرارة 2، اخترنا «حساء» أو «حبر» أو «رمل» كمشروب 58 مرة من ألف، ولا مرة عند 0.5. والآن على نموذجنا الحقيقي، نكمل «The city of» بثلاث درجات حرارة:
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model on the author's machine -->
 ```python
 import torch
@@ -106,8 +108,8 @@ from pathlib import Path
 from labs.llm.report import load
 from labs.llm.tokenizer import Tokenizer
 
-tokenizer = Tokenizer.load(Path("D:/AI-LEARNING/datasets/tokens/tokenizer.json"))
-llm, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cpu")
+tokenizer = Tokenizer.load(Path("datasets/tokens/tokenizer.json"))
+llm, _ = load("runs/10m/best.pt", "cpu")
 prompt = torch.tensor([tokenizer.encode("The city of")])
 for T in (0.3, 1.0, 1.5):
     out = llm.generate(prompt, 40, temperature=T, generator=torch.Generator().manual_seed(0))[0, prompt.shape[1]:].tolist()

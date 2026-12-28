@@ -21,7 +21,7 @@ A jigsaw puzzle cut into square pieces. Instead of looking at every dot, you loo
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     I["8 × 8 image"] -->|"cut into 2 × 2 patches"| P["16 patches × 4 pixels"]
     P -->|"linear projection + position"| T["16 tokens + a CLS token"]
     T --> E["Transformer blocks"]

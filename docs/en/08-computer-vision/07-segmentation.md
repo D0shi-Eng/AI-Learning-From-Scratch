@@ -21,7 +21,7 @@ A colouring book: the artist does not put a box around the apple; they colour ev
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     I["1 × 32 × 32"] --> D1["conv: 16 × 32 × 32"]
     D1 -->|"pool"| D2["32 × 16 × 16: wider context"]
     D2 -->|"upsample"| U["16 × 32 × 32"]

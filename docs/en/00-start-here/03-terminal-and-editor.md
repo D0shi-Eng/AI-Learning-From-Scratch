@@ -24,7 +24,7 @@ Buttons are the pictures, and the terminal is speaking. Graphics cards in the cl
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart TB
     R["course folder"] --> L["labs"]
     R --> D["docs"]
     R --> DA["data"]

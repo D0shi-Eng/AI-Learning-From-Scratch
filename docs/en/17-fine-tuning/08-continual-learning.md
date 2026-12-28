@@ -21,7 +21,7 @@ Someone learns a second language intensively for a year without using their firs
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     B["Model that knows language"] -->|"Tune on the task alone"| F["Task ✓, language ✗"]
     B -->|"Tune with old text replayed"| R["Task ✓, language ✓"]
 ```
@@ -79,6 +79,8 @@ B with A replayed  A before=100% A after=91% B=92%
 
 Without replay the network forgot most of task A, now answering its opposite. With replay it kept both above 90%, but task B itself fell a little: the two regions are close, and the network splits its capacity between them. Now our real model: we tune it on the instruction tasks while replaying Wikipedia text at three weights.
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import copy, numpy as np, torch
@@ -87,11 +89,11 @@ from torch.nn import functional as F
 from labs.llm.finetune import accuracy, batch, masked_loss, task_data
 from labs.llm.report import load, language_losses, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 tok = tokenizer_of(data)
 train, test = task_data(tok, data)
 text = np.memmap(data / "train.bin", dtype=np.uint16, mode="r")
-base, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+base, _ = load("runs/10m/best.pt", "cuda")
 print("before tuning:", language_losses(base, data, "cuda"))
 for replay in (0.0, 0.5, 1.0):
     torch.manual_seed(0)

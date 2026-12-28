@@ -21,7 +21,7 @@ A guard at a gate has instructions: if you have a permit, enter. Otherwise, if y
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart TB
     A{"Is the loss invalid?"} -->|"yes"| S["Stop training"]
     A -->|"no"| B{"Did it improve?"}
     B -->|"yes"| C["Save the model"]

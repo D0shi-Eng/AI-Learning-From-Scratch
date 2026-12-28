@@ -21,7 +21,7 @@ You hear someone dictating a phone number: "five... three three... seven". Some 
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Audio"] --> S["Spectrogram: T columns"]
     S --> N["Network: a distribution over symbols + blank per column"]
     N --> G["Best symbol per column: 5 5 _ 3 _ 3 3 _ 7"]

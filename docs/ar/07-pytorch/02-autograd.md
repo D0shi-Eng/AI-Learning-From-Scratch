@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     W["w<br/>requires_grad"] --> M["MulBackward"]
     X["x"] --> M
     M --> A["AddBackward"]

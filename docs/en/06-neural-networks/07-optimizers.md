@@ -21,7 +21,7 @@ A ball rolls through a long, narrow valley with steep walls and an almost flat f
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     G["Gradient"] --> M["Average direction m"]
     G --> V["Average square v"]
     M --> S["m / √v"]

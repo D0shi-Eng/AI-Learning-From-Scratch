@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     W["ويكيبيديا"] -->|"prepare"| T["29 مليون رمز"]
     T -->|"train --size 1m"| C["best.pt"]
     C --> E["خسارة لكل لغة"]
@@ -31,14 +31,14 @@ flowchart LR
 
 ## الشرح
 
-**أمران فقط.** التجهيز ثم التدريب:
+**أمران فقط.** التجهيز ثم التدريب. نفّذهما من مجلد الدورة بعد [تنزيل البيانات](02-collect-a-corpus.md)، ويلزم للتدريب بهذه السرعة بطاقة NVIDIA و[PyTorch مع CUDA](../20-infrastructure/03-cuda-setup.md):
 
 ```bash
-python -m labs.llm.prepare D:/AI-LEARNING/datasets/wikipedia D:/AI-LEARNING/datasets/tokens
-python -m labs.llm.train --data D:/AI-LEARNING/datasets/tokens --size 1m --steps 3000 --batch 64 --out D:/AI-LEARNING/runs/1m
+python -m labs.llm.prepare datasets/wikipedia datasets/tokens
+python -m labs.llm.train --data datasets/tokens --size 1m --steps 3000 --batch 64 --out runs/1m
 ```
 
-التجهيز استغرق نحو دقيقة، وأنتج 28.8 مليون رمز للتدريب و290 ألفًا للتحقق. والتدريب 3000 خطوة بدفعة 64 جملة من 128 رمزًا، أي 24.6 مليون رمز، وهذا قريب من قاعدة Chinchilla لنموذج بمليون معامل (20 مليونًا). وكل البيانات والنقاط تبقى على القرص `D:` خارج المستودع.
+التجهيز استغرق نحو دقيقة، وأنتج 28.8 مليون رمز للتدريب و290 ألفًا للتحقق. والتدريب 3000 خطوة بدفعة 64 جملة من 128 رمزًا، أي 24.6 مليون رمز، وهذا قريب من قاعدة Chinchilla لنموذج بمليون معامل (20 مليونًا). البيانات في `datasets/` والنقاط في `runs/`، وGit يتجاهل المجلدين. وإذا توقف التدريب فأعد الأمر نفسه ليكمل من آخر نقطة، أما البدء من الصفر فيحتاج إلى مجلد `--out` جديد.
 
 **اقرأ السجل.** كل 250 خطوة يكتب المدرّب سطرًا: الخطوة، وخسارة آخر دفعة، وخسارة التحقق، وطول التدرج، ومعدل التعلم، والثواني. علامات التدريب السليم: خسارة التحقق تنزل مع خسارة التدريب، والفرق بينهما صغير، وطول التدرج مستقر لا يقفز.
 
@@ -85,7 +85,7 @@ tokens: 2080  loss by step: [0.28, 0.04, 0.02, 0.02]
 <!-- skip: needs the trained checkpoint -->
 ```python
 import json, torch
-history = json.loads(torch.load("D:/AI-LEARNING/runs/1m/last.pt", weights_only=True, map_location="cpu")["history"])
+history = json.loads(torch.load("runs/1m/last.pt", weights_only=True, map_location="cpu")["history"])
 for row in history[::2] + [history[-1]]:
     print({k: row[k] for k in ("step", "train", "valid", "norm", "lr")})
 print(f"seconds={history[-1]['seconds']} tokens={3000 * 64 * 128 / 1e6:.1f}M")
@@ -108,9 +108,9 @@ import numpy as np
 from pathlib import Path
 from labs.llm.report import bigram_loss, load, language_losses, samples, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 train = np.memmap(data / "train.bin", dtype=np.uint16, mode="r")
-model, step = load("D:/AI-LEARNING/runs/1m/best.pt")
+model, step = load("runs/1m/best.pt")
 print("parameters:", model.count(), " best step:", step)
 print("bigram:", {lang: round(bigram_loss(train, np.fromfile(data / f"valid_{lang}.bin", dtype=np.uint16), 8192), 3) for lang in ("ar", "en")})
 print("model: ", language_losses(model, data))
@@ -167,7 +167,7 @@ $5.10 / 2.88 = 1.77$ لكل حرف. وللإنجليزية $4.23 / 3.18 = 1.33$.
 
 ## الخلاصة
 
-- أمران يكفيان: التجهيز ثم التدريب، والنتائج على القرص خارج المستودع.
+- أمران يكفيان: التجهيز ثم التدريب، والنتائج في مجلدين يتجاهلهما Git.
 - اختبر الكود بحفظ نص صغير قبل التدريب الحقيقي.
 - تفوق نموذج 1M على الـBigram في اللغتين، والعربية أصعب.
 - العينات تحاكي شكل ويكيبيديا بلا معنى متماسك.

@@ -21,7 +21,7 @@ An expert chess player does not memorise every possible position, which outnumbe
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     E["Environment"] -->|"(s, a, r, s′)"| B["Replay memory: 20 thousand steps"]
     B -->|"random batch"| Q["Q network: trains every step"]
     T["Target network: a frozen copy"] -->|"r + γ·max Q_target(s′)"| Q

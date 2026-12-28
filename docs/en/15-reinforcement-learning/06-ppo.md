@@ -21,7 +21,7 @@ A driver learning on a mountain road: they can improve their driving at every be
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     C["Collect 2000 steps with the current policy"] --> A["Advantage = return − state value"]
     A --> U["10 update passes on the same data"]
     U --> K["Clip the ratio between 0.8 and 1.2"]

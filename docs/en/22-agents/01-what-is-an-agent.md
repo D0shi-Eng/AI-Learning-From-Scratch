@@ -21,7 +21,7 @@ A new taxi driver in an unfamiliar city: if they drive down any street that seem
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     G["Goal"] --> D["Decide: what is the next step?"]
     D --> A["Act: call a tool"]
     A --> O["Observe: what happened?"]

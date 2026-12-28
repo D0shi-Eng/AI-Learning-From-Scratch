@@ -21,7 +21,7 @@ Building a house: nobody starts with the roof. There is an order imposed by depe
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["Plan: steps + dependencies"] --> O["Topological order"]
     O --> X["Run the step"]
     X --> V{"Check independently"}

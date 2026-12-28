@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     T["نموذج PyTorch"] --> X["تتبع: سجل العمليات"]
     X --> G["رسم: linear، relu، linear + الأوزان"]
     G --> F["ملف مستقل"]

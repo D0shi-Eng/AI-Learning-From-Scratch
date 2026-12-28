@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["الخصائص"] --> Z["مجموع مرجح z"]
     Z --> S["sigmoid"]
     S --> P["احتمال من 0 إلى 1"]

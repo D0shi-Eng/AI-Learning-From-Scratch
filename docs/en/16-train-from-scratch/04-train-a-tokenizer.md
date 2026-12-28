@@ -21,7 +21,7 @@ You take quick notes in a lecture and invent abbreviations for phrases that repe
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Text"] --> B["Pieces: words, spaces, digits"]
     B --> C["UTF-8 bytes: 256 tokens"]
     C --> D["Merge the most frequent pair"]
@@ -78,16 +78,18 @@ last merges: ['dent', '�الب', ' student', ' �', ' �', ' ت', ' كتب',
 
 The � symbol means the token holds a byte that does not form a whole character on its own. The first merges join the bytes of Arabic letters, sometimes the end of one letter with the start of the next, because BPE does not know letters, only frequency. After a few merges " ال" appears, then whole words such as " student" and " كتب". Notice that "2024" was cut into " 202" and "4": the groups of three digits start from the left. The Russian text and the emoji never appeared in training, yet they came back unchanged, because they were written byte by byte, so 13 characters took 26 tokens. Now the real tokenizer we trained on 8 million characters:
 
+> This block needs files on your computer. Create them first with the commands in [Train a 1M model](09-train-1m.md).
+
 <!-- skip: needs the prepared data -->
 ```python
 from pathlib import Path
 from labs.llm.corpus import read_parquet, clean
 from labs.llm.tokenizer import Tokenizer
 
-tok = Tokenizer.load(Path("D:/AI-LEARNING/datasets/tokens/tokenizer.json"))
+tok = Tokenizer.load(Path("datasets/tokens/tokenizer.json"))
 arabic = sum(any("\u0600" <= ch <= "\u06ff" for ch in tok.decode([t])) for t in range(256, tok.size))
 print(f"vocab={tok.size} tokens with Arabic letters={arabic} ({arabic / (tok.size - 256):.0%} of the merges)")
-folder = "D:/AI-LEARNING/datasets/wikipedia/"
+folder = "datasets/wikipedia/"
 for lang, name in (("ar", "20231101.ar-train-00004-of-00007.parquet"), ("en", "20231101.simple-train-00000-of-00001.parquet")):
     pages = [clean(t) for _, t in read_parquet(folder + name, 10 ** 12)][-400:]   # the last pages: outside the tokenizer sample
     text = "\n".join(p for p in pages if len(p) >= 200)

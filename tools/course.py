@@ -20,9 +20,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 try:
-    from tools import appendix  # عند الاستيراد من الاختبارات
+    from tools import appendix, vendor  # عند الاستيراد من الاختبارات
 except ImportError:
-    import appendix  # عند التشغيل المباشر: python tools/course.py
+    import appendix, vendor  # عند التشغيل المباشر: python tools/course.py
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -194,6 +194,9 @@ def check(modules):
                 problems.append(f"{m.folder}/{l.file}: languages differ {shape(texts['ar'])} {shape(texts['en'])}")
     for page in [*ROOT.glob("*.md"), *DOCS.rglob("*.md")]:
         problems += [f"{page.relative_to(ROOT)}: broken link {target}" for target in broken_links(page)]
+        # مسار مثل D:/data يعمل على جهاز الكاتب وحده
+        problems += [f"{page.relative_to(ROOT)}: machine path {path}"
+                     for path in re.findall(r"\b[A-Z]:/[^\s\"')]*", page.read_text(encoding="utf-8"))]
     return problems
 
 
@@ -265,6 +268,7 @@ def site(modules):
         source = work / lang
         shutil.copytree(DOCS / lang, source)
         shutil.copytree(ROOT / "assets", source / "assets")
+        vendor.install(source / "assets" / "vendor", ROOT / ".cache" / "vendor")
         for page in source.rglob("*.md"):
             text = NAV.sub("", page.read_text(encoding="utf-8"))
             up = "../" * len(page.relative_to(source).parts)
@@ -293,9 +297,9 @@ def site(modules):
                                    "toggle": {"icon": "lucide/moon", "name": "Light"}}]},
             "extra": {"alternate": [{"name": "العربية", "link": f"{BASE}/ar/", "lang": "ar"},
                                     {"name": "English", "link": f"{BASE}/en/", "lang": "en"}]},
-            "extra_css": ["assets/site.css", "https://unpkg.com/katex@0.16/dist/katex.min.css"],
-            "extra_javascript": ["assets/katex.js", "https://unpkg.com/katex@0.16/dist/katex.min.js",
-                                 "https://unpkg.com/katex@0.16/dist/contrib/auto-render.min.js"],
+            "extra_css": ["assets/site.css", "assets/vendor/katex.min.css"],
+            "extra_javascript": ["assets/katex.js", "assets/vendor/katex.min.js",
+                                 "assets/vendor/contrib/auto-render.min.js"],
             "markdown_extensions": [
                 "attr_list", "md_in_html", "tables", "toc", {"pymdownx.arithmatex": {"generic": True}},
                 "pymdownx.highlight", {"pymdownx.superfences": {"custom_fences": [
@@ -305,6 +309,9 @@ def site(modules):
         file = work / f"{lang}.yml"
         file.write_text(json.dumps(config, ensure_ascii=False, indent=1), encoding="utf-8")
         subprocess.run([sys.executable, "-m", "zensical", "build", "-f", str(file)], cwd=work, check=True)
+        for bundle in (work / "out" / lang / "assets" / "javascripts").glob("bundle.*.js"):
+            url = f"{BASE}/{lang}/assets/vendor/mermaid.min.js"
+            bundle.write_text(vendor.localize(bundle.read_text(encoding="utf-8"), url), encoding="utf-8", newline="")
     # Zensical لا يكتب خارج مجلد الإعدادات، فننقل الناتج بعد البناء
     shutil.move(work / "out", out)
     (out / "index.html").write_text(

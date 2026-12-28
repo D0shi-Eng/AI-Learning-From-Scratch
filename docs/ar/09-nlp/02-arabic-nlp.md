@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     R["جذر: ك ت ب"] --> P["وزن: كاتب، مكتوب، مكتبة"]
     P --> A["لواصق: و + ب + ال + كتاب"]
     A --> W["كلمة مكتوبة واحدة: وبالكتاب"]
@@ -86,6 +86,8 @@ protected short word: وصل
 
 التنظيف حذف التشكيل والتطويل. وتوحيد الألف مع حذف «ال» جمع «الإسلام» و«الاسلام» في كلمة واحدة، وهذا صحيح. لكن توحيد التاء جمع أيضًا «المكتبة» و«مكتبه» (مكتبُه)، وهما كلمتان مختلفتان. ولاحظ أن «وبالكتاب» لم تلتحق بـ«الكتاب»، لأن قاعدتنا تحذف سابقة واحدة فقط. والآن على ويكيبيديا العربية الحقيقية: ثلاثة ملايين حرف، مقارنة بثلاثة ملايين حرف من ويكيبيديا الإنجليزية المبسطة:
 
+> تحتاج هذه الكتلة إلى ملفات ويكيبيديا. نزّلها أولًا كما في درس [اجمع بياناتك](../16-train-from-scratch/02-collect-a-corpus.md).
+
 <!-- skip: needs the Wikipedia files on the author's machine -->
 ```python
 import re
@@ -93,7 +95,7 @@ from collections import Counter
 from pathlib import Path
 from labs.llm.corpus import clean, read_parquet
 
-folder = Path("D:/AI-LEARNING/datasets/wikipedia")
+folder = Path("datasets/wikipedia")
 arabic = " ".join(clean(t) for _, t in read_parquet(folder / "20231101.ar-train-00004-of-00007.parquet", 3_000_000))
 english = " ".join(clean(t) for _, t in read_parquet(folder / "20231101.simple-train-00000-of-00001.parquet", 3_000_000))
 words = lambda s: re.findall(r"[^\W\d_]+", s)

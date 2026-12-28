@@ -21,7 +21,7 @@ Adding up the marks of every student in a school: the naive way writes all the m
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph N["Naive"]
         N1["Q·Kᵀ full in memory"] --> N2["softmax"] --> N3["·V"]
     end

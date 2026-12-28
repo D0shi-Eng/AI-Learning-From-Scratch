@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["نص"] --> B["قطع: كلمات ومسافات وأرقام"]
     B --> C["بايتات UTF-8: 256 رمزًا"]
     C --> D["ادمج أكثر زوج تكرارًا"]
@@ -78,16 +78,18 @@ last merges: ['dent', '�الب', ' student', ' �', ' �', ' ت', ' كتب',
 
 الرمز � يعني أن الرمز يحتوي بايتًا لا يكوّن حرفًا كاملًا وحده. أول الدمج يجمع بايتات الحروف العربية، وأحيانًا نهاية حرف مع بداية الذي يليه، لأن BPE لا يعرف الحروف بل يعرف التكرار. وبعد دمجات قليلة يظهر « ال» ثم كلمات كاملة مثل « student» و« كتب». ولاحظ أن «2024» قُطعت إلى « 202» و«4»: المجموعات من ثلاث خانات تبدأ من اليسار. والنص الروسي والرمز التعبيري لم يظهرا في التدريب، ومع ذلك عادا كما هما، لأنهما كُتبا بايتًا بايتًا، فأخذت 13 حرفًا 26 رمزًا. والآن الـTokenizer الحقيقي الذي دربناه على 8 ملايين حرف:
 
+> تحتاج هذه الكتلة إلى ملفات على جهازك. أنشئها أولًا بأوامر درس [درّب نموذج 1M](09-train-1m.md).
+
 <!-- skip: needs the prepared data -->
 ```python
 from pathlib import Path
 from labs.llm.corpus import read_parquet, clean
 from labs.llm.tokenizer import Tokenizer
 
-tok = Tokenizer.load(Path("D:/AI-LEARNING/datasets/tokens/tokenizer.json"))
+tok = Tokenizer.load(Path("datasets/tokens/tokenizer.json"))
 arabic = sum(any("\u0600" <= ch <= "\u06ff" for ch in tok.decode([t])) for t in range(256, tok.size))
 print(f"vocab={tok.size} tokens with Arabic letters={arabic} ({arabic / (tok.size - 256):.0%} of the merges)")
-folder = "D:/AI-LEARNING/datasets/wikipedia/"
+folder = "datasets/wikipedia/"
 for lang, name in (("ar", "20231101.ar-train-00004-of-00007.parquet"), ("en", "20231101.simple-train-00000-of-00001.parquet")):
     pages = [clean(t) for _, t in read_parquet(folder + name, 10 ** 12)][-400:]   # آخر الصفحات: لم تدخل عينة الـTokenizer
     text = "\n".join(p for p in pages if len(p) >= 200)

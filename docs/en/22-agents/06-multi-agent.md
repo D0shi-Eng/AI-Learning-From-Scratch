@@ -106,7 +106,7 @@ print(f"\none agent 70%: {single.mean():.1%}; vote of 5 independent: {votes.mean
 ```text
   worker 1: 6 files, 8243 words
   worker 2: 5 files, 6353 words
-  worker 3: 5 files, 6575 words
+  worker 3: 5 files, 6572 words
 longest lesson per module: {'13-audio': '05-audio-classification', '14-multimodal': '02-clip', '15-reinforcement-learning': '07-rlhf'}
 
 chain of  1: alone 95.0% (1 calls), with reviewer 98.8% (2.0 calls)

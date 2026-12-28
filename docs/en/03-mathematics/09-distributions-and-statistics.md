@@ -21,7 +21,7 @@ Tasting soup: one spoonful tells you about the whole pot, provided you stir firs
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["Population: all possible cases"] -->|"random draw"| S["Sample: the test data"]
     S --> E["Estimate: accuracy 86%"]
     E --> C["Confidence range: 74% to 93%"]

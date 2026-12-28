@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     L["الخسارة لكل رمز"] -->|"e^L"| P["الحيرة"]
     L -->|"÷ ln 2"| B["بتات لكل رمز"]
     B -->|"÷ أحرف لكل رمز"| C["بتات لكل حرف"]
@@ -68,6 +68,8 @@ short tokens loss per token=1.39 perplexity=   4.0 bits per char=2.00
 
 النموذجان أعطيا النص الاحتمال نفسه، لكن الحيرة تختلف 64 ضعفًا بين التقطيعين. بتات الحرف متساوية، وهذا هو الصحيح. والآن نموذجانا الحقيقيان:
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained models and a graphics card -->
 ```python
 import numpy as np
@@ -75,7 +77,7 @@ from pathlib import Path
 from labs.llm.evaluate import bits_per_char, perplexity
 from labs.llm.report import language_losses, load, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 tok = tokenizer_of(data)
 chars = {}
 for lang in ("ar", "en"):
@@ -83,7 +85,7 @@ for lang in ("ar", "en"):
     chars[lang] = len(tok.decode(ids.tolist())) / len(ids)
 print("characters per token:", {k: round(v, 2) for k, v in chars.items()})
 for size in ("1m", "10m"):
-    model, _ = load(f"D:/AI-LEARNING/runs/{size}/best.pt", "cuda")
+    model, _ = load(f"runs/{size}/best.pt", "cuda")
     for lang, loss in language_losses(model, data, "cuda").items():
         print(f"{size:3} {lang}: loss={loss:.3f} perplexity={perplexity(loss):6.1f} bits per char={bits_per_char(loss, chars[lang]):.2f}")
 ```

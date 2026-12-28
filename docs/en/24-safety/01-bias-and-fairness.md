@@ -21,7 +21,7 @@ A teacher grades exams knowing the students' names, and unintentionally gives hi
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     H["Biased past decisions"] --> D["Training data"]
     G["Group (removed)"] -.-> P["Proxy feature: correlated with group"]
     P --> D

@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     X1["x₁"] -->|"w₁"| S(("Σ"))
     X2["x₂"] -->|"w₂"| S
     X3["x₃"] -->|"w₃"| S

@@ -25,7 +25,7 @@ If you only asked the cook about their own dish, you would not get a fair verdic
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     G["1. Goal"] --> D["2. Data"]
     D --> S["3. Split"]
     S --> B["4. Baseline"]

@@ -21,7 +21,7 @@ A phone bill: a fixed fee, plus a price per minute, plus a price per gigabyte. I
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Area"] -->|"× w₁"| S(("+"))
     R["Rooms"] -->|"× w₂"| S
     B["bias b"] --> S

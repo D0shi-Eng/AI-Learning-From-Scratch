@@ -21,7 +21,7 @@ A committee assessing a project: an engineer looks at the design, an accountant 
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["X: width 320"] --> H1["Head 1: 64"]
     X --> H2["Head 2: 64"]
     X --> H3["..."]
@@ -91,6 +91,8 @@ parameters: 410880
 
 The hand-written code matches the lab module to the fifth decimal, and the parameter count stays fixed however the heads change. Now we ask the trained ten-million model: on 256 tokens of Wikipedia, how much of its attention does each head put on the immediately previous token, and what is the average distance it looks back?
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and the Wikipedia files on the author's machine -->
 ```python
 from pathlib import Path
@@ -98,9 +100,9 @@ from labs.llm.corpus import clean, read_parquet
 from labs.llm.report import load
 from labs.llm.tokenizer import Tokenizer
 
-tokenizer = Tokenizer.load(Path("D:/AI-LEARNING/datasets/tokens/tokenizer.json"))
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cpu")
-text = " ".join(clean(t) for _, t in read_parquet(Path("D:/AI-LEARNING/datasets/wikipedia/20231101.simple-train-00000-of-00001.parquet"), 20000))
+tokenizer = Tokenizer.load(Path("datasets/tokens/tokenizer.json"))
+model, _ = load("runs/10m/best.pt", "cpu")
+text = " ".join(clean(t) for _, t in read_parquet(Path("datasets/wikipedia/20231101.simple-train-00000-of-00001.parquet"), 20000))
 tokens = torch.tensor([tokenizer.encode(text)[:256]])
 def head_weights(module, x):
     batch, length, width = x.shape

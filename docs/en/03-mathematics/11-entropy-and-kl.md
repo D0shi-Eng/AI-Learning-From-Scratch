@@ -21,7 +21,7 @@ A friend says "the sun rose today". There is no surprise, so they told you nothi
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     T["Real text"] --> Q["Probability of the correct word?"]
     M["Model"] --> Q
     Q -->|"p = 0.9"| L1["loss 0.11"]

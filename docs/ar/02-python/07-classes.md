@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart TD
+flowchart TB
     C["الصنف Neuron<br/>المخطط"] --> A["كائن a<br/>weight = 0.5"]
     C --> B["كائن b<br/>weight = 2.0"]
     A --> P["a(3) = 1.5"]

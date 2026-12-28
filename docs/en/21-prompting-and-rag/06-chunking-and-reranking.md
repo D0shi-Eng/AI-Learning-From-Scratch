@@ -21,7 +21,7 @@ Cutting up a cookbook: if you cut it into separate sentences, you may find "add 
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     Q["Question"] --> B["BM25: keywords"]
     Q --> T["Vectors: meaning"]
     B --> F["Fuse the two rankings (RRF)"]
@@ -91,18 +91,18 @@ show("hybrid + hand reranker", score_rankings(keys(lambda q: rerank(q, hybrid(q)
 ```
 
 ```text
-BM25, chunks of 50       hit@1 0.30   hit@5 0.75   MRR 0.52
+BM25, chunks of 50       hit@1 0.40   hit@5 0.85   MRR 0.60
 BM25, chunks of 200      hit@1 0.50   hit@5 0.95   MRR 0.67
 BM25, chunks of 800      hit@1 0.50   hit@5 0.90   MRR 0.67
 BM25, chunks of a lesson hit@1 0.55   hit@5 0.85   MRR 0.69
 
 BM25 (keywords)          hit@1 0.50   hit@5 0.95   MRR 0.67
 TF-IDF (vectors)         hit@1 0.65   hit@5 0.90   MRR 0.76
-hybrid (RRF)             hit@1 0.55   hit@5 0.90   MRR 0.70
-hybrid + hand reranker   hit@1 0.50   hit@5 0.85   MRR 0.64
+hybrid (RRF)             hit@1 0.55   hit@5 0.90   MRR 0.68
+hybrid + hand reranker   hit@1 0.45   hit@5 0.85   MRR 0.60
 ```
 
-The results on 20 questions phrased differently from the lesson text. Very small chunks (50 words) are clearly the worst, because the idea is spread over many chunks. A whole lesson comes close to medium chunks in MRR: it hits first place more often, but misses the answer in the top five more often. And its practical price is high: three whole lessons fill the prompt with thousands of words, most unrelated to the question. So medium chunks remain the best choice. Among the ranking methods, TF-IDF vectors were best on our questions, and hybrid fusion fell between the two. Fusion does not always win; it helps when each method errs on different questions. Our hand reranker, however, **spoiled** the results: a rule that seems logical ("reward rare words") did not survive measurement. This is why real rerankers are trained on huge data, and why no part is added to the system without measuring it. And remember: with 20 questions each question is worth 0.05, so differences of one or two questions may be luck (module 18).
+The results on 20 questions phrased differently from the lesson text. Very small chunks (50 words) are the worst at hit@1 and MRR, because the idea is spread over many chunks. A whole lesson comes close to medium chunks in MRR: it hits first place more often, but misses the answer in the top five more often. And its practical price is high: three whole lessons fill the prompt with thousands of words, most unrelated to the question. So medium chunks remain the best choice. Among the ranking methods, TF-IDF vectors were best on our questions, and hybrid fusion fell between the two. Fusion does not always win; it helps when each method errs on different questions. Our hand reranker, however, **spoiled** the results: a rule that seems logical ("reward rare words") did not survive measurement. This is why real rerankers are trained on huge data, and why no part is added to the system without measuring it. And remember: with 20 questions each question is worth 0.05, so differences of one or two questions may be luck (module 18).
 
 ## Common mistakes
 

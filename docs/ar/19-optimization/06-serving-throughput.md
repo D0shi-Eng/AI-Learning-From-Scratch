@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["السؤال كله مرة واحدة"] -->|"احفظ k وv لكل طبقة"| C["KV cache"]
     N["الرمز الجديد وحده"] --> A["انتباه مع كل ما في الذاكرة"]
     C --> A
@@ -68,13 +68,15 @@ positions passed through the model for 200 tokens: without cache=23,100 with cac
 
 الذاكرة لا تغير الناتج: الرموز نفسها بالضبط. لكنها تخفض المواضع المحسوبة لتوليد 200 رمز من أكثر من 22 ألفًا إلى 215. والآن السرعة الفعلية على البطاقة بثلاثة أحجام للدفعة:
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import time, torch
 from labs.llm.report import load
 from labs.llm.serve import generate_cached
 
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+model, _ = load("runs/10m/best.pt", "cuda")
 model.eval()
 for batch in (1, 8, 32):
     prompt = torch.randint(0, 8192, (batch, 16), device="cuda")

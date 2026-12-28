@@ -21,7 +21,7 @@ The telephone game: a message whispered through twenty people arrives completely
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["x"] --> F["conv then ReLU"]
     F --> P(("+"))
     X -->|"the shortcut"| P

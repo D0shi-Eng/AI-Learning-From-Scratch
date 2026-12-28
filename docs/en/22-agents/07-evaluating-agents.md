@@ -21,7 +21,7 @@ A trainee pilot landed safely once. Do they get a licence? No: they must land sa
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     S["Fixed task suite + a checker per task"] --> R["Each task several times"]
     R --> M1["Success: pass@1 and pass^k"]
     R --> M2["Cost: steps and tokens"]

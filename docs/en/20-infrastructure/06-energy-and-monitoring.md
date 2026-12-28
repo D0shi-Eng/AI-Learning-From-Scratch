@@ -21,7 +21,7 @@ The electricity meter at home does not tell you which appliance uses most. Read 
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     S["nvidia-smi every 0.1 s"] --> W["Power in watts"]
     W --> J["Integrate over time: joules"]
     J --> T["÷ tokens"]
@@ -73,13 +73,15 @@ full 10M training, coal-heavy grid: 14.1 g CO2 (card + 40% for the rest of the m
 
 The energy above idle is what training itself costs; the rest is paid even when the machine is idle. Training our model in full cost a few grams of carbon, and the figure changes twenty-fold between grids. Now the real measurement on the card:
 
+> This block needs files on your computer. Create them first with the commands in [Train a 1M model](../16-train-from-scratch/09-train-1m.md).
+
 <!-- skip: needs a graphics card; measured with the card otherwise idle -->
 ```python
 import subprocess, threading, time
 import numpy as np, torch
 from labs.llm.model import GPT, SIZES
 
-text = np.memmap("D:/AI-LEARNING/datasets/tokens/train.bin", dtype=np.uint16, mode="r")
+text = np.memmap("datasets/tokens/train.bin", dtype=np.uint16, mode="r")
 rng = np.random.default_rng(0)
 def batch(n):
     return torch.from_numpy(np.stack([text[s:s + 257] for s in rng.integers(0, len(text) - 257, n)]).astype(np.int64)).cuda()

@@ -21,7 +21,7 @@ Before a long trip you calculate the fuel: distance divided by consumption. But 
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     W["Weights 4 B"] --> T["Fixed memory 16 B per parameter"]
     G["Gradients 4 B"] --> T
     A["Adam: two moments 8 B"] --> T

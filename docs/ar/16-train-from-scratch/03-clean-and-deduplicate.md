@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["نص خام"] --> B["توحيد: NFKC، تطويل، تشكيل، مسافات"]
     B --> C["أسطر تنتهي بنهاية جملة"]
     C --> D["طول 200 حرف على الأقل"]
@@ -72,11 +72,13 @@ same decision again: True
 
 سقط سطرا «المراجع» و«مواليد 1993» لأنهما لا ينتهيان بنقطة، وتوحدت «ﻻ» وحُذف التطويل والتشكيل والأسطر الفارغة. وبصمة النص لم تتغير بإضافة مسافات، لأن التنظيف يأتي قبلها. والآن البيانات الحقيقية:
 
+> تحتاج هذه الكتلة إلى ملفات ويكيبيديا. نزّلها أولًا كما في درس [اجمع بياناتك](02-collect-a-corpus.md).
+
 <!-- skip: needs the downloaded Wikipedia files -->
 ```python
 from labs.llm.corpus import read_parquet, clean
 
-pages = [clean(text) for _, text in read_parquet("D:/AI-LEARNING/datasets/wikipedia/20231101.ar-train-00004-of-00007.parquet", 10 ** 12)]
+pages = [clean(text) for _, text in read_parquet("datasets/wikipedia/20231101.ar-train-00004-of-00007.parquet", 10 ** 12)]
 for minimum in (0, 100, 200):
     kept = [p for p in pages if len(p) >= minimum]
     print(f"minimum {minimum:3}: pages={len(kept):,} chars={sum(map(len, kept)) / 1e6:.1f}M")

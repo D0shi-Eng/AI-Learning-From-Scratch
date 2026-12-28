@@ -21,7 +21,7 @@ A fisher casts a net. The first question: how much of the fish in the lake did t
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart LR
     A["All cases"] --> P["Truly positive"]
     A --> N["Truly negative"]
     P --> TP["Said yes: hit TP"]

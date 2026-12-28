@@ -21,7 +21,7 @@ A friend sends you a blurry photo of an animal in the dark and writes: "I heard 
 ## The idea in a picture
 
 ```mermaid
-flowchart TB
+flowchart LR
     subgraph E["Early fusion"]
         I1["Image features"] --> C["Concatenate"]
         T1["Text features"] --> C

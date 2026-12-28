@@ -21,7 +21,7 @@ You want to show a camel by its shadow on a wall. With the lamp in front you see
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["Data in many dimensions"] --> C["Subtract the mean"]
     C --> S["SVD"]
     S --> V["Directions ordered by variance"]

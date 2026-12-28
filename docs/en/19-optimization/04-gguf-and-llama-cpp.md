@@ -35,7 +35,7 @@ flowchart TB
 
 **Quantisation names.** `Q8_0`: eight bits, one scale per 32 weights. `Q4_0`: four bits with one scale per 32. Types ending in K, such as `Q4_K`, use superblocks of 256 weights split into small blocks, and the small blocks' scales are themselves quantised, so the cost nears 4.5 bits per weight with better accuracy. The suffixes `_S`, `_M` and `_L` mean a mix: some sensitive tensors, such as the output matrix and some attention layers, are kept at more bits. `Q4_K_M` is the common choice: a good balance of size and quality.
 
-**llama.cpp with our model.** llama.cpp supports specific architectures it knows, such as Llama, Qwen and Gemma. Our model is an architecture of our own, so llama.cpp cannot run it without adding the architecture to its code. So we write a file in the right format and read it ourselves, and we read the header of a real file from a small embedding model on the machine. These are the usual commands for a supported model:
+**llama.cpp with our model.** llama.cpp supports specific architectures it knows, such as Llama, Qwen and Gemma. Our model is an architecture of our own, so llama.cpp cannot run it without adding the architecture to its code. So we write a file in the right format and read it ourselves, and we read the header of a real file from a small embedding model on the machine. These are the usual commands for a supported model, from inside the [llama.cpp](https://github.com/ggml-org/llama.cpp) folder after building it:
 
 ```bash
 # convert a Hugging Face model to GGUF, then quantise it
@@ -89,13 +89,15 @@ file size: 292096 bytes for 72576 numbers
 
 Note the dimensions are reversed: the token matrix is 300 × 48 in PyTorch and is written 48 then 300 in GGUF, because ggml starts with the dimension that changes fastest in memory. Now the header of a real file: the embedding model `multilingual-e5-small` quantised to `Q8_0`; we read its header only, without loading its weights.
 
+> This block needs a GGUF file on your computer. Put its path in `path`. Any GGUF file works if you change the key names.
+
 <!-- skip: needs a GGUF file on the author's machine -->
 ```python
 import os
 from collections import Counter
 from labs.llm.gguf import read_header
 
-path = "C:/AI Models/Embeddings/multilingual-e5-small/multilingual-e5-small-Q8_0.gguf"
+path = "multilingual-e5-small-Q8_0.gguf"
 version, meta, info = read_header(path)
 print(f"version={version} keys={len(meta)} tensors={len(info)} size={os.path.getsize(path) / 1e6:.1f} MB")
 for key in ("general.architecture", "bert.block_count", "bert.context_length", "bert.embedding_length", "bert.attention.head_count", "tokenizer.ggml.model"):

@@ -21,7 +21,7 @@ A caricaturist draws a face in five lines, and we recognise the person at once. 
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["Image: 64 numbers"] --> E["Encoder"]
     E --> Z["Latent: 2 numbers"]
     Z --> D["Decoder"]

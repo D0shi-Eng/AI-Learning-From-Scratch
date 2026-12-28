@@ -21,7 +21,7 @@ A busy manager reviewing letters written by an assistant. The assistant writes a
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     D["Small model drafts k tokens"] --> V["Large model passes once over text + draft"]
     V --> C{"Where is the first disagreement?"}
     C --> A["Accept what precedes it, take the large model's token there"]
@@ -92,6 +92,8 @@ acceptance 0.9: expected tokens per pass with k=4: 4.10
 
 The result is literally identical to the large model alone even with a random draft from which almost nothing is accepted: in that case drafting only costs time and does not harm correctness. With a perfect draft, one pass covers five tokens. Now the real case: our one-million-parameter model drafts and the ten-million model verifies, on the CPU:
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained models on the author's machine -->
 ```python
 import time
@@ -99,9 +101,9 @@ from pathlib import Path
 from labs.llm.report import load
 from labs.llm.tokenizer import Tokenizer
 
-tokenizer = Tokenizer.load(Path("D:/AI-LEARNING/datasets/tokens/tokenizer.json"))
-large, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cpu")
-small, _ = load("D:/AI-LEARNING/runs/1m/best.pt", "cpu")
+tokenizer = Tokenizer.load(Path("datasets/tokens/tokenizer.json"))
+large, _ = load("runs/10m/best.pt", "cpu")
+small, _ = load("runs/1m/best.pt", "cpu")
 prompt = torch.tensor([tokenizer.encode("The history of the city")])
 start = time.perf_counter()
 with torch.no_grad():

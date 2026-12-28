@@ -21,7 +21,7 @@ A doctor who trained to listen to hearts only in a quiet room, then works in a n
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["A one-second clip"] --> M["Log-mel: 30 × 32"]
     M --> S["Mean and spread per filter → logistic regression"]
     M --> C["A CNN on the spectrogram as an image"]

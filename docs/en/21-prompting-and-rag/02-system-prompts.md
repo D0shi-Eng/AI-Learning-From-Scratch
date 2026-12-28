@@ -21,7 +21,7 @@ In a restaurant, the waiter receives the manager's instructions in the morning: 
 ## The idea in a picture
 
 ```mermaid
-flowchart TB
+flowchart LR
     S["System: fixed rules"] --> T["Chat template"]
     U1["User 1"] --> T
     A1["Assistant 1"] --> T

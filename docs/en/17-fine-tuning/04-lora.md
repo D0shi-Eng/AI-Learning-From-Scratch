@@ -21,7 +21,7 @@ A printed book you do not want to reprint. You stick small notes on it that corr
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["x"] --> W["W frozen"]
     X --> A["A: d to r"]
     A --> B["B: r to d, starts at zero"]
@@ -88,6 +88,8 @@ merged equals unmerged: True
 
 LoRA found the change almost completely, because its rank is only 2, less than 8. The merged layer gives the same result. In the real model: 92 thousand trainable parameters. Note that `count` now includes LoRA's parameters too, so the share is just under 1%. Now the real comparison with three seeds:
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import copy, statistics, torch
@@ -95,10 +97,10 @@ from pathlib import Path
 from labs.llm.finetune import accuracy, add_lora, task_data, tune
 from labs.llm.report import load, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 tok = tokenizer_of(data)
 train, test = task_data(tok, data)
-base, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+base, _ = load("runs/10m/best.pt", "cuda")
 results = {"full": [], "lora": []}
 for seed in (0, 1, 2):
     for method in results:

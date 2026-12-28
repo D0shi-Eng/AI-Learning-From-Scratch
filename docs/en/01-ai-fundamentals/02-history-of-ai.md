@@ -23,18 +23,17 @@ Neural networks are similar. The first idea dates from the 1940s, and the best-k
 ## The idea in a picture
 
 ```mermaid
-timeline
-    title Milestones in the history of AI
-    1950 : The Turing test
-    1956 : The Dartmouth workshop and the field's name
-    1958 : The perceptron
-    1969 : A book shows the limits of the perceptron
-    1986 : Backpropagation becomes popular
-    1997 : Deep Blue beats Kasparov
-    2012 : AlexNet
-    2016 : AlphaGo
-    2017 : The transformer architecture
-    2022 : ChatGPT is released
+flowchart TB
+    Y1950["1950: The Turing test"] --> Y1956
+    Y1956["1956: The Dartmouth workshop and the field's name"] --> Y1958
+    Y1958["1958: The perceptron"] --> Y1969
+    Y1969["1969: A book shows the limits of the perceptron"] --> Y1986
+    Y1986["1986: Backpropagation becomes popular"] --> Y1997
+    Y1997["1997: Deep Blue beats Kasparov"] --> Y2012
+    Y2012["2012: AlexNet"] --> Y2016
+    Y2016["2016: AlphaGo"] --> Y2017
+    Y2017["2017: The transformer architecture"] --> Y2022
+    Y2022["2022: ChatGPT is released"]
 ```
 
 ## Explanation

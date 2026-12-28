@@ -23,7 +23,7 @@ Use this course in both ways: as a map to choose from, and as a lab where you tr
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart LR
     Q{"What is your goal?"}
     Q -->|"understand the general idea"| E["🟢 Explorer<br/>quick tour, then module 01"]
     Q -->|"start from absolute zero"| B["🔵 Beginner<br/>modules 00 to 07 in order"]

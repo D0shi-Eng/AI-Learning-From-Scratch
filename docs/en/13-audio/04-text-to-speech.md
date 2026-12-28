@@ -21,7 +21,7 @@ A flute: blowing makes a raw sound, and your fingers on the holes change the tub
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     S["Source: vocal-fold pulses f0"] --> F["Filter: mouth resonances F1 F2 F3"]
     F --> V["A vowel"]
     V --> L["LPC analysis: recover F1 F2 F3"]

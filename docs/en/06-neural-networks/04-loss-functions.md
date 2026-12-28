@@ -21,7 +21,7 @@ You are learning archery. A coach who says only "hit" or "miss" does not tell yo
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart LR
     Q{"What do you predict?"} -->|"a number"| M["MSE / MAE / Huber"]
     Q -->|"yes or no"| B["Binary cross-entropy"]
     Q -->|"one of several classes"| C["Softmax + cross-entropy"]

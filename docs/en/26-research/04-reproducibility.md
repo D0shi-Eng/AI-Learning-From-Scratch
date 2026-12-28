@@ -21,7 +21,7 @@ A bread recipe from your grandmother: "a little flour, and a hot oven". You try 
 ## The idea in a picture
 
 ```mermaid
-flowchart TB
+flowchart LR
     R["A reproducible result"] --> C["Code: a specific version (commit)"]
     R --> E["Environment: library versions"]
     R --> D["Data: fingerprint"]

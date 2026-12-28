@@ -21,7 +21,7 @@ A writer composing a long letter who, before each new word, rereads the whole le
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     N["New token"] --> Q["q, k, v for the new token only"]
     C[("Cache: k and v of all earlier tokens in every layer")] --> A["Attention of the new q over all k and v"]
     Q --> A

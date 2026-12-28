@@ -21,7 +21,7 @@ A cook follows a fixed rhythm: clean the board, chop, taste, adjust the salt. Ta
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     Z["zero_grad()"] --> F["loss = f(model(x), y)"]
     F --> B["loss.backward()"]
     B --> C["clip_grad_norm_"]

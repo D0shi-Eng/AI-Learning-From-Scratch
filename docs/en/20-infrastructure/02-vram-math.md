@@ -21,7 +21,7 @@ A car trip. The fixed luggage has a known size: weights, gradients and optimiser
 ## The idea in a picture
 
 ```mermaid
-flowchart TB
+flowchart LR
     W["Weights: 4 bytes per parameter"]
     G["Gradients: 4"]
     A["Adam: momentum and variance 8"]
@@ -80,6 +80,8 @@ our model: fixed part 162 MB, logits at batch 32 about 671 MB
 
 Running at four bits fits a seven-billion model in an eight-gigabyte card, while training it fully needs several large cards. Now we measure our model's real peak memory at three batch sizes, with and without activation checkpointing:
 
+> This block needs files on your computer. Create them first with the commands in [Train a 1M model](../16-train-from-scratch/09-train-1m.md).
+
 <!-- skip: needs a graphics card -->
 ```python
 import numpy as np, torch
@@ -87,7 +89,7 @@ from torch.nn import functional as F
 from torch.utils.checkpoint import checkpoint
 from labs.llm.model import GPT, SIZES
 
-text = np.memmap("D:/AI-LEARNING/datasets/tokens/train.bin", dtype=np.uint16, mode="r")
+text = np.memmap("datasets/tokens/train.bin", dtype=np.uint16, mode="r")
 rng = np.random.default_rng(0)
 
 def peak_memory(batch, use_checkpoint):

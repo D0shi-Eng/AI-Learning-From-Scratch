@@ -21,7 +21,7 @@ A small restaurant succeeds, and its owner thinks about a branch ten times bigge
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     S["1M and 10M runs"] --> L["Loss against size"]
     L --> P["Prediction: 100M loss"]
     D["Data: 2 billion tokens"] --> C["Decision"]

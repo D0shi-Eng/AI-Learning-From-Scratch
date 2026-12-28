@@ -25,7 +25,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     W["ملفاتك<br/>تعدّل كما تشاء"] -->|"git add"| S["منطقة التجهيز<br/>ما ستحفظه"]
     S -->|"git commit"| C["السجل المحلي<br/>نقاط حفظ دائمة"]
     C -->|"git push"| G["GitHub<br/>نسخة على الإنترنت"]

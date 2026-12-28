@@ -21,7 +21,7 @@ You are planning a road between two villages. You could run it against the house
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Points mixed in 2 dimensions"] -->|"kernel"| B["Higher space"]
     B --> C["Straight separator with widest margin"]
     C -->|"back to 2 dimensions"| D["A curved boundary"]

@@ -21,7 +21,7 @@ An oral exam for a child who cannot write yet: you read four endings to a senten
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["Sentence start"] --> A["Option 1"]
     P --> B["Option 2"]
     P --> C["Option 3"]
@@ -74,6 +74,8 @@ contaminated=False: a new bridge crosses the river near the market
 
 Now our real benchmark on the 1M and 10M models, both ways, with a confidence interval explained in lesson six, and the contamination check:
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained models and a graphics card -->
 ```python
 import random, numpy as np
@@ -82,7 +84,7 @@ from labs.llm.evaluate import bootstrap, pick
 from labs.llm.finetune import sentences
 from labs.llm.report import load, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 tok = tokenizer_of(data)
 _, test_sentences = sentences(tok, data)
 rng, items = random.Random(0), []
@@ -96,7 +98,7 @@ for lang in ("ar", "en"):
         items.append((lang, " ".join(words[:k]), [" " + o for o in options], options.index(words[k])))
 
 for size in ("1m", "10m"):
-    model, _ = load(f"D:/AI-LEARNING/runs/{size}/best.pt", "cuda")
+    model, _ = load(f"runs/{size}/best.pt", "cuda")
     for normalise in (False, True):
         hits = [int(pick(model, tok, p, c, normalise) == a) for _, p, c, a in items]
         by_lang = {l: np.mean([h for h, item in zip(hits, items) if item[0] == l]) for l in ("ar", "en")}

@@ -85,12 +85,14 @@ ring all-reduce traffic per card per step: 24.5 GB
 
 الطرق الثلاث تعطي التدرج نفسه حتى فروق التقريب. لاحظ قسمة الخسارة على عدد الأجزاء في التجميع: بدونها يصبح التدرج أربعة أضعاف. والآن الذاكرة الفعلية على البطاقة: دفعة 128 مباشرة، ودفعة 128 بتجميع أربعة أجزاء من 32.
 
+> تحتاج هذه الكتلة إلى ملفات على جهازك. أنشئها أولًا بأوامر درس [درّب نموذج 1M](../16-train-from-scratch/09-train-1m.md).
+
 <!-- skip: needs a graphics card -->
 ```python
 import numpy as np, torch
 from labs.llm.model import GPT, SIZES
 
-text = np.memmap("D:/AI-LEARNING/datasets/tokens/train.bin", dtype=np.uint16, mode="r")
+text = np.memmap("datasets/tokens/train.bin", dtype=np.uint16, mode="r")
 rng = np.random.default_rng(0)
 
 def peak(batch, parts):

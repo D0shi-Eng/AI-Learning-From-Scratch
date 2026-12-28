@@ -21,7 +21,7 @@ A writer dictates a letter to a secretary. If the secretary rewrote the letter f
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["The whole prompt once"] -->|"store k and v per layer"| C["KV cache"]
     N["The new token alone"] --> A["Attention over the whole cache"]
     C --> A
@@ -68,13 +68,15 @@ positions passed through the model for 200 tokens: without cache=23,100 with cac
 
 The cache does not change the result: exactly the same tokens. But it cuts the positions computed to generate 200 tokens from over 22 thousand to 215. Now the real speed on the card at three batch sizes:
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import time, torch
 from labs.llm.report import load
 from labs.llm.serve import generate_cached
 
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+model, _ = load("runs/10m/best.pt", "cuda")
 model.eval()
 for batch in (1, 8, 32):
     prompt = torch.randint(0, 8192, (batch, 16), device="cuda")

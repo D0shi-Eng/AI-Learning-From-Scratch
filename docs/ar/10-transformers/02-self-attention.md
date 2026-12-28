@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["تمثيلات الكلمات X"] --> Q["Q = X·W_Q"]
     X --> K["K = X·W_K"]
     X --> V["V = X·W_V"]

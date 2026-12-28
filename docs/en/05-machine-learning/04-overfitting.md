@@ -21,7 +21,7 @@ A tailor is making a garment. With one rough measurement it fits nobody: that is
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     U["Too simple<br/>bad train, bad test"] --> G["About right<br/>good train, good test"]
     G --> O["Too complex<br/>excellent train, bad test"]
     O -.->|"regularise or add data"| G

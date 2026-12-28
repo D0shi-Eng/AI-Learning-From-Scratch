@@ -21,7 +21,7 @@ A car inspection before licensing: it is not enough that the car drives. They ch
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["Pull request: new model"] --> G1{"Better than current?"}
     G1 -->|"no"| X["Reject"]
     G1 -->|"yes"| G2{"No slice regressed?"}

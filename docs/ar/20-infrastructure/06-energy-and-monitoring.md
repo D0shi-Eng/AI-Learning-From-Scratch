@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     S["nvidia-smi كل 0.1 ثانية"] --> W["القدرة بالواط"]
     W --> J["التكامل عبر الزمن: جول"]
     J --> T["÷ عدد الرموز"]
@@ -73,13 +73,15 @@ full 10M training, coal-heavy grid: 14.1 g CO2 (card + 40% for the rest of the m
 
 الطاقة فوق الخمول هي ما يكلفه التدريب نفسه، والباقي يُدفع ولو كان الجهاز خاملًا. وتدريب نموذجنا كاملًا كلف غرامات من الكربون، والرقم يتغير عشرين مرة بين الشبكات. والآن القياس الفعلي على البطاقة:
 
+> تحتاج هذه الكتلة إلى ملفات على جهازك. أنشئها أولًا بأوامر درس [درّب نموذج 1M](../16-train-from-scratch/09-train-1m.md).
+
 <!-- skip: needs a graphics card; measured with the card otherwise idle -->
 ```python
 import subprocess, threading, time
 import numpy as np, torch
 from labs.llm.model import GPT, SIZES
 
-text = np.memmap("D:/AI-LEARNING/datasets/tokens/train.bin", dtype=np.uint16, mode="r")
+text = np.memmap("datasets/tokens/train.bin", dtype=np.uint16, mode="r")
 rng = np.random.default_rng(0)
 def batch(n):
     return torch.from_numpy(np.stack([text[s:s + 257] for s in rng.integers(0, len(text) - 257, n)]).astype(np.int64)).cuda()

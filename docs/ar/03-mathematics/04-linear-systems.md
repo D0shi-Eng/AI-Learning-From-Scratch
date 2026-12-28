@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart TD
+flowchart TB
     P["نقاط البيانات"] --> R["تدوير<br/>det = 1"]
     P --> S["تكبير<br/>det = 4"]
     P --> F["إسقاط على خط<br/>det = 0"]

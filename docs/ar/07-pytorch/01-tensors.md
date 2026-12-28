@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     N["مصفوفة NumPy"] -->|"from_numpy"| T["Tensor<br/>shape · dtype · device"]
     T -->|".to('cuda')"| G["على البطاقة الرسومية"]
     G -->|".cpu()"| T

@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart TD
+flowchart TB
     E["لكل دورة Epoch"] --> S["اخلط البيانات"]
     S --> B["لكل دفعة Batch"]
     B --> U["خطوة Step: توقع وعدّل الأوزان"]

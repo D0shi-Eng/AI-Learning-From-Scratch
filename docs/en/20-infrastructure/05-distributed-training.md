@@ -85,12 +85,14 @@ ring all-reduce traffic per card per step: 24.5 GB
 
 All three give the same gradient up to rounding. Note the loss is divided by the number of parts in accumulation: without it the gradient is four times too large. Now the real memory on the card: a batch of 128 directly, and a batch of 128 as four accumulated parts of 32.
 
+> This block needs files on your computer. Create them first with the commands in [Train a 1M model](../16-train-from-scratch/09-train-1m.md).
+
 <!-- skip: needs a graphics card -->
 ```python
 import numpy as np, torch
 from labs.llm.model import GPT, SIZES
 
-text = np.memmap("D:/AI-LEARNING/datasets/tokens/train.bin", dtype=np.uint16, mode="r")
+text = np.memmap("datasets/tokens/train.bin", dtype=np.uint16, mode="r")
 rng = np.random.default_rng(0)
 
 def peak(batch, parts):

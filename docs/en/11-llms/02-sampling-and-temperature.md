@@ -21,7 +21,7 @@ A cook choosing spices: if they always used only salt and pepper, all their dish
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     L["Logits"] --> T["÷ temperature T"]
     T --> K["Top-k: keep the top k"]
     K --> P["Top-p: keep the smallest set summing to p"]
@@ -99,6 +99,8 @@ T=2.0: 1000 samples, odd choices (soup/ink/sand): 58
 
 Low temperature gives the top token most of the probability, high temperature spreads it. Top-k always kept three, while top-p kept four when the model hesitated and only one when it was confident. The last count shows the danger: at temperature 2, we chose "soup", "ink" or "sand" as a drink 58 times out of a thousand, and never at 0.5. Now on our real model, we continue "The city of" at three temperatures:
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model on the author's machine -->
 ```python
 import torch
@@ -106,8 +108,8 @@ from pathlib import Path
 from labs.llm.report import load
 from labs.llm.tokenizer import Tokenizer
 
-tokenizer = Tokenizer.load(Path("D:/AI-LEARNING/datasets/tokens/tokenizer.json"))
-llm, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cpu")
+tokenizer = Tokenizer.load(Path("datasets/tokens/tokenizer.json"))
+llm, _ = load("runs/10m/best.pt", "cpu")
 prompt = torch.tensor([tokenizer.encode("The city of")])
 for T in (0.3, 1.0, 1.5):
     out = llm.generate(prompt, 40, temperature=T, generator=torch.Generator().manual_seed(0))[0, prompt.shape[1]:].tolist()

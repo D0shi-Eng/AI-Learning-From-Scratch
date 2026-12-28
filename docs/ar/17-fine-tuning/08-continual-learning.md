@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     B["نموذج يعرف اللغة"] -->|"ضبط على المهمة وحدها"| F["المهمة ✓ واللغة ✗"]
     B -->|"ضبط مع إعادة نص قديم"| R["المهمة ✓ واللغة ✓"]
 ```
@@ -79,6 +79,8 @@ B with A replayed  A before=100% A after=91% B=92%
 
 بدون إعادة نسيت الشبكة أغلب المهمة أ، فصارت تجيب عكسها. ومع الإعادة احتفظت بالاثنتين فوق 90%، لكن المهمة ب نفسها نقصت قليلًا: المنطقتان متقاربتان، والشبكة تقسم قدرتها بينهما. والآن نموذجنا الحقيقي: نضبطه على مهمتي التعليمات مع إعادة نص ويكيبيديا بثلاثة أوزان.
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import copy, numpy as np, torch
@@ -87,11 +89,11 @@ from torch.nn import functional as F
 from labs.llm.finetune import accuracy, batch, masked_loss, task_data
 from labs.llm.report import load, language_losses, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 tok = tokenizer_of(data)
 train, test = task_data(tok, data)
 text = np.memmap(data / "train.bin", dtype=np.uint16, mode="r")
-base, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+base, _ = load("runs/10m/best.pt", "cuda")
 print("before tuning:", language_losses(base, data, "cuda"))
 for replay in (0.0, 0.5, 1.0):
     torch.manual_seed(0)

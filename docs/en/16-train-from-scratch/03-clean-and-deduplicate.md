@@ -21,7 +21,7 @@ Before you cook rice you wash it and remove the stones. You do not inspect every
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Raw text"] --> B["Normalise: NFKC, tatweel, diacritics, spaces"]
     B --> C["Lines that end a sentence"]
     C --> D["At least 200 characters"]
@@ -72,11 +72,13 @@ same decision again: True
 
 The "References" and "births in 1993" lines fell because they do not end with a full stop, "ﻻ" was normalised, and tatweel, diacritics and empty lines were removed. The text's hash did not change when spaces were added, because cleaning comes before it. Now the real data:
 
+> This block needs the Wikipedia files. Download them first, as shown in [Collect a corpus](02-collect-a-corpus.md).
+
 <!-- skip: needs the downloaded Wikipedia files -->
 ```python
 from labs.llm.corpus import read_parquet, clean
 
-pages = [clean(text) for _, text in read_parquet("D:/AI-LEARNING/datasets/wikipedia/20231101.ar-train-00004-of-00007.parquet", 10 ** 12)]
+pages = [clean(text) for _, text in read_parquet("datasets/wikipedia/20231101.ar-train-00004-of-00007.parquet", 10 ** 12)]
 for minimum in (0, 100, 200):
     kept = [p for p in pages if len(p) >= minimum]
     print(f"minimum {minimum:3}: pages={len(kept):,} chars={sum(map(len, kept)) / 1e6:.1f}M")

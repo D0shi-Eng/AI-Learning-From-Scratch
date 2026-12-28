@@ -21,7 +21,7 @@ The game of twenty questions: think of an animal and I ask. A good question spli
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart TB
     A{"Income above 8000?"} -->|"yes"| B{"Current debts?"}
     A -->|"no"| C["Reject"]
     B -->|"no"| D["Approve"]

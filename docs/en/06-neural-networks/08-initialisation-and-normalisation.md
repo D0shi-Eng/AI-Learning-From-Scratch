@@ -21,7 +21,7 @@ The telephone game: each person whispers to the next. If everyone lowers their v
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart TB
     A["Weights too small"] --> A1["Signal vanishes"]
     B["Weights just right"] --> B1["Same scale in every layer"]
     C["Weights too large"] --> C1["Signal explodes"]

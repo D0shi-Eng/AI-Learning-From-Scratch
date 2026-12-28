@@ -21,7 +21,7 @@ Old animation: if 120 artists each drew one frame without seeing the others, the
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     V["Video: frames × height × width"] --> E["3D autoencoder"]
     E --> L["Latent compressed in time and space"]
     L --> P["Spacetime patches = tokens"]

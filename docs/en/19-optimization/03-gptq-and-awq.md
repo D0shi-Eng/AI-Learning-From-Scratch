@@ -66,6 +66,8 @@ for bits in (4, 3):
 
 In this made-up example the input channels are independent, so $H$ is nearly diagonal and GPTQ finds little to compensate, as in the first exercise. AWQ gains a lot from the four very active channels. Now our real model, calibrated on 64 sequences:
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import copy, numpy as np, torch
@@ -74,10 +76,10 @@ from labs.llm.compress import awq, calibrate, gptq, linears, quantize_rtn
 from labs.llm.report import load
 from labs.llm.train import evaluate
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 valid = np.fromfile(data / "valid.bin", dtype=np.uint16)
 text = np.memmap(data / "train.bin", dtype=np.uint16, mode="r")
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+model, _ = load("runs/10m/best.pt", "cuda")
 model.eval()
 rng = np.random.default_rng(0)
 batches = [torch.from_numpy(np.stack([text[s:s + 256] for s in rng.integers(0, len(text) - 257, 8)]).astype(np.int64)).cuda() for _ in range(8)]

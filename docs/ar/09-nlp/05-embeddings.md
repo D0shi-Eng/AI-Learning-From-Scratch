@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     C["نص كثير"] --> M["من يجاور من؟ جدول التواجد"]
     M --> R["ضغط إلى أبعاد قليلة"]
     R --> E["متجه لكل كلمة"]
@@ -91,14 +91,16 @@ eats   nearest: ['likes', 'horse', 'camel']
 
 لم نخبر الخوارزمية بأي مجموعة. من التجاور وحده، صارت أقرب جارات «cat» حيوانات، و«rice» أطعمة، و«paris» مدنًا. الفعل «eats» جاره «likes» لأنهما يظهران في الموضع نفسه، ثم حيوانات لأنها تسبقه دائمًا. والآن طبقة التضمين في نموذج العشرة ملايين الذي دربناه في الوحدة 16، دون أي تعديل:
 
+> تحتاج هذه الكتلة إلى نموذج 10M على جهازك. درّبه أولًا بأوامر درس [درّب نموذج 10M](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model on the author's machine -->
 ```python
 from pathlib import Path
 from labs.llm.report import load
 from labs.llm.tokenizer import Tokenizer
 
-tokenizer = Tokenizer.load(Path("D:/AI-LEARNING/datasets/tokens/tokenizer.json"))
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cpu")
+tokenizer = Tokenizer.load(Path("datasets/tokens/tokenizer.json"))
+model, _ = load("runs/10m/best.pt", "cpu")
 table = model.tokens.weight.detach()
 table = table / table.norm(dim=1, keepdim=True)
 print("embedding table:", tuple(table.shape))

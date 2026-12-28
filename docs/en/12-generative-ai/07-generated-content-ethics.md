@@ -21,7 +21,7 @@ Banknotes: nobody relies on people spotting fakes by eye. The bank adds hidden m
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["Previous token"] --> H["Hash: splits the vocabulary into green and red"]
     H --> B["The generator nudges green scores up"]
     B --> T["Text that looks normal"]

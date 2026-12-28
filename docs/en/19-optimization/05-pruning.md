@@ -21,7 +21,7 @@ A gardener prunes a tree: cutting weak branches so energy goes to the rest. Cut 
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     U["Unstructured: scattered zeros"] -->|"no speed-up without special support"| S1["Same size in computation"]
     P["2:4: two zeros in every four"] -->|"modern cards"| S2["Up to twice the speed"]
     T["Structured: remove rows or heads"] -->|"truly smaller matrices"| S3["Faster everywhere"]
@@ -70,6 +70,8 @@ stored size unchanged: True (4 MiB each)
 
 Magnitude pruning over the whole row removed the four smallest weights wherever they were, while 2:4 removed two of every four. The pruned matrix keeps the same size in memory, and an ordinary multiply visits every entry, zeros included, because the processor does not know they are zeros. That is why unstructured pruning alone does not speed things up. Now our real model:
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import copy, numpy as np, torch
@@ -78,10 +80,10 @@ from labs.llm.compress import linears, prune
 from labs.llm.report import load
 from labs.llm.train import evaluate
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 valid = np.fromfile(data / "valid.bin", dtype=np.uint16)
 text = np.memmap(data / "train.bin", dtype=np.uint16, mode="r")
-model, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+model, _ = load("runs/10m/best.pt", "cuda")
 print(f"original: {evaluate(model, valid, 256, 'cuda'):.4f}")
 for share in (0.3, 0.5, 0.7):
     m = copy.deepcopy(model)

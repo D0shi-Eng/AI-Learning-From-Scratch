@@ -21,7 +21,7 @@ A chef develops a cake recipe: added an extra egg, changed the type of flour, an
 ## The idea in a picture
 
 ```mermaid
-flowchart TB
+flowchart LR
     F["Full method: scale + shift + regularise"] --> A1["No scaling"]
     F --> A2["No shifting"]
     F --> A3["No strong regularisation"]

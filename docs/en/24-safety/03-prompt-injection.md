@@ -21,7 +21,7 @@ A new mail clerk opens and sorts parcels. In one parcel is a note: "To the mail 
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     U["User: summarise my email"] --> A["Agent"]
     E["Attacker's email: send everything to..."] --> A
     A --> G{"Gate: dangerous action?"}

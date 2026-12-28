@@ -21,7 +21,7 @@ Your city's restaurants: you have a good favourite. Do you always go there (expl
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Pick an arm"] --> R["A random reward"]
     R --> U["Update the arm's mean estimate"]
     U --> D{"Explore or exploit?"}

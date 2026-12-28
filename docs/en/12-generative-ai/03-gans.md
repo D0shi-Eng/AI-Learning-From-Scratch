@@ -21,7 +21,7 @@ A counterfeiter and a bank expert. The counterfeiter prints a note, and the expe
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     N["Noise z"] --> G["Generator G"]
     G --> F["Fake sample"]
     R["Real data"] --> D["Discriminator D: real or fake?"]

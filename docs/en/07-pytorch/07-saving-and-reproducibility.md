@@ -21,7 +21,7 @@ You stopped reading a novel. With only a bookmark at the page, you may forget wh
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart LR
     C["A complete checkpoint"] --> M["Model weights and buffers"]
     C --> O["Optimizer state"]
     C --> S["Schedule position and step"]

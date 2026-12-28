@@ -21,7 +21,7 @@ A busy restaurant. The **storekeeper** knows where everything is and fetches one
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     D["Disk"] --> S["Dataset<br/>__getitem__(i)"]
     S --> W1["worker 1"]
     S --> W2["worker 2"]

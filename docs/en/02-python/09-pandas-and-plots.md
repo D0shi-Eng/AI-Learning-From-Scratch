@@ -21,7 +21,7 @@ Pandas is like an Excel sheet you control with commands instead of clicks. In Ex
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     F["CSV file"] --> D["DataFrame"]
     D --> L["Look<br/>head, info, describe"]
     L --> C["Clean<br/>dropna, fillna"]

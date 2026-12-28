@@ -77,6 +77,8 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
+If PowerShell says that running scripts is disabled, run `Set-ExecutionPolicy -Scope Process RemoteSigned` and activate again. It affects the current window only.
+
 macOS or Linux:
 
 ```bash

@@ -21,7 +21,7 @@ Ask someone to multiply two three-digit numbers in their head and answer within 
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     Q["Question"] --> T["Thinking tokens: intermediate steps"]
     T --> A["Answer"]
     Q --> V["Several attempts"]

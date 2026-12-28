@@ -21,7 +21,7 @@ A student in a multiple-choice exam discovered that answer "C" is right in half 
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     I["Digit image"] --> E["Image encoder: 64"]
     Q["Question: \"is it odd?\""] --> W["Question embedding: 64"]
     E --> M["Element-wise product"]

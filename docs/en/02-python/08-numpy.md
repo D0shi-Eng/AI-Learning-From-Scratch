@@ -21,7 +21,7 @@ You want to stamp a thousand envelopes. An ordinary loop picks up an envelope, c
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     S["One number<br/>shape ()"] --> V["Vector<br/>shape (3,)"]
     V --> M["Matrix<br/>shape (2, 3)"]
     M --> T["Batch of colour images<br/>shape (64, 3, 224, 224)"]

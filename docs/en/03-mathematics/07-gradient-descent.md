@@ -21,7 +21,7 @@ You are on a mountain in thick fog and want to reach the valley. You can see onl
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart TB
     A["Start with random weights"] --> B["Compute the loss"]
     B --> C["Compute the gradient"]
     C --> D["w = w - rate × gradient"]

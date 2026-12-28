@@ -21,7 +21,7 @@ You are memorising a hundred vocabulary cards. You do not look at all of them at
 ## The idea in a picture
 
 ```mermaid
-flowchart TD
+flowchart TB
     E["For each epoch"] --> S["Shuffle the data"]
     S --> B["For each batch"]
     B --> U["Step: predict and update weights"]

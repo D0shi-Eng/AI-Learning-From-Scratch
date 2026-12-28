@@ -21,7 +21,7 @@
 ## الفكرة بالرسم
 
 ```mermaid
-flowchart LR
+flowchart TB
     D["القرص"] --> S["Dataset<br/>__getitem__(i)"]
     S --> W1["عامل 1"]
     S --> W2["عامل 2"]

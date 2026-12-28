@@ -21,7 +21,7 @@ A dictionary that puts every form in its own entry: "wrote", "writes", "writer",
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     R["Root: k-t-b"] --> P["Pattern: katib, maktub, maktaba"]
     P --> A["Affixes: wa + bi + al + kitab"]
     A --> W["One written word: wabilkitab"]
@@ -86,6 +86,8 @@ protected short word: وصل
 
 Cleaning removed diacritics and tatweel. Unifying alef plus removing "al" joined the two spellings of "al-islam" into one word, which is right. But unifying taa also joined "the library" and "his office", which are different words. Note that "wabil-kitab" did not join "al-kitab", because our rule removes only one prefix. Now on real Arabic Wikipedia: three million characters, against three million characters of Simple English Wikipedia:
 
+> This block needs the Wikipedia files. Download them first, as shown in [Collect a corpus](../16-train-from-scratch/02-collect-a-corpus.md).
+
 <!-- skip: needs the Wikipedia files on the author's machine -->
 ```python
 import re
@@ -93,7 +95,7 @@ from collections import Counter
 from pathlib import Path
 from labs.llm.corpus import clean, read_parquet
 
-folder = Path("D:/AI-LEARNING/datasets/wikipedia")
+folder = Path("datasets/wikipedia")
 arabic = " ".join(clean(t) for _, t in read_parquet(folder / "20231101.ar-train-00004-of-00007.parquet", 3_000_000))
 english = " ".join(clean(t) for _, t in read_parquet(folder / "20231101.simple-train-00000-of-00001.parquet", 3_000_000))
 words = lambda s: re.findall(r"[^\W\d_]+", s)

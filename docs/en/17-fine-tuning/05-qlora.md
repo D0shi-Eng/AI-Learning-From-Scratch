@@ -21,7 +21,7 @@ A large picture you save with few colours: just 16. If you spread the sixteen co
 ## The idea in a picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     W["Block of 64 weights"] --> S["Divide by the largest: the scale"]
     S --> N["Nearest of 16 NF4 levels"]
     N --> C["4 bits per weight + one scale per block"]
@@ -72,6 +72,8 @@ float32=1.23 MB  4-bit with scales=0.17 MB
 
 NF4's error is clearly lower than evenly spaced levels at the same bit count, and the size is under a seventh of `float32`. Now on our real model: we measure the quantisation error on its actual weights, then train QLoRA and compare.
 
+> This block needs the 10M model on your computer. Train it first with the commands in [Train a 10M model](../16-train-from-scratch/10-train-10m.md).
+
 <!-- skip: needs the trained model and a graphics card -->
 ```python
 import copy, torch
@@ -79,10 +81,10 @@ from pathlib import Path
 from labs.llm.finetune import Linear4bit, accuracy, add_lora, task_data, to_4bit, tune
 from labs.llm.report import load, language_losses, tokenizer_of
 
-data = Path("D:/AI-LEARNING/datasets/tokens")
+data = Path("datasets/tokens")
 tok = tokenizer_of(data)
 train, test = task_data(tok, data)
-base, _ = load("D:/AI-LEARNING/runs/10m/best.pt", "cuda")
+base, _ = load("runs/10m/best.pt", "cuda")
 model = to_4bit(copy.deepcopy(base))
 layers = [m for m in model.modules() if isinstance(m, Linear4bit)]
 before = sum(m.shape.numel() * 4 for m in layers)
