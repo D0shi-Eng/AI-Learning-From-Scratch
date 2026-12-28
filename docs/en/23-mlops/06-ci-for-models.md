@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/23-mlops/06-ci-for-models.md) · [Previous: Monitoring and drift](../23-mlops/05-monitoring-and-drift.md)
+[Contents](README.md) · [العربية](../../ar/23-mlops/06-ci-for-models.md) · [Previous: Monitoring and drift](../23-mlops/05-monitoring-and-drift.md) · [Next: Bias and fairness](../24-safety/01-bias-and-fairness.md)
 <!-- /nav -->
 
 # CI for models
@@ -163,5 +163,5 @@ Because measuring on a limited sample is noisy; without a margin, an equal model
 3. Sculley et al. (2015), [Hidden Technical Debt in Machine Learning Systems](https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/23-mlops/06-ci-for-models.md) · [Previous: Monitoring and drift](../23-mlops/05-monitoring-and-drift.md)
+[Contents](README.md) · [العربية](../../ar/23-mlops/06-ci-for-models.md) · [Previous: Monitoring and drift](../23-mlops/05-monitoring-and-drift.md) · [Next: Bias and fairness](../24-safety/01-bias-and-fairness.md)
 <!-- /nav -->

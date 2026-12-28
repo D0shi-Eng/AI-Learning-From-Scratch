@@ -2,7 +2,7 @@
 
 [العربية](../ar/README.md)
 
-Ready now: 183 of 200 lessons.
+Ready now: 189 of 200 lessons.
 
 **[Quick tour](quick-tour/README.md)**: 13 short ideas and 4 labs. Start here for an overview in about an hour.
 
@@ -54,6 +54,6 @@ Ready now: 183 of 200 lessons.
 | [21. Prompting, RAG and Memory](21-prompting-and-rag/README.md) | 8/8 |
 | [22. Agents and MCP](22-agents/README.md) | 7/7 |
 | [23. Deployment and MLOps](23-mlops/README.md) | 6/6 |
-| [24. Safety, Privacy and Ethics](24-safety/README.md) | 0/6 |
+| [24. Safety, Privacy and Ethics](24-safety/README.md) | 6/6 |
 | [25. Robotics and World Models](25-robotics-and-world-models/README.md) | 0/5 |
 | [26. Research](26-research/README.md) | 0/6 |

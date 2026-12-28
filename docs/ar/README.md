@@ -2,7 +2,7 @@
 
 [English](../en/README.md)
 
-الجاهز الآن: 183 من 200 درسًا.
+الجاهز الآن: 189 من 200 درسًا.
 
 **[الجولة السريعة](quick-tour/README.md)**: 13 فكرة قصيرة و4 مختبرات. ابدأ بها إن أردت نظرة عامة في ساعة.
 
@@ -54,6 +54,6 @@
 | [21. Prompting وRAG والذاكرة](21-prompting-and-rag/README.md) | 8/8 |
 | [22. الوكلاء وMCP](22-agents/README.md) | 7/7 |
 | [23. النشر وMLOps](23-mlops/README.md) | 6/6 |
-| [24. السلامة والخصوصية والأخلاق](24-safety/README.md) | 0/6 |
+| [24. السلامة والخصوصية والأخلاق](24-safety/README.md) | 6/6 |
 | [25. الروبوتات ونماذج العالم](25-robotics-and-world-models/README.md) | 0/5 |
 | [26. البحث العلمي](26-research/README.md) | 0/6 |

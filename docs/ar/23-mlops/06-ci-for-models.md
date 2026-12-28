@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/23-mlops/06-ci-for-models.md) · [السابق: المراقبة والانحراف](../23-mlops/05-monitoring-and-drift.md)
+[الفهرس](README.md) · [English](../../en/23-mlops/06-ci-for-models.md) · [السابق: المراقبة والانحراف](../23-mlops/05-monitoring-and-drift.md) · [التالي: الانحياز والعدالة](../24-safety/01-bias-and-fairness.md)
 <!-- /nav -->
 
 # CI للنماذج
@@ -163,5 +163,5 @@ $(0.95 \times 900 + 0.40 \times 100) / 1000 = (855 + 40) / 1000 = 0.895$.
 3. Sculley et al. (2015)، [Hidden Technical Debt in Machine Learning Systems](https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/23-mlops/06-ci-for-models.md) · [السابق: المراقبة والانحراف](../23-mlops/05-monitoring-and-drift.md)
+[الفهرس](README.md) · [English](../../en/23-mlops/06-ci-for-models.md) · [السابق: المراقبة والانحراف](../23-mlops/05-monitoring-and-drift.md) · [التالي: الانحياز والعدالة](../24-safety/01-bias-and-fairness.md)
 <!-- /nav -->
