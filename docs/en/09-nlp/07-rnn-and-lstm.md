@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/09-nlp/07-rnn-and-lstm.md) · [Previous: N-gram language models](../09-nlp/06-ngram-models.md) · [Next: Define your model's goal](../16-train-from-scratch/01-define-the-goal.md)
+[Contents](README.md) · [العربية](../../ar/09-nlp/07-rnn-and-lstm.md) · [Previous: N-gram language models](../09-nlp/06-ngram-models.md) · [Next: Why did we need attention?](../10-transformers/01-why-attention.md)
 <!-- /nav -->
 
 # RNNs and LSTMs
@@ -147,5 +147,5 @@ $0.9^{30} = 0.042$, about 4%.
 3. Bengio, Simard & Frasconi (1994), [Learning long-term dependencies with gradient descent is difficult](https://doi.org/10.1109/72.279181)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/09-nlp/07-rnn-and-lstm.md) · [Previous: N-gram language models](../09-nlp/06-ngram-models.md) · [Next: Define your model's goal](../16-train-from-scratch/01-define-the-goal.md)
+[Contents](README.md) · [العربية](../../ar/09-nlp/07-rnn-and-lstm.md) · [Previous: N-gram language models](../09-nlp/06-ngram-models.md) · [Next: Why did we need attention?](../10-transformers/01-why-attention.md)
 <!-- /nav -->

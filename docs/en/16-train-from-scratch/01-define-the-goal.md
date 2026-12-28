@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/16-train-from-scratch/01-define-the-goal.md) · [Previous: RNNs and LSTMs](../09-nlp/07-rnn-and-lstm.md) · [Next: Collect a corpus](../16-train-from-scratch/02-collect-a-corpus.md)
+[Contents](README.md) · [العربية](../../ar/16-train-from-scratch/01-define-the-goal.md) · [Previous: Efficient attention](../10-transformers/08-efficient-attention.md) · [Next: Collect a corpus](../16-train-from-scratch/02-collect-a-corpus.md)
 <!-- /nav -->
 
 # Define your model's goal
@@ -127,5 +127,5 @@ By the rule, about 2.5 million parameters. If you repeat the data four times (20
 3. Muennighoff et al. (2023), [Scaling Data-Constrained Language Models](https://arxiv.org/abs/2305.16264)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/16-train-from-scratch/01-define-the-goal.md) · [Previous: RNNs and LSTMs](../09-nlp/07-rnn-and-lstm.md) · [Next: Collect a corpus](../16-train-from-scratch/02-collect-a-corpus.md)
+[Contents](README.md) · [العربية](../../ar/16-train-from-scratch/01-define-the-goal.md) · [Previous: Efficient attention](../10-transformers/08-efficient-attention.md) · [Next: Collect a corpus](../16-train-from-scratch/02-collect-a-corpus.md)
 <!-- /nav -->

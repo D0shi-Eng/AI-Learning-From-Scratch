@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/16-train-from-scratch/01-define-the-goal.md) · [السابق: RNN وLSTM](../09-nlp/07-rnn-and-lstm.md) · [التالي: اجمع بياناتك](../16-train-from-scratch/02-collect-a-corpus.md)
+[الفهرس](README.md) · [English](../../en/16-train-from-scratch/01-define-the-goal.md) · [السابق: الانتباه الفعال](../10-transformers/08-efficient-attention.md) · [التالي: اجمع بياناتك](../16-train-from-scratch/02-collect-a-corpus.md)
 <!-- /nav -->
 
 # حدد هدف نموذجك
@@ -127,5 +127,5 @@ $12 \times 8 \times 512^2 = 25.2$ مليون، و$16000 \times 512 = 8.2$ ملي
 3. Muennighoff et al. (2023)، [Scaling Data-Constrained Language Models](https://arxiv.org/abs/2305.16264)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/16-train-from-scratch/01-define-the-goal.md) · [السابق: RNN وLSTM](../09-nlp/07-rnn-and-lstm.md) · [التالي: اجمع بياناتك](../16-train-from-scratch/02-collect-a-corpus.md)
+[الفهرس](README.md) · [English](../../en/16-train-from-scratch/01-define-the-goal.md) · [السابق: الانتباه الفعال](../10-transformers/08-efficient-attention.md) · [التالي: اجمع بياناتك](../16-train-from-scratch/02-collect-a-corpus.md)
 <!-- /nav -->

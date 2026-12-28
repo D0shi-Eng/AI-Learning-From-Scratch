@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/09-nlp/07-rnn-and-lstm.md) · [السابق: نماذج N-gram](../09-nlp/06-ngram-models.md) · [التالي: حدد هدف نموذجك](../16-train-from-scratch/01-define-the-goal.md)
+[الفهرس](README.md) · [English](../../en/09-nlp/07-rnn-and-lstm.md) · [السابق: نماذج N-gram](../09-nlp/06-ngram-models.md) · [التالي: لماذا احتجنا إلى الانتباه؟](../10-transformers/01-why-attention.md)
 <!-- /nav -->
 
 # RNN وLSTM
@@ -147,5 +147,5 @@ $0.9^{30} = 0.042$، أي نحو 4%.
 3. Bengio, Simard & Frasconi (1994)، [Learning long-term dependencies with gradient descent is difficult](https://doi.org/10.1109/72.279181)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/09-nlp/07-rnn-and-lstm.md) · [السابق: نماذج N-gram](../09-nlp/06-ngram-models.md) · [التالي: حدد هدف نموذجك](../16-train-from-scratch/01-define-the-goal.md)
+[الفهرس](README.md) · [English](../../en/09-nlp/07-rnn-and-lstm.md) · [السابق: نماذج N-gram](../09-nlp/06-ngram-models.md) · [التالي: لماذا احتجنا إلى الانتباه؟](../10-transformers/01-why-attention.md)
 <!-- /nav -->
