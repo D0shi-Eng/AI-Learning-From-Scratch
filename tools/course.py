@@ -5,6 +5,8 @@ check  تتأكد من تطابق اللغتين والأقسام والرواب
 run    تشغّل كل كود داخل الدروس وتقارن مخرجاته بالمكتوب
 record تكتب المخرجات الفعلية في الدروس المطابقة للتصفية
 site   تبني الموقع بلغتيه في site/
+
+القاموس وفهرس المراجع يُولَّدان من الدروس عبر appendix.py (المصطلحات المختارة في data/glossary.psv).
 """
 import json
 import os
@@ -17,11 +19,17 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+try:
+    from tools import appendix  # عند الاستيراد من الاختبارات
+except ImportError:
+    import appendix  # عند التشغيل المباشر: python tools/course.py
+
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 REPO = "https://github.com/D0shi-Eng/AI-Learning-From-Scratch"
 BASE = os.environ.get("SITE_BASE", "")  # مثل /AI-Learning-From-Scratch عند النشر على GitHub Pages
 MIN_WORDS = 800
+GLOSSARY = ROOT / "data" / "glossary.psv"
 LANGS = ("ar", "en")
 Module = namedtuple("Module", "number folder title part lessons")
 Lesson = namedtuple("Lesson", "file title needs")
@@ -105,7 +113,9 @@ def outputs(modules):
 
         page = [f"# {t['contents']}", f"[{t['other']}](../{other}/README.md)",
                 t["progress"].format(done=len(ready), total=total),
-                f"**[{t['tour']}](quick-tour/README.md)**: {t['tour_text']}"]
+                f"**[{t['tour']}](quick-tour/README.md)**: {t['tour_text']}",
+                " · ".join(f"**[{appendix.TEXT[lang][key]}]({page})**"
+                           for key, page in (("glossary", appendix.GLOSSARY), ("references", appendix.REFERENCES)))]
         for part, names in PARTS.items():
             rows = [f"| {t['module']} | {t['ready']} |", "|---|---|"]
             for m in (m for m in modules if m.part == part):
@@ -121,6 +131,7 @@ def outputs(modules):
                     f"<!-- nav -->\n{head}\n<!-- /nav -->\n\n# {m.number}. {m.title[lang]}\n\n" + "\n".join(lessons) + "\n")
             page += [f"## {names[lang]}", "\n".join(rows)]
         result[DOCS / lang / "README.md"] = "\n\n".join(page) + "\n"
+    result.update(appendix.pages(modules, DOCS, GLOSSARY)[0])
     return result
 
 
@@ -145,7 +156,7 @@ def shape(text):
 
 
 def check(modules):
-    problems = []
+    problems = appendix.pages(modules, DOCS, GLOSSARY)[1]
     for path, content in outputs(modules).items():
         if not path.exists() or path.read_text(encoding="utf-8") != content:
             problems.append(f"{path.relative_to(ROOT)}: generated content is stale, run build")
@@ -256,7 +267,8 @@ def site(modules):
                 text = re.sub(rf"\]\({re.escape(up)}{other}/([^)]*?)(?:README)?(?:\.md)?\)", rf"]({BASE}/{other}/\1)", text)
             text = re.sub(rf"\]\({re.escape(up)}\.\./([^)]+)\)", rf"]({REPO}/blob/develop/\1)", text)
             page.write_text(text.replace("<details>", '<details markdown="1">'), encoding="utf-8")
-        nav = [{t["contents"]: "README.md"}, {t["tour"]: "quick-tour/README.md"}]
+        nav = [{t["contents"]: "README.md"}, {t["tour"]: "quick-tour/README.md"},
+               {appendix.TEXT[lang]["glossary"]: appendix.GLOSSARY}, {appendix.TEXT[lang]["references"]: appendix.REFERENCES}]
         for part, names in PARTS.items():
             nav.append({names[lang]: [
                 {f"{m.number}. {m.title[lang]}": [f"{m.folder}/README.md"] + [
