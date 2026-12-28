@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/22-agents/07-evaluating-agents.md) · [السابق: الأنظمة متعددة الوكلاء](../22-agents/06-multi-agent.md)
+[الفهرس](README.md) · [English](../../en/22-agents/07-evaluating-agents.md) · [السابق: الأنظمة متعددة الوكلاء](../22-agents/06-multi-agent.md) · [التالي: انشر نموذجك كـAPI](../23-mlops/01-serve-an-api.md)
 <!-- /nav -->
 
 # تقييم الوكلاء
@@ -146,5 +146,5 @@ $1 - \binom{3}{2}/\binom{5}{2} = 1 - 3/10 = 0.7$.
 3. Jimenez et al. (2023)، [SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://arxiv.org/abs/2310.06770)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/22-agents/07-evaluating-agents.md) · [السابق: الأنظمة متعددة الوكلاء](../22-agents/06-multi-agent.md)
+[الفهرس](README.md) · [English](../../en/22-agents/07-evaluating-agents.md) · [السابق: الأنظمة متعددة الوكلاء](../22-agents/06-multi-agent.md) · [التالي: انشر نموذجك كـAPI](../23-mlops/01-serve-an-api.md)
 <!-- /nav -->

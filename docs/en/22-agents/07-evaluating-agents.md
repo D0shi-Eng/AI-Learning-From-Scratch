@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/22-agents/07-evaluating-agents.md) · [Previous: Multi-agent systems](../22-agents/06-multi-agent.md)
+[Contents](README.md) · [العربية](../../ar/22-agents/07-evaluating-agents.md) · [Previous: Multi-agent systems](../22-agents/06-multi-agent.md) · [Next: Serve your model as an API](../23-mlops/01-serve-an-api.md)
 <!-- /nav -->
 
 # Evaluating agents
@@ -146,5 +146,5 @@ Because task difficulty varies a lot, so two different sets may show a differenc
 3. Jimenez et al. (2023), [SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://arxiv.org/abs/2310.06770)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/22-agents/07-evaluating-agents.md) · [Previous: Multi-agent systems](../22-agents/06-multi-agent.md)
+[Contents](README.md) · [العربية](../../ar/22-agents/07-evaluating-agents.md) · [Previous: Multi-agent systems](../22-agents/06-multi-agent.md) · [Next: Serve your model as an API](../23-mlops/01-serve-an-api.md)
 <!-- /nav -->
