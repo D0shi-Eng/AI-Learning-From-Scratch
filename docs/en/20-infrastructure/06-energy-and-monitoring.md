@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/20-infrastructure/06-energy-and-monitoring.md) · [Previous: Distributed training](../20-infrastructure/05-distributed-training.md)
+[Contents](README.md) · [العربية](../../ar/20-infrastructure/06-energy-and-monitoring.md) · [Previous: Distributed training](../20-infrastructure/05-distributed-training.md) · [Next: How to write a good prompt](../21-prompting-and-rag/01-prompt-basics.md)
 <!-- /nav -->
 
 # Energy and monitoring
@@ -179,5 +179,5 @@ Because idle power is used even without training, and the difference is what tra
 4. NVIDIA, [nvidia-smi documentation](https://docs.nvidia.com/deploy/nvidia-smi/index.html)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/20-infrastructure/06-energy-and-monitoring.md) · [Previous: Distributed training](../20-infrastructure/05-distributed-training.md)
+[Contents](README.md) · [العربية](../../ar/20-infrastructure/06-energy-and-monitoring.md) · [Previous: Distributed training](../20-infrastructure/05-distributed-training.md) · [Next: How to write a good prompt](../21-prompting-and-rag/01-prompt-basics.md)
 <!-- /nav -->

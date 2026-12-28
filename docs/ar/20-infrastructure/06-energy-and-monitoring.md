@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/20-infrastructure/06-energy-and-monitoring.md) · [السابق: التدريب الموزع](../20-infrastructure/05-distributed-training.md)
+[الفهرس](README.md) · [English](../../en/20-infrastructure/06-energy-and-monitoring.md) · [السابق: التدريب الموزع](../20-infrastructure/05-distributed-training.md) · [التالي: كيف تكتب Prompt جيدًا؟](../21-prompting-and-rag/01-prompt-basics.md)
 <!-- /nav -->
 
 # الطاقة والمراقبة
@@ -179,5 +179,5 @@ $0.3 \times 24 = 7.2$ كيلوواط ساعة.
 4. NVIDIA، [nvidia-smi documentation](https://docs.nvidia.com/deploy/nvidia-smi/index.html)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/20-infrastructure/06-energy-and-monitoring.md) · [السابق: التدريب الموزع](../20-infrastructure/05-distributed-training.md)
+[الفهرس](README.md) · [English](../../en/20-infrastructure/06-energy-and-monitoring.md) · [السابق: التدريب الموزع](../20-infrastructure/05-distributed-training.md) · [التالي: كيف تكتب Prompt جيدًا؟](../21-prompting-and-rag/01-prompt-basics.md)
 <!-- /nav -->
