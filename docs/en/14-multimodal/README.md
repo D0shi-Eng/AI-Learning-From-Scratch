@@ -6,7 +6,7 @@
 
 | Lesson | You need | Status |
 |---|---|---|
-| 1. Why combine modalities? | 🟢 Any computer | 🚧 In progress |
-| 2. CLIP: linking images and text | 🟡 Colab | 🚧 In progress |
-| 3. Vision-language models | 🔴 GPU | 🚧 In progress |
-| 4. Build a tiny multimodal model | 🟢 Any computer | 🚧 In progress |
+| 1. [Why combine modalities?](01-why-multimodal.md) | 🟢 Any computer | ✅ Ready |
+| 2. [CLIP: linking images and text](02-clip.md) | 🟡 Colab | ✅ Ready |
+| 3. [Vision-language models](03-vision-language-models.md) | 🔴 GPU | ✅ Ready |
+| 4. [Build a tiny multimodal model](04-build-tiny-multimodal.md) | 🟢 Any computer | ✅ Ready |

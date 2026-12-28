@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/13-audio/05-audio-classification.md) · [Previous: Text to speech](../13-audio/04-text-to-speech.md) · [Next: Define your model's goal](../16-train-from-scratch/01-define-the-goal.md)
+[Contents](README.md) · [العربية](../../ar/13-audio/05-audio-classification.md) · [Previous: Text to speech](../13-audio/04-text-to-speech.md) · [Next: Why combine modalities?](../14-multimodal/01-why-multimodal.md)
 <!-- /nav -->
 
 # Audio classification
@@ -182,5 +182,5 @@ Slightly changing speed or pitch, and SpecAugment, which hides bands of time and
 3. Piczak (2015), [ESC: Dataset for Environmental Sound Classification](https://doi.org/10.1145/2733373.2806390)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/13-audio/05-audio-classification.md) · [Previous: Text to speech](../13-audio/04-text-to-speech.md) · [Next: Define your model's goal](../16-train-from-scratch/01-define-the-goal.md)
+[Contents](README.md) · [العربية](../../ar/13-audio/05-audio-classification.md) · [Previous: Text to speech](../13-audio/04-text-to-speech.md) · [Next: Why combine modalities?](../14-multimodal/01-why-multimodal.md)
 <!-- /nav -->

@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/13-audio/05-audio-classification.md) · [السابق: تحويل النص إلى كلام](../13-audio/04-text-to-speech.md) · [التالي: حدد هدف نموذجك](../16-train-from-scratch/01-define-the-goal.md)
+[الفهرس](README.md) · [English](../../en/13-audio/05-audio-classification.md) · [السابق: تحويل النص إلى كلام](../13-audio/04-text-to-speech.md) · [التالي: لماذا نجمع الوسائط؟](../14-multimodal/01-why-multimodal.md)
 <!-- /nav -->
 
 # تصنيف الأصوات
@@ -182,5 +182,5 @@ $2 / 10^{20/20} = 2 / 10 = 0.2$.
 3. Piczak (2015)، [ESC: Dataset for Environmental Sound Classification](https://doi.org/10.1145/2733373.2806390)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/13-audio/05-audio-classification.md) · [السابق: تحويل النص إلى كلام](../13-audio/04-text-to-speech.md) · [التالي: حدد هدف نموذجك](../16-train-from-scratch/01-define-the-goal.md)
+[الفهرس](README.md) · [English](../../en/13-audio/05-audio-classification.md) · [السابق: تحويل النص إلى كلام](../13-audio/04-text-to-speech.md) · [التالي: لماذا نجمع الوسائط؟](../14-multimodal/01-why-multimodal.md)
 <!-- /nav -->

@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/16-train-from-scratch/01-define-the-goal.md) · [Previous: Audio classification](../13-audio/05-audio-classification.md) · [Next: Collect a corpus](../16-train-from-scratch/02-collect-a-corpus.md)
+[Contents](README.md) · [العربية](../../ar/16-train-from-scratch/01-define-the-goal.md) · [Previous: Build a tiny multimodal model](../14-multimodal/04-build-tiny-multimodal.md) · [Next: Collect a corpus](../16-train-from-scratch/02-collect-a-corpus.md)
 <!-- /nav -->
 
 # Define your model's goal
@@ -127,5 +127,5 @@ By the rule, about 2.5 million parameters. If you repeat the data four times (20
 3. Muennighoff et al. (2023), [Scaling Data-Constrained Language Models](https://arxiv.org/abs/2305.16264)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/16-train-from-scratch/01-define-the-goal.md) · [Previous: Audio classification](../13-audio/05-audio-classification.md) · [Next: Collect a corpus](../16-train-from-scratch/02-collect-a-corpus.md)
+[Contents](README.md) · [العربية](../../ar/16-train-from-scratch/01-define-the-goal.md) · [Previous: Build a tiny multimodal model](../14-multimodal/04-build-tiny-multimodal.md) · [Next: Collect a corpus](../16-train-from-scratch/02-collect-a-corpus.md)
 <!-- /nav -->
