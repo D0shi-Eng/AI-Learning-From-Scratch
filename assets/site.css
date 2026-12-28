@@ -1,3 +1,86 @@
+/* هوية الموقع مأخوذة من صورة الغلاف: حبر داكن، وورق بارد، وأوزان كهرمانية «تدرّبت» */
+:root {
+  --ink: #0f1f26; --ink-2: #16303a; --paper: #f4f7f6; --teal: #1f6f7a; --amber: #f0a73a;
+  --cell: #24414b; --cell-dim: #1b333c;
+}
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--ink); --md-primary-fg-color--light: var(--ink-2); --md-primary-fg-color--dark: #0a161b;
+  --md-primary-bg-color: #eef3f3; --md-primary-bg-color--light: #b9c9cc;
+  --md-accent-fg-color: var(--teal); --md-accent-fg-color--transparent: #1f6f7a1a;
+  --md-default-bg-color: var(--paper); --md-default-fg-color: #14252c;
+  --md-typeset-color: #14252c; --md-typeset-a-color: var(--teal);
+  --md-typeset-table-color: #14252c1f;
+  --grid-line: #0f1f260a;
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: var(--ink); --md-primary-fg-color--light: var(--ink-2); --md-primary-fg-color--dark: #0a161b;
+  --md-primary-bg-color: #eef3f3; --md-primary-bg-color--light: #9fb3b7;
+  --md-accent-fg-color: var(--amber); --md-accent-fg-color--transparent: #f0a73a1f;
+  --md-default-bg-color: var(--ink); --md-default-bg-color--light: #0f1f26b3;
+  --md-default-fg-color: #dbe5e7; --md-default-fg-color--light: #a9bcc0;
+  --md-typeset-color: #dbe5e7; --md-typeset-a-color: #f2b85a;
+  --md-typeset-table-color: #dbe5e71f;
+  --grid-line: #ffffff08;
+}
+
+/* الخلفية: ورق مربعات خافت، كمصفوفة أوزان لم تُدرَّب بعد */
+body {
+  background-color: var(--md-default-bg-color);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* الرأس بحبر الغلاف، وتحته العلامة المميزة: شريط خلايا بعضها كهرماني كالأوزان بعد التدريب */
+.md-header { background-color: var(--ink); color: #eef3f3; box-shadow: none; backdrop-filter: none; }
+.md-header::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: -6px; height: 6px; pointer-events: none;
+  background: repeating-linear-gradient(90deg,
+    var(--cell) 0 10px, transparent 10px 12px, var(--cell-dim) 12px 22px, transparent 22px 24px,
+    var(--amber) 24px 34px, transparent 34px 36px, var(--cell) 36px 46px, transparent 46px 48px,
+    var(--amber) 48px 58px, transparent 58px 60px, var(--cell-dim) 60px 70px, transparent 70px 72px,
+    var(--cell) 72px 82px, transparent 82px 84px, var(--cell-dim) 84px 94px, transparent 94px 96px),
+    var(--ink);
+}
+.md-tabs { margin-top: 6px; }
+
+/* العناوين: وزن واضح؛ تباعد الحروف للاتينية فقط لأنه يكسر اتصال الحروف العربية */
+.md-typeset h1 { font-weight: 700; color: var(--md-typeset-color); }
+.md-typeset h2 { font-weight: 500; padding-bottom: .3em; border-bottom: 1px solid var(--md-typeset-table-color); }
+[dir="ltr"] .md-typeset h1 { letter-spacing: -.02em; }
+
+/* الكود بحبر الغلاف في الوضعين، والكود داخل السطر يبقى فاتحًا كي لا يثقل الفقرة */
+.md-typeset {
+  --md-code-bg-color: var(--ink); --md-code-bg-color--light: var(--ink-2); --md-code-bg-color--lighter: var(--cell);
+  --md-code-fg-color: #dbe5e7;
+  --md-code-hl-keyword-color: #f2b85a; --md-code-hl-string-color: #a8d5a0; --md-code-hl-number-color: #7fc9d6;
+  --md-code-hl-constant-color: #7fc9d6; --md-code-hl-comment-color: #7f969c; --md-code-hl-function-color: #e8eef0;
+  --md-code-hl-name-color: #dbe5e7; --md-code-hl-variable-color: #dbe5e7; --md-code-hl-special-color: #f2b85a;
+  --md-code-hl-operator-color: #a9bcc0; --md-code-hl-punctuation-color: #a9bcc0; --md-code-hl-generic-color: #a9bcc0;
+}
+.md-typeset pre > code { border-radius: 6px; }
+.md-typeset .md-code__button { color: #7f969c; }
+.md-typeset .md-code__button:hover { color: var(--amber); }
+[data-md-color-scheme="default"] .md-typeset :not(pre) > code { background: #e2eaea; color: #14252c; }
+/* في الوضع الداكن الصفحة نفسها حبر، فيُفصل الكود بلون أعمق وحافة */
+[data-md-color-scheme="slate"] .md-typeset { --md-code-bg-color: #0a171c; }
+[data-md-color-scheme="slate"] .md-typeset pre > code { box-shadow: inset 0 0 0 1px var(--cell-dim); }
+[data-md-color-scheme="slate"] .md-typeset :not(pre) > code { background: var(--ink-2); color: #dbe5e7; }
+
+/* الحلول المطوية: حافة كهرمانية في جهة بداية القراءة */
+.md-typeset details { border: 0; border-inline-start: 4px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 7%, transparent); box-shadow: none; }
+.md-typeset details > summary { background: transparent; font-weight: 500; }
+.md-typeset details > summary::before { background-color: var(--amber); }
+
+/* الجداول والرسوم بألوان الهوية نفسها */
+.md-typeset table:not([class]) th { background: color-mix(in srgb, var(--teal) 14%, transparent); }
+.md-typeset {
+  --md-mermaid-node-bg-color: color-mix(in srgb, var(--teal) 14%, var(--md-default-bg-color));
+  --md-mermaid-node-fg-color: var(--md-typeset-color); --md-mermaid-edge-color: var(--md-default-fg-color--light);
+  --md-mermaid-label-bg-color: var(--md-default-bg-color); --md-mermaid-label-fg-color: var(--md-typeset-color);
+}
+
 /* الكود والمعادلات تبقى من اليسار إلى اليمين داخل الصفحات العربية */
 [dir="rtl"] pre, [dir="rtl"] code, [dir="rtl"] .arithmatex, [dir="rtl"] .katex { direction: ltr; unicode-bidi: isolate; }
 [dir="rtl"] pre { text-align: left; }
