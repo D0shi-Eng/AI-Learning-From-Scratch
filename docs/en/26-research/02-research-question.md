@@ -88,7 +88,7 @@ large          1000M parameters,  20.0B tokens: about   1111.1 GPU hours
 ready to run: True | fields: change, hold fixed, metric, comparison, falsified if
 ```
 
-The hand calculation matches the simulation: 500 examples per method detect the improvement from 80% to 82% in only about 12% of cases, so the experiment usually says "no difference" although there is one. Nearly 6,000 examples reach about 80%. And in compute: the small model trains in minutes, the medium in hours, and the large needs thousands of hours, i.e. beyond one machine. And before any run, the question is written with all its fields, including the result that would prove it wrong.
+The hand calculation matches the simulation: 500 examples per method detect the improvement from 80% to 82% in only about 12% of cases, so the experiment usually says "no difference" although there is one. Nearly 6,000 examples reach about 80%. And in compute: the small model trains in minutes, the medium in hours, and the large needs about a thousand hours, i.e. beyond one machine. And before any run, the question is written with all its fields, including the result that would prove it wrong.
 
 ## Common mistakes
 

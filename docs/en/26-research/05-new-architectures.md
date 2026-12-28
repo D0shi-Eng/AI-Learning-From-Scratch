@@ -120,7 +120,7 @@ FirstTokenMatch generalises: test above 0.95: True
 Dense has 91 times the parameters of FirstTokenMatch
 ```
 
-The hand calculation matches: 548 parameters against 50,082, about 91 times. And the results tell the whole story: the fully connected network memorised nearly all training examples, but on the test it is at chance level: it learned the examples, not the rule. The convolutional one is the same: its local windows do not see the first position and a distant position together. The small module, designed for the task's structure, generalised almost perfectly, with about a hundred times fewer parameters, and in the same steps. Success did not come from size, but from matching the assumption to the problem. And this is exactly the story that made attention the foundation of transformers.
+The hand calculation matches: 548 parameters against 50,082, about 91 times. And the results tell the whole story: the fully connected network memorised nearly all training examples, but on the test it is at chance level: it learned the examples, not the rule. The convolutional one is the same: its local windows do not see the first position and a distant position together. The small module, designed for the task's structure, generalised almost perfectly, with about 91 times fewer parameters, and in the same steps. Success did not come from size, but from matching the assumption to the problem. And this is exactly the story that made attention the foundation of transformers.
 
 ## Common mistakes
 

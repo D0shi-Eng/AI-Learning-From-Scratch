@@ -40,7 +40,7 @@ flowchart LR
     D --> E
 ```
 
-| 27 | 200 × 2 | 600 | 200 | 309 | 484 | 12 |
+| 27 | 200 × 2 | 600 | 200 | 309 | 509 | 12 |
 |---|---|---|---|---|---|---|
 | وحدة · modules | درس بكل لغة · lessons per language | تمرين محلول · solved exercises | رسم · diagrams | [مصطلح](docs/ar/glossary.md) · [terms](docs/en/glossary.md) | [مرجع](docs/ar/references.md) · [references](docs/en/references.md) | [مشروع تخرج](docs/ar/projects.md) · [capstones](docs/en/projects.md) |
 
@@ -52,16 +52,31 @@ Every lesson: the problem, an everyday example, a diagram, the explanation, a ha
 
 **1. اقرأ على GitHub مباشرة · Read on GitHub.** افتح [الفهرس العربي](docs/ar/README.md) أو [the English contents](docs/en/README.md). كل درس يربط بنسخته في اللغة الأخرى.
 
-**2. شغّل الدروس على جهازك · Run the lessons on your computer.**
+**2. شغّل الدروس على جهازك · Run the lessons on your computer.** ([درس التثبيت](docs/ar/00-start-here/02-install-python.md) · [install lesson](docs/en/00-start-here/02-install-python.md))
+
+Windows (PowerShell):
+
+```powershell
+git clone https://github.com/D0shi-Eng/AI-Learning-From-Scratch.git
+cd AI-Learning-From-Scratch
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python tools/course.py run 05-machine-learning
+```
+
+macOS / Linux:
 
 ```bash
 git clone https://github.com/D0shi-Eng/AI-Learning-From-Scratch.git
 cd AI-Learning-From-Scratch
-python -m venv .venv
-source .venv/Scripts/activate   # Windows (Git Bash); macOS/Linux: source .venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-python tools/course.py run 05-machine-learning   # يشغّل كود وحدة ويقارنه بالمكتوب · runs a module's code and compares it with the page
+python tools/course.py run 05-machine-learning
 ```
+
+الأمر الأخير يشغّل كود وحدة كاملة ويقارنه بالمكتوب في الدروس. / The last command runs a module's code and compares it with the pages.
 
 **3. ابنِ الموقع بالبحث والوضع الليلي · Build the website with search and dark mode.** `python tools/course.py site` ثم `python -m http.server -d site` وافتح http://localhost:8000.
 

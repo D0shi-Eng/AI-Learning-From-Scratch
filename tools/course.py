@@ -92,8 +92,9 @@ def written(modules, lang):
     return [(m, l) for m in modules for l in m.lessons if (DOCS / lang / m.folder / l.file).exists()]
 
 
-def outputs(modules):
-    """يعيد {المسار: المحتوى} لكل ما هو مولَّد، دون كتابته، ليستخدمه build وcheck معًا."""
+def outputs(modules, problems=None):
+    """يعيد {المسار: المحتوى} لكل ما هو مولَّد، دون كتابته، ليستخدمه build وcheck معًا.
+    مشكلات الملاحق تُضاف إلى problems إن أُعطيت."""
     result = {}
     total = sum(len(m.lessons) for m in modules)
     for lang in LANGS:
@@ -131,7 +132,10 @@ def outputs(modules):
                     f"<!-- nav -->\n{head}\n<!-- /nav -->\n\n# {m.number}. {m.title[lang]}\n\n" + "\n".join(lessons) + "\n")
             page += [f"## {names[lang]}", "\n".join(rows)]
         result[DOCS / lang / "README.md"] = "\n\n".join(page) + "\n"
-    result.update(appendix.pages(modules, DOCS, GLOSSARY)[0])
+    pages, found = appendix.pages(modules, DOCS, GLOSSARY)
+    result.update(pages)
+    if problems is not None:
+        problems += found
     return result
 
 
@@ -156,8 +160,8 @@ def shape(text):
 
 
 def check(modules):
-    problems = appendix.pages(modules, DOCS, GLOSSARY)[1]
-    for path, content in outputs(modules).items():
+    problems = []
+    for path, content in outputs(modules, problems).items():
         if not path.exists() or path.read_text(encoding="utf-8") != content:
             problems.append(f"{path.relative_to(ROOT)}: generated content is stale, run build")
     known = {(m.folder, l.file) for m in modules for l in m.lessons}

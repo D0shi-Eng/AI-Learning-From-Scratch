@@ -1,3 +1,5 @@
+[Contents](README.md) · [العربية](../ar/projects.md)
+
 # Capstone projects
 
 Twelve projects that join several modules into one working result. Each one names the lessons and lab code to start from, and a measurable finish line, so you know when you are done. There are no ready solutions: the lessons give you every piece, and the project is putting them together.

@@ -38,7 +38,7 @@ flowchart LR
 
 ## Work it out by hand
 
-A paper: the baseline 91.2%, and the new method 92.0%, on 1,000 test examples. The difference is 8 examples. If the two methods mostly err on different examples, the standard error of the difference is about $\sqrt{2} \times 0.0087 \approx 0.012$, i.e. 1.2 points. The 0.8 difference is less than one standard deviation: no evidence of improvement. But if the new method fixes 10 examples and breaks only 2, the rest being identical, the paired comparison may make it significant. So we ask: did they publish the per-example predictions?
+A paper: the baseline 91.2%, and the new method 92.0%, on 1,000 test examples. The difference is 8 examples. If the two methods mostly err on different examples, the standard error of the difference is about $\sqrt{2} \times 0.0086 \approx 0.012$, i.e. 1.2 points. The 0.8 difference is less than one standard deviation: no evidence of improvement. But if the new method fixes 10 examples and breaks only 2, the rest being identical, the paired comparison may make it significant. So we ask: did they publish the per-example predictions?
 
 ## Try it in code
 
