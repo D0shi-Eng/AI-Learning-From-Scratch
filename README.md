@@ -50,7 +50,7 @@ Every lesson: the problem, an everyday example, a diagram, the explanation, a ha
 
 ## طريقة الاستخدام · How to use
 
-**1. اقرأ على GitHub مباشرة · Read on GitHub.** افتح [الفهرس العربي](docs/ar/README.md) أو [the English contents](docs/en/README.md). كل درس يربط بنسخته في اللغة الأخرى.
+**1. اقرأ في الموقع · Read on the website:** https://d0shi-eng.github.io/AI-Learning-From-Scratch/ (بحث، ووضع ليلي، واتجاه RTL · search, dark mode, right-to-left Arabic). أو اقرأ على GitHub مباشرة · or read on GitHub: افتح [الفهرس العربي](docs/ar/README.md) أو [the English contents](docs/en/README.md). كل درس يربط بنسخته في اللغة الأخرى.
 
 **2. شغّل الدروس على جهازك · Run the lessons on your computer.** ([درس التثبيت](docs/ar/00-start-here/02-install-python.md) · [install lesson](docs/en/00-start-here/02-install-python.md))
 
