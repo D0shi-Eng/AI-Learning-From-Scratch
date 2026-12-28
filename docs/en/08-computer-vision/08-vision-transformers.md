@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/08-computer-vision/08-vision-transformers.md) · [Previous: Image segmentation](../08-computer-vision/07-segmentation.md) · [Next: Define your model's goal](../16-train-from-scratch/01-define-the-goal.md)
+[Contents](README.md) · [العربية](../../ar/08-computer-vision/08-vision-transformers.md) · [Previous: Image segmentation](../08-computer-vision/07-segmentation.md) · [Next: Text as data](../09-nlp/01-text-as-data.md)
 <!-- /nav -->
 
 # Vision Transformers
@@ -163,5 +163,5 @@ Because it does not assume that neighbours matter or that patterns repeat everyw
 3. Liu et al. (2022), [A ConvNet for the 2020s](https://arxiv.org/abs/2201.03545)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/08-computer-vision/08-vision-transformers.md) · [Previous: Image segmentation](../08-computer-vision/07-segmentation.md) · [Next: Define your model's goal](../16-train-from-scratch/01-define-the-goal.md)
+[Contents](README.md) · [العربية](../../ar/08-computer-vision/08-vision-transformers.md) · [Previous: Image segmentation](../08-computer-vision/07-segmentation.md) · [Next: Text as data](../09-nlp/01-text-as-data.md)
 <!-- /nav -->

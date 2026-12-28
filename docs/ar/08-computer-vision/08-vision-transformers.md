@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/08-computer-vision/08-vision-transformers.md) · [السابق: تجزئة الصور](../08-computer-vision/07-segmentation.md) · [التالي: حدد هدف نموذجك](../16-train-from-scratch/01-define-the-goal.md)
+[الفهرس](README.md) · [English](../../en/08-computer-vision/08-vision-transformers.md) · [السابق: تجزئة الصور](../08-computer-vision/07-segmentation.md) · [التالي: النص كبيانات](../09-nlp/01-text-as-data.md)
 <!-- /nav -->
 
 # Vision Transformer
@@ -163,5 +163,5 @@ $(384/16)^2 = 24^2 = 576$ رمزًا.
 3. Liu et al. (2022)، [A ConvNet for the 2020s](https://arxiv.org/abs/2201.03545)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/08-computer-vision/08-vision-transformers.md) · [السابق: تجزئة الصور](../08-computer-vision/07-segmentation.md) · [التالي: حدد هدف نموذجك](../16-train-from-scratch/01-define-the-goal.md)
+[الفهرس](README.md) · [English](../../en/08-computer-vision/08-vision-transformers.md) · [السابق: تجزئة الصور](../08-computer-vision/07-segmentation.md) · [التالي: النص كبيانات](../09-nlp/01-text-as-data.md)
 <!-- /nav -->
