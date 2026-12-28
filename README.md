@@ -1,99 +1,134 @@
+<div align="center">
+
 ![AI Learning From Scratch: 144 model weights before and after training](assets/cover.png)
+
+<a href="README.md"><img src="assets/readme/en-on.svg" alt="English" height="48"></a>&nbsp;<a href="README.ar.md"><img src="assets/readme/ar-off.svg" alt="العربية" height="48"></a>&nbsp;<a href="https://d0shi-eng.github.io/AI-Learning-From-Scratch/en/"><img src="assets/readme/site-en.svg" alt="Open the website" height="48"></a>
 
 # AI Learning From Scratch
 
-**[🇸🇦 ابدأ بالعربية](docs/ar/README.md)　·　[🇬🇧 Start in English](docs/en/README.md)**
+**From your first line of Python to a model you trained yourself.**
 
 [![Course checks](https://github.com/D0shi-Eng/AI-Learning-From-Scratch/actions/workflows/check.yml/badge.svg)](https://github.com/D0shi-Eng/AI-Learning-From-Scratch/actions/workflows/check.yml)
 
-الشبكتان في الصورة هما نموذج لغوي حقيقي من 144 وزنًا في هذا المستودع. على اليسار أوزان عشوائية، وعلى اليمين الأوزان نفسها بعد 30 دورة: تعلّم النموذج أن الاسم يتبعه فعل، والفعل يتبعه مفعول. تستطيع تدريبه الآن على جهازك في ثوانٍ.
+</div>
 
-The two grids are a real 144-weight language model from this repository. On the left its weights are random. On the right are the same weights after 30 epochs: it has learned that a name is followed by a verb, and a verb by an object. You can train it on your own computer in seconds.
+A free, open course and reference for beginners. It explains artificial intelligence field by field, in plain language, with code you can run. Every lesson exists in English and Arabic.
+
+## What is inside
+
+| Content | Count |
+|---|---|
+| Modules, from the first steps to research | 27 |
+| [Lessons](docs/en/README.md), each in both languages | 200 |
+| Exercises with solutions | 600 |
+| Diagrams | 200 |
+| [Glossary](docs/en/glossary.md) terms | 309 |
+| [References](docs/en/references.md), each one checked | 509 |
+| [Capstone projects](docs/en/projects.md) with a measurable finish line | 12 |
+
+Every lesson follows the same path: the problem, an everyday example, a diagram, the explanation, a hand calculation, working code, common mistakes, three solved exercises, and references.
+
+## Where to start
+
+| You are | Start here |
+|---|---|
+| Curious, with no coding | [Quick tour](docs/en/quick-tour/README.md) |
+| New to programming | [Start here](docs/en/00-start-here/README.md) |
+| A developer | [Prompting and RAG](docs/en/21-prompting-and-rag/README.md) |
+| Training your own model | [Train from scratch](docs/en/16-train-from-scratch/README.md) |
+| A researcher | [Research](docs/en/26-research/README.md) |
+
+```mermaid
+flowchart LR
+    A["A. From zero"] --> B["B. Foundations"]
+    B --> C["C. Fields of AI"]
+    B --> D["D. Train your model"]
+    C --> E["E. Build and research"]
+    D --> E
+```
+
+## How to use it
+
+### 1. Read
+
+Open [the website](https://d0shi-eng.github.io/AI-Learning-From-Scratch/en/) for search and dark mode, or read [the course contents](docs/en/README.md) here on GitHub.
+
+### 2. Train your first model in seconds
+
+You need Python 3.12 or later. No packages, no GPU.
 
 ```bash
 git clone https://github.com/D0shi-Eng/AI-Learning-From-Scratch.git
 cd AI-Learning-From-Scratch
-python labs/train.py data/ar --out runs/ar.json
-python labs/generate.py runs/ar.json
+python labs/train.py data/en --out runs/en.json
+python labs/generate.py runs/en.json
 ```
 
-Python 3.12+ · CPU · no packages needed / دون تثبيت أي مكتبة
+This is the 144-weight language model in the cover image. Its weights start random. After 30 epochs it has learned that a name is followed by a verb, and a verb by an object.
 
-## من أين أبدأ؟ · Where do I start?
+### 3. Run the lessons
 
-| أنت · You are | ابدأ من هنا · Start here |
-|---|---|
-| 🟢 فضولي بلا برمجة · Curious, no coding | [الجولة السريعة](docs/ar/quick-tour/README.md) · [Quick tour](docs/en/quick-tour/README.md) |
-| 🔵 مبتدئ في البرمجة · New to programming | [ابدأ هنا](docs/ar/00-start-here/README.md) · [Start here](docs/en/00-start-here/README.md) |
-| 🟡 مطور · Developer | [Prompting وRAG](docs/ar/21-prompting-and-rag/README.md) · [Prompting and RAG](docs/en/21-prompting-and-rag/README.md) |
-| 🟠 تريد تدريب نموذجك · Training your own model | [درّب من الصفر](docs/ar/16-train-from-scratch/README.md) · [Train from scratch](docs/en/16-train-from-scratch/README.md) |
-| 🔴 باحث · Researcher | [البحث العلمي](docs/ar/26-research/README.md) · [Research](docs/en/26-research/README.md) |
-
-## خريطة التعلم · Learning map
-
-```mermaid
-flowchart LR
-    A["أ · من الصفر<br/>A · From zero"] --> B["ب · الأساس<br/>B · Foundations"]
-    B --> C["ج · المجالات<br/>C · Fields of AI"]
-    B --> D["د · درّب نموذجك<br/>D · Train your model"]
-    C --> E["هـ · البناء والبحث<br/>E · Build and research"]
-    D --> E
-```
-
-| 27 | 200 × 2 | 600 | 200 | 309 | 509 | 12 |
-|---|---|---|---|---|---|---|
-| وحدة · modules | درس بكل لغة · lessons per language | تمرين محلول · solved exercises | رسم · diagrams | [مصطلح](docs/ar/glossary.md) · [terms](docs/en/glossary.md) | [مرجع](docs/ar/references.md) · [references](docs/en/references.md) | [مشروع تخرج](docs/ar/projects.md) · [capstones](docs/en/projects.md) |
-
-كل درس: المشكلة، ومثال من الحياة، ورسم، وشرح، وحساب يدوي، وكود يعمل، وأخطاء شائعة، وثلاثة تمارين بحلولها، ومراجع.
-
-Every lesson: the problem, an everyday example, a diagram, the explanation, a hand calculation, working code, common mistakes, three solved exercises, and references.
-
-## طريقة الاستخدام · How to use
-
-**1. اقرأ في الموقع · Read on the website:** https://d0shi-eng.github.io/AI-Learning-From-Scratch/ (بحث، ووضع ليلي، واتجاه RTL · search, dark mode, right-to-left Arabic). أو اقرأ على GitHub مباشرة · or read on GitHub: افتح [الفهرس العربي](docs/ar/README.md) أو [the English contents](docs/en/README.md). كل درس يربط بنسخته في اللغة الأخرى.
-
-**2. شغّل الدروس على جهازك · Run the lessons on your computer.** ([درس التثبيت](docs/ar/00-start-here/02-install-python.md) · [install lesson](docs/en/00-start-here/02-install-python.md))
+From the project folder, create an environment and activate it.
 
 Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/D0shi-Eng/AI-Learning-From-Scratch.git
-cd AI-Learning-From-Scratch
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python tools/course.py run 05-machine-learning
 ```
 
-macOS / Linux:
+macOS or Linux:
 
 ```bash
-git clone https://github.com/D0shi-Eng/AI-Learning-From-Scratch.git
-cd AI-Learning-From-Scratch
 python3 -m venv .venv
 source .venv/bin/activate
+```
+
+Then install the packages and run a whole module. The command compares each result with the one printed in the lesson.
+
+```bash
 pip install -r requirements.txt
 python tools/course.py run 05-machine-learning
 ```
 
-الأمر الأخير يشغّل كود وحدة كاملة ويقارنه بالمكتوب في الدروس. / The last command runs a module's code and compares it with the pages.
+New to this? Follow the [installation lesson](docs/en/00-start-here/02-install-python.md) step by step.
 
-**3. ابنِ الموقع بالبحث والوضع الليلي · Build the website with search and dark mode.** `python tools/course.py site` ثم `python -m http.server -d site` وافتح http://localhost:8000.
+### 4. Check what a lesson needs
 
-**4. علامة كل درس تقول ما يحتاجه · Each lesson's badge says what it needs:** 📖 قراءة · Reading، 🟢 أي جهاز · Any computer، 🟡 Colab، 🔴 بطاقة رسومية · GPU.
+| Badge | Meaning |
+|---|---|
+| 📖 | Reading only |
+| 🟢 | Runs on any computer |
+| 🟡 | Runs on free Google Colab |
+| 🔴 | Needs a graphics card |
 
-## كيف نتأكد من صحة الدروس؟ · How are lessons checked?
+<details>
+<summary>Build the website on your computer</summary>
 
-- كل كود داخل الدروس يُشغَّل آليًا وتُقارن نتيجته بالمكتوب. / Code in lessons is run automatically and its output is compared with the page.
-- كل درس موجود بالعربية والإنجليزية بالبنية والمراجع نفسها. / Every lesson exists in both languages with the same structure and references.
-- أرقام الأداء مقيسة، ومعها الجهاز والإعدادات. / Performance numbers are measured and state the hardware and settings.
-- كل مرجع تحقق منه: أوراق arXiv بعناوينها، والـDOI عبر Crossref، والروابط تعمل. / Every reference was checked: arXiv titles, DOIs through Crossref, and working links.
-- الفحص نفسه يعمل في CI على Linux وWindows مع كل رفعة. / The same checks run in CI on Linux and Windows on every push.
+```bash
+python tools/course.py site
+python -m http.server -d site
+```
 
-## المساهمة والرخصة · Contributing and licence
+Then open http://localhost:8000.
 
-[دليل المساهمة · Contributing](CONTRIBUTING.md) · [الأمان · Security](SECURITY.md)
+</details>
 
-الكود برخصة [MIT](LICENSE)، والدروس والرسومات برخصة [CC BY 4.0](LICENSE-CONTENT.txt): استخدمها وعدّلها مع ذكر المصدر.
+## How the lessons are checked
 
-Code is under [MIT](LICENSE). Lessons and diagrams are under [CC BY 4.0](LICENSE-CONTENT.txt): use and adapt them with credit.
+- **Code:** lesson code runs automatically, and its output is compared with the page.
+- **Languages:** both versions of a lesson share the same structure, code and references.
+- **Numbers:** performance figures are measured, with the hardware and settings stated.
+- **References:** arXiv titles, DOIs and links were all checked.
+- **Platforms:** the checks run on Linux and Windows with every push.
+
+## Contributing
+
+Corrections and new ideas are welcome. Read the [contributing guide](CONTRIBUTING.md) first, and report security problems as described in the [security policy](SECURITY.md).
+
+## Licence
+
+| Part | Licence |
+|---|---|
+| Code | [MIT](LICENSE) |
+| Lessons and diagrams | [CC BY 4.0](LICENSE-CONTENT.txt): use and adapt them with credit |
