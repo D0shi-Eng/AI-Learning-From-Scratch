@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/25-robotics-and-world-models/05-jepa.md) · [السابق: نماذج العالم](../25-robotics-and-world-models/04-world-models.md)
+[الفهرس](README.md) · [English](../../en/25-robotics-and-world-models/05-jepa.md) · [السابق: نماذج العالم](../25-robotics-and-world-models/04-world-models.md) · [التالي: كيف تقرأ ورقة علمية؟](../26-research/01-reading-papers.md)
 <!-- /nav -->
 
 # JEPA
@@ -170,5 +170,5 @@ $0.9 \times 1.0 + 0.1 \times 0 = 0.9$.
 4. Bardes, Ponce & LeCun (2021)، [VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning](https://arxiv.org/abs/2105.04906)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/25-robotics-and-world-models/05-jepa.md) · [السابق: نماذج العالم](../25-robotics-and-world-models/04-world-models.md)
+[الفهرس](README.md) · [English](../../en/25-robotics-and-world-models/05-jepa.md) · [السابق: نماذج العالم](../25-robotics-and-world-models/04-world-models.md) · [التالي: كيف تقرأ ورقة علمية؟](../26-research/01-reading-papers.md)
 <!-- /nav -->

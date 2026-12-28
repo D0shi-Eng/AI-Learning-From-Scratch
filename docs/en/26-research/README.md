@@ -6,9 +6,9 @@
 
 | Lesson | You need | Status |
 |---|---|---|
-| 1. How to read a paper | 📖 Reading | 🚧 In progress |
-| 2. From idea to research question | 📖 Reading | 🚧 In progress |
-| 3. Experiment design and ablation | 🟢 Any computer | 🚧 In progress |
-| 4. Reproducibility | 🟢 Any computer | 🚧 In progress |
-| 5. How to invent an architecture | 🟢 Any computer | 🚧 In progress |
-| 6. Writing and publishing | 📖 Reading | 🚧 In progress |
+| 1. [How to read a paper](01-reading-papers.md) | 📖 Reading | ✅ Ready |
+| 2. [From idea to research question](02-research-question.md) | 📖 Reading | ✅ Ready |
+| 3. [Experiment design and ablation](03-experiment-design.md) | 🟢 Any computer | ✅ Ready |
+| 4. [Reproducibility](04-reproducibility.md) | 🟢 Any computer | ✅ Ready |
+| 5. [How to invent an architecture](05-new-architectures.md) | 🟢 Any computer | ✅ Ready |
+| 6. [Writing and publishing](06-writing-and-publishing.md) | 📖 Reading | ✅ Ready |

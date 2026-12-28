@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/25-robotics-and-world-models/05-jepa.md) · [Previous: World models](../25-robotics-and-world-models/04-world-models.md)
+[Contents](README.md) · [العربية](../../ar/25-robotics-and-world-models/05-jepa.md) · [Previous: World models](../25-robotics-and-world-models/04-world-models.md) · [Next: How to read a paper](../26-research/01-reading-papers.md)
 <!-- /nav -->
 
 # JEPA
@@ -170,5 +170,5 @@ The texture: unpredictable details such as leaf movement and noise; the signal: 
 4. Bardes, Ponce & LeCun (2021), [VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning](https://arxiv.org/abs/2105.04906)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/25-robotics-and-world-models/05-jepa.md) · [Previous: World models](../25-robotics-and-world-models/04-world-models.md)
+[Contents](README.md) · [العربية](../../ar/25-robotics-and-world-models/05-jepa.md) · [Previous: World models](../25-robotics-and-world-models/04-world-models.md) · [Next: How to read a paper](../26-research/01-reading-papers.md)
 <!-- /nav -->
