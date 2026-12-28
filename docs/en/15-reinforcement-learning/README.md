@@ -6,10 +6,10 @@
 
 | Lesson | You need | Status |
 |---|---|---|
-| 1. Agent, environment and reward | 🟢 Any computer | 🚧 In progress |
-| 2. Exploration versus exploitation | 🟢 Any computer | 🚧 In progress |
-| 3. Q-learning from scratch | 🟢 Any computer | 🚧 In progress |
-| 4. Deep Q-networks | 🟢 Any computer | 🚧 In progress |
-| 5. Policy gradients | 🟢 Any computer | 🚧 In progress |
-| 6. PPO | 🟢 Any computer | 🚧 In progress |
-| 7. RLHF: learning from human preference | 🟢 Any computer | 🚧 In progress |
+| 1. [Agent, environment and reward](01-agent-and-reward.md) | 🟢 Any computer | ✅ Ready |
+| 2. [Exploration versus exploitation](02-bandits.md) | 🟢 Any computer | ✅ Ready |
+| 3. [Q-learning from scratch](03-q-learning.md) | 🟢 Any computer | ✅ Ready |
+| 4. [Deep Q-networks](04-deep-q-networks.md) | 🟢 Any computer | ✅ Ready |
+| 5. [Policy gradients](05-policy-gradients.md) | 🟢 Any computer | ✅ Ready |
+| 6. [PPO](06-ppo.md) | 🟢 Any computer | ✅ Ready |
+| 7. [RLHF: learning from human preference](07-rlhf.md) | 🟢 Any computer | ✅ Ready |

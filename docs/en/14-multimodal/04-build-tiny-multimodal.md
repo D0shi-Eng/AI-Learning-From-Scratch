@@ -1,5 +1,5 @@
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/14-multimodal/04-build-tiny-multimodal.md) · [Previous: Vision-language models](../14-multimodal/03-vision-language-models.md) · [Next: Define your model's goal](../16-train-from-scratch/01-define-the-goal.md)
+[Contents](README.md) · [العربية](../../ar/14-multimodal/04-build-tiny-multimodal.md) · [Previous: Vision-language models](../14-multimodal/03-vision-language-models.md) · [Next: Agent, environment and reward](../15-reinforcement-learning/01-agent-and-reward.md)
 <!-- /nav -->
 
 # Build a tiny multimodal model
@@ -164,5 +164,5 @@ Because the question embedding gives a weight to each image feature, amplifying 
 3. Agrawal et al. (2016), [Analyzing the Behavior of Visual Question Answering Models](https://arxiv.org/abs/1606.07356)
 
 <!-- nav -->
-[Contents](README.md) · [العربية](../../ar/14-multimodal/04-build-tiny-multimodal.md) · [Previous: Vision-language models](../14-multimodal/03-vision-language-models.md) · [Next: Define your model's goal](../16-train-from-scratch/01-define-the-goal.md)
+[Contents](README.md) · [العربية](../../ar/14-multimodal/04-build-tiny-multimodal.md) · [Previous: Vision-language models](../14-multimodal/03-vision-language-models.md) · [Next: Agent, environment and reward](../15-reinforcement-learning/01-agent-and-reward.md)
 <!-- /nav -->

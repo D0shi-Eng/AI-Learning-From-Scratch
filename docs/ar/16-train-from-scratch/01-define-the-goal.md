@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/16-train-from-scratch/01-define-the-goal.md) · [السابق: ابنِ نموذجًا صغيرًا متعدد الوسائط](../14-multimodal/04-build-tiny-multimodal.md) · [التالي: اجمع بياناتك](../16-train-from-scratch/02-collect-a-corpus.md)
+[الفهرس](README.md) · [English](../../en/16-train-from-scratch/01-define-the-goal.md) · [السابق: RLHF: التعلم من تفضيل البشر](../15-reinforcement-learning/07-rlhf.md) · [التالي: اجمع بياناتك](../16-train-from-scratch/02-collect-a-corpus.md)
 <!-- /nav -->
 
 # حدد هدف نموذجك
@@ -127,5 +127,5 @@ $12 \times 8 \times 512^2 = 25.2$ مليون، و$16000 \times 512 = 8.2$ ملي
 3. Muennighoff et al. (2023)، [Scaling Data-Constrained Language Models](https://arxiv.org/abs/2305.16264)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/16-train-from-scratch/01-define-the-goal.md) · [السابق: ابنِ نموذجًا صغيرًا متعدد الوسائط](../14-multimodal/04-build-tiny-multimodal.md) · [التالي: اجمع بياناتك](../16-train-from-scratch/02-collect-a-corpus.md)
+[الفهرس](README.md) · [English](../../en/16-train-from-scratch/01-define-the-goal.md) · [السابق: RLHF: التعلم من تفضيل البشر](../15-reinforcement-learning/07-rlhf.md) · [التالي: اجمع بياناتك](../16-train-from-scratch/02-collect-a-corpus.md)
 <!-- /nav -->

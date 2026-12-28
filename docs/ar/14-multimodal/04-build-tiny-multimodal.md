@@ -1,5 +1,5 @@
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/14-multimodal/04-build-tiny-multimodal.md) · [السابق: نماذج اللغة والرؤية](../14-multimodal/03-vision-language-models.md) · [التالي: حدد هدف نموذجك](../16-train-from-scratch/01-define-the-goal.md)
+[الفهرس](README.md) · [English](../../en/14-multimodal/04-build-tiny-multimodal.md) · [السابق: نماذج اللغة والرؤية](../14-multimodal/03-vision-language-models.md) · [التالي: الوكيل والبيئة والمكافأة](../15-reinforcement-learning/01-agent-and-reward.md)
 <!-- /nav -->
 
 # ابنِ نموذجًا صغيرًا متعدد الوسائط
@@ -164,5 +164,5 @@ the blind model is no better than the most common answer (at most 0.12 for digit
 3. Agrawal et al. (2016)، [Analyzing the Behavior of Visual Question Answering Models](https://arxiv.org/abs/1606.07356)
 
 <!-- nav -->
-[الفهرس](README.md) · [English](../../en/14-multimodal/04-build-tiny-multimodal.md) · [السابق: نماذج اللغة والرؤية](../14-multimodal/03-vision-language-models.md) · [التالي: حدد هدف نموذجك](../16-train-from-scratch/01-define-the-goal.md)
+[الفهرس](README.md) · [English](../../en/14-multimodal/04-build-tiny-multimodal.md) · [السابق: نماذج اللغة والرؤية](../14-multimodal/03-vision-language-models.md) · [التالي: الوكيل والبيئة والمكافأة](../15-reinforcement-learning/01-agent-and-reward.md)
 <!-- /nav -->
